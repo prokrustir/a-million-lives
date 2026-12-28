@@ -1,0 +1,18 @@
+# Builds the game and fails when a change has made its methods more complex. The rules are in tools/quality.py.
+name: Code quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.4xx # another SDK may count differently: after a change here, write the baseline anew
+      - run: python3 tools/quality.py
