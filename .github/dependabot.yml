@@ -1,0 +1,22 @@
+# Once a week Dependabot looks for newer versions and opens pull requests. A release has to be a week old first.
+# Left out on purpose: Godot.NET.Sdk in MillionLives.csproj, which must be the same version as the Godot that is installed.
+# The test projects and web/Cargo.toml use no packages.
+version: 2
+updates:
+  # the actions are pinned by commit; Dependabot moves the commit and the version in the comment together
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  # the image of the development container
+  - package-ecosystem: docker
+    directory: /box
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
