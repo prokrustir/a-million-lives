@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 
 # Add extra packages here: the container has no sudo by design.
 RUN apt-get update && apt-get install -y --no-install-recommends \
