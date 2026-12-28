@@ -1,0 +1,61 @@
+About 150,000 (older phones)	Około 150 000 (starsze telefony)
+5 years of history	5 lat historii
+25 years of history (takes a while)	25 lat historii (to chwilę potrwa)
+Continue: {0}, {1}	Kontynuuj: {0}, {1}
+That did not work.	Nie udało się.
+Show on the map	Pokaż na mapie
+Zoom in	Przybliż
+Zoom out	Oddal
+{0} years, {1}	lat {0}, {1}
+{0} alive	żywych: {0}
+Each month: {0} from work{1}{2}{3}, less {4} tax and {5} to live.	Co miesiąc: {0} z pracy{1}{2}{3}, minus {4} podatku i {5} na życie.
+Town chest {0}	Kasa miejska {0}
+Approval {0}	Poparcie {0}
+Ambition: {0}	Ambicja: {0}
+Choose someone to see who they are and what you can do.	Wybierz kogoś, żeby zobaczyć, kim jest i co możesz zrobić.
+Prices follow harvests, workshops, roads and war. Buy where a thing is cheap and settle where it is dear.	Ceny zależą od zbiorów, warsztatów, dróg i wojen. Kupuj tam, gdzie coś jest tanie, i osiedlaj się tam, gdzie jest drogie.
+Prices are in pence for one load. Green means it sells there for much more than here.	Ceny podano w pensach za jeden ładunek. Zielony oznacza, że tam sprzedaje się dużo drożej niż tutaj.
+at war	w stanie wojny
+Over {0}, since {1}. {2} {3}, {4} dead. {5}	Powód: {0}. Początek: {1}. Bitew: {2}. Zabitych: {4}. {5}
+{0}. {1}, of the {2} people, a follower of {3}.	{0}. Rasa: {1}. Lud: {2}. Wiara: {3}.
+Abilities	Zdolności
+Feels {0} towards you ({1})	Uczucia do ciebie: {0} ({1})
+A {0}{1} of {2} people in	{0:C}{1}. Ludzi: {2}. Prowincja
+Troubled by: {0}	Nęka: {0}
+Sick: {0}	Choroby: {0}
+Move here ({0} leagues)	Przeprowadź się tu (mil: {0})
+A province of	Prowincja. Kraj:
+. {0} people.	. Ludzi: {0}.
+{0} pence a month	{0} {0#pens|pensy|pensów} miesięcznie
+Held by the soldiers of {0}	W rękach obcych żołnierzy: {0}
+, {0}, {1} to {2}	, {0}, {1}–{2}
+{0} in {1}, leaving {2} crowns and {3} {4} born.	{0}. Miejsce: {1}. Majątek w koronach: {2}. Dzieci: {3}.
+{0}, at {1}.	{0}. Lat: {1}.
+{0}, {1} of {2}, worth {3} crowns	lat {0}, {1}, {2}, majątek: {3} {3#korona|korony|koron}
+{0} people in {1} {2}, ruled from {3} since {4}.	Ludzi: {0}. Prowincji: {1}. Stolica: {3}, od roku {4}.
+{0} of {1}	{0} z {1}
+Tolerance of other faiths	Stosunek do innych wiar
+occupied	pod okupacją
+highest {0}	najwięcej {0}
+now {0}	teraz {0}
+Every one of {0} people alive can be found here.	Można tu znaleźć każdego z {0} żyjących ludzi.
+to	do
+Worth at least, crowns	Majątek co najmniej, w koronach
+Just watch the world	Tylko obserwuj świat
+Nobody fits. Loosen one of the choices.	Nikt nie pasuje. Złagodź któreś z kryteriów.
+How much?	Ile?
+Unmarried people of suitable age, nearby or of your rank. The number is the chance they would say yes today. Get to know them first and it grows.	Osoby stanu wolnego w odpowiednim wieku, z okolicy albo twojego stanu. Liczba to szansa, że dziś usłyszysz „tak”. Najpierw je poznaj, a wzrośnie.
+about {0} pence a month{1}	około {0} {0#pens|pensy|pensów} miesięcznie{1}
+earns about {0}% a year{1}	przynosi około {0}% rocznie{1}
+World {0}. {1} people alive.	Świat {0}. Żyje {1} ludzi.
+Save the world	Zapisz świat
+Leave this life	Porzuć to życie
+Time moves by the month. In each month you have time for two deeds, and your daily routine carries on besides. Pick deeds under	Czas płynie miesiącami. W każdym miesiącu masz czas na dwie czynności, a codzienne zajęcia toczą się obok. Czynności są w dziale
+, or open anyone under	, a ludzie w dziale
+to talk, court, trade blows or worse.	– tam możesz rozmawiać, zalecać się, bić się albo gorzej.
+The game saves itself in this browser every few minutes while you play. Use Save before you leave.	W trakcie gry świat zapisuje się w tej przeglądarce co kilka minut. Przed wyjściem użyj zapisu.
+The percentage beside a choice is its chance of success, from your attributes, skills, renown and health.	Procent przy wyborze to szansa powodzenia. Zależy od twoich zdolności, umiejętności, sławy i zdrowia.
+Everyone else follows the same world: they take trades by what pays, marry whom they like and can afford, move away from hunger, catch what is going round, and inherit. Prices come from harvests, stores and roads. Rulers go to war for land, faith and lost claims, and the soldiers who die are real people from your villages.	Wszyscy inni żyją w tym samym świecie: wybierają zawody, które się opłacają, biorą śluby z tymi, których lubią i na których ich stać, uciekają przed głodem, łapią choroby i dziedziczą. Ceny biorą się ze zbiorów, zapasów i dróg. Władcy prowadzą wojny o ziemię, wiarę i dawne roszczenia, a polegli żołnierze to prawdziwi ludzie z twoich wsi.
+When you die, you choose one of your living children. If there are none, grandchildren, then nieces, nephews, brothers and sisters.	Po śmierci wybierasz jedno ze swoich żyjących dzieci, a jeśli ich nie ma, kogoś z wnucząt, rodzeństwa albo jego dzieci.
+about {0} pence	około {0} {0#pens|pensy|pensów}
+Name the child	Nadaj dziecku imię

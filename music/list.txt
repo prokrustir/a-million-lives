@@ -1,0 +1,12 @@
+# The music of the game, one tune to a line:   when | file | name | author | licence | the licence itself | where it came from
+# "when" is Everyday, Battle or Death. To add a tune, put an .ogg file here and add its line; the game shows the list under Menu, Who made the music.
+# These recordings were made equally loud and packed as Ogg Vorbis; nothing else about them was changed. CC BY asks for the author to be named: leave this list in the game.
+Everyday | teller-of-the-tales.ogg | Teller of the Tales | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400020
+Everyday | village-consort.ogg | Village Consort | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700007
+Everyday | suonatore-di-liuto.ogg | Suonatore di Liuto | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400023
+Everyday | pippin-the-hunchback.ogg | Pippin the Hunchback | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400005
+Everyday | midnight-tale.ogg | Midnight Tale | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900004
+Everyday | lord-of-the-land.ogg | Lord of the Land | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400022
+Battle | five-armies.ogg | Five Armies | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100875
+Battle | death-and-axes.ogg | Death and Axes | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700049
+Death | heavy-heart.ogg | Heavy Heart | Kevin MacLeod (incompetech.com) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600002

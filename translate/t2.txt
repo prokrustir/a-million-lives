@@ -1,0 +1,815 @@
+997|Pozycja
+998|Staraj się o awans: {0}
+999|Wyższa ranga to lepsza płaca i nowe obowiązki. Potrzeba do tego umiejętności, sławy i przyjaciół.
+1000|{?awansował|awansowała}: {0}
+1001|Postanowione. Twoja nowa ranga: {0}.
+1002|Tym razem wybierają kogoś innego. Mówią ci, żebyś uzbroi{?ł|ła} się w cierpliwość.
+1003|Utrzymanie
+1004|Poprowadź wyprawę handlową
+1005|Zawieź najlepszą okazję, jaką znajdziesz, na sąsiedni targ. Dwa miesiące, prawdziwe ceny.
+1006|W tym miesiącu żadna cena w okolicy nie jest warta podróży.
+1007|Rozbójnicy zabierają cały ładunek {0:g} w drodze na targ ({1}). Wracasz do domu z całą skórą.
+1008|Wieziesz ładunek {0:g}. Cel: {1}. Czysty zysk: {2}.
+1009|Umysł i ciało
+1010|Napisz książkę
+1011|Miesiące przy świecach. Może będą ją czytać przez wieki, a może nikt.
+1012|Rozdział gotowy. Jeszcze nie jest dobry.
+1013|Więcej skreślasz, niż piszesz.
+1014|Wywód zaczyna stać o własnych siłach.
+1015|O ruchach pływów
+1016|Dzieje królestwa
+1017|Ogród lekarski
+1018|O królach i ich szaleństwach
+1019|Pociecha rozumu
+1020|Zwierciadło dla kupców
+1021|{?napisał|napisała} „{0}”
+1022|„{0}”: przed końcem roku przepisują tę książkę w trzech miastach.
+1023|„{0}”: książka jest skończona. Przyjaciele wyrażają się o niej uprzejmie.
+1024|Weź kogoś na naukę
+1025|Przekaż młodej osobie to, co umiesz, za opłatą i odrobinę wierności.
+1026|Nie zgłasza się nikt odpowiedni.
+1027|{0}, lat {1}, przychodzi uczyć się od ciebie.
+1028|Nocna warta
+1029|Godzinę po zamknięciu bram podjeżdża wóz. Woźnica proponuje ci monetę, żebyś nie zagląda{?ł|ła} pod worki.
+1030|Weź monetę
+1031|Wóz wjeżdża. Nie śpisz najlepiej.
+1032|Przeszukaj wóz
+1033|Pod workami leży czterdzieści mieczy. Kapitan zapamiętuje twoje imię.
+1034|Rzepa. Woźnica każe ci zapłacić za obite.
+1035|Odeślij go do rana
+1036|Przeklina cię i odjeżdża.
+1037|Ludzie nie dostali żołdu
+1038|Minęło pięć miesięcy. Patrzą na ciebie.
+1039|Zapłać im z własnej kieszeni
+1040|Kosztuje cię to {0}, a oni poszliby za tobą w ogień.
+1041|Przekonaj ich
+1042|Urok
+1043|Mrucząc, wracają do ognisk.
+1044|Ktoś rzuca hełmem. Twoim.
+1045|Zaprowadź ich pod drzwi płatnika
+1046|Pieniądze się znajdują. Twoje nazwisko też trafia do jego notatek.
+1047|Pod murami
+1048|Oblężenie trwa czwarty miesiąc. Obóz cuchnie, a mury wyglądają tak samo jak wiosną.
+1049|Poprowadź szturm
+1050|Broń i odwaga
+1051|{?pierwszy wszedł|pierwsza weszła} na mur podczas oblężenia
+1052|Przechodzisz przez wyłom przed wszystkimi. Będą o tym śpiewać, z cudzym imieniem w drugiej zwrotce.
+1053|Drabina przechyla się do tyłu.
+1054|Budzisz się w rowie, wśród innych.
+1055|Wykop podkop pod wieżę
+1056|Wieża siada we własnym kurzu jak zmęczony staruszek.
+1057|Woda zalewa chodnik. Tracisz dziewięciu ludzi i buty.
+1058|Czekaj, aż głód zrobi swoje
+1059|Robi. Po obu stronach muru.
+1060|Pod pieczęcią
+1061|{0} klęka i opowiada ci o dawnym zabójstwie, za które powieszono kogo innego.
+1062|Dochowaj tajemnicy
+1063|Nosisz to w sobie. Na tym polega ta praca.
+1064|Namów do wyznania przed sądem
+1065|Rozstajecie się w drzwiach bez słowa.
+1066|Zapamiętaj to, może się przyda
+1067|skrywa tajemnicę
+1068|Starannie składasz to w pamięci.
+1069|Skarbonka na jałmużnę
+1070|Jest pusta, a w drzwiach stoi trzydzieści osób.
+1071|Sprzedaj srebrne świeczniki
+1072|Jedzą. Przełożony pyta o świeczniki.
+1073|Głoś cierpliwość
+1074|Już to słyszeli.
+1075|Oddaj swój obiad, i ten za tydzień też
+1076|To nie wystarczy. Ale to nie jest nic.
+1077|Niebezpieczne kazanie
+1078|{0} naucza, że wierni nie potrzebują kapłanów. Masz to osądzić.
+1079|Potęp to
+1080|{0} nie odwołuje swoich słów i idzie na stos.
+1081|{0} odwołuje swoje słowa, dość niezdarnie.
+1082|Nie znajdź w tym nic złego
+1083|Odtąd uważniej ci się przyglądają.
+1084|Podejmij otwartą dysputę
+1085|Wygrywasz, podajecie sobie ręce i wszyscy żywi wracają do domów.
+1086|Przegrywasz. Ludzie miesiącami powtarzają najlepsze zdania.
+1087|Sposób rywala
+1088|Jego robota jest lepsza od twojej i zajmuje połowę czasu. Jego uczeń pije.
+1089|Postaw uczniowi kolejkę
+1090|O północy wiesz już wszystko oprócz jego imienia.
+1091|Dojdź do tego bez pomocy
+1092|Pracowitość
+1093|Jedenaście sztuk idzie na zmarnowanie. Dwunasta jest lepsza niż jego.
+1094|Jedenaście zmarnowanych sztuk i dwunasta.
+1095|Zapytaj go
+1096|Pokazuje ci. Nikt go nigdy o to nie pytał.
+1097|Śmieje się, aż musi usiąść.
+1098|Czeladnicy chcą więcej
+1099|Przerwali pracę i śpiewają pod twoim oknem.
+1100|Podnieś im płacę
+1101|Śpiew się poprawia.
+1102|Zatrudnij innych
+1103|Nowi są wolniejsi, a ktoś łamie ci okiennice.
+1104|Stań obok nich przy warsztacie
+1105|Przypominasz sobie, jak bardzo potrafią boleć plecy.
+1106|Zamówienie z pałacu
+1107|Duże, pilne i bez zapłaty.
+1108|Przyjmij i wykonaj po mistrzowsku
+1109|Władza dotyka twojego dzieła jednym palcem i kiwa głową. Pieniądze przychodzą wiosną.
+1110|Jest spóźnione, a wieko nie pasuje.
+1111|Poproś o połowę z góry
+1112|Urzędnik zdumiewa się i płaci.
+1113|Odmów z żalem
+1114|Pałac o tym pamięta.
+1115|Odważniki
+1116|Twoje nowe odważniki są trochę za lekkie. Nikt tego nie zauważył.
+1117|Nic nie mów
+1118|fałszywe miary
+1119|Codziennie trochę, a się zbiera.
+1120|Oddaj je do poprawki
+1121|Nadzorca targu przy wszystkich ściska ci dłoń.
+1122|Cały towar w okolicy ({1}): {0}
+1123|Za odpowiednią sumę do piątku możesz mieć każdy ładunek, a w niedzielę podać własną cenę.
+1124|Wykup cały rynek ({0})
+1125|Nie masz dość pieniędzy, żeby kogokolwiek przestraszyć.
+1126|Sprzedajesz im to z powrotem za podwójną cenę. Na ulicy nikt cię nie pozdrawia.
+1127|Wpływa statek, którego nikt się nie spodziewał, po burty pełen tego towaru.
+1128|Ostrzeż pozostałych
+1129|Cech uchwala dla ciebie srebrny puchar.
+1130|Zostaw to
+1131|Do niedzieli robi to ktoś inny.
+1132|Gość, który nic nie mówi
+1133|Pani z górnej izby płaci złotem i od dziewięciu dni z niej nie wychodzi. Teraz pytają o nią jeźdźcy.
+1134|Nikogo tu nie ma
+1135|Wychodzi przez kuchnię i zostawia w mące pierścień.
+1136|Wyślij ich na górę
+1137|Trwa to bardzo krótko. Pościel zmieniasz bez niczyjej pomocy.
+1138|Napój ich konie czymś mocnym
+1139|Konie zasypiają przed jeźdźcami.
+1140|To nie byli głupcy. Tracisz dwa zęby.
+1141|Morze się burzy
+1142|Niebo robi się zielone, potem czarne. Maszt zaczyna mówić.
+1143|Odetnij maszt
+1144|Statek się prostuje, łysy i żywy.
+1145|Spada na niewłaściwą stronę. Na ciebie.
+1146|Płyń z wiatrem
+1147|Sztuka żeglarska
+1148|Trzy dni później widać brzeg, którego nikt na pokładzie nie umie nazwać.
+1149|Morze zabiera was wszystkich.
+1150|Na początku jest was jedenastu, a na końcu siedmiu.
+1151|Módl się
+1152|Nikt nie odpowiada.
+1153|Mija. Złożonej obietnicy dotrzymujesz prawie przez rok.
+1154|Czarny żagiel
+1155|Jest szybki i już zwrócił się w waszą stronę.
+1156|Walcz przy burcie
+1157|Broń
+1158|To ty zdobywasz ich statek, i wszystko, co na nim jest.
+1159|Zabierają ładunek, a tobie zostawiają łódź.
+1160|Przyłącz się do nich
+1161|Kapitan ma złoty ząb i doskonałe maniery. Podpisujesz.
+1162|Ucieknij im
+1163|Płyniesz między mieliznami. Im się to nie udaje.
+1164|Są szybsi.
+1165|Nieznany brzeg
+1166|Biały piasek, wysokie ptaki i dym wielu ognisk. Nie ma tego na żadnej z twoich map.
+1167|Zejdź na ląd i handluj
+1168|To był zły podarunek. Odpływacie w pośpiechu.
+1169|{?handlował|handlowała} na nieznanym brzegu
+1170|Żelazne gwoździe za czarne perły. Każdy myśli, że okradł drugiego.
+1171|Nanieś go na mapę i wracaj
+1172|{?naniósł|naniosła} na mapę nieznany brzeg
+1173|Jest tam teraz zatoka z twoim nazwiskiem.
+1174|Płyń dalej i nie mów nikomu
+1175|Czasem o tym myślisz, zimą.
+1176|Publiczna dysputa
+1177|Przeciwnik jest sławny, stary i nie ma racji.
+1178|Rozbij go w puch
+1179|Znosi to z wdziękiem. Jego uczniowie nie.
+1180|Miał rację. Po roku rozumiesz dlaczego.
+1181|Pozwól mu wyjść z twarzą
+1182|Pisze o tobie do trzech przyjaciół.
+1183|Nie zauważa, że to twoja zasługa.
+1184|Zachoruj tego dnia
+1185|To częsta choroba wśród uczonych.
+1186|Co wie ciało
+1187|Grabarz mówi, że jest jedno, którego nikt nie będzie szukał. Zabraniają tego wszystkie prawa.
+1188|bezczeszczenie zwłok
+1189|Serce nie leży tam, gdzie piszą w księgach. Nic innego też nie.
+1190|Odeślij go
+1191|Wracasz do ksiąg i zaczynasz w nie wątpić.
+1192|Prośba mecenasa
+1193|Będzie płacił za twoją pracę przez dziesięć lat. Chciałby tylko, żeby jego drzewo rodowe zaczynało się trochę wcześniej.
+1194|Znajdź mu bohatera wśród przodków
+1195|Kiedy kończysz, pochodzi już od trzech.
+1196|Odmów
+1197|Masz mniej pieniędzy, za to cię cytują.
+1198|Napisz dokładnie to, co znajdziesz
+1199|Byli garbarzami. Na ogół uczciwymi.
+1200|Coś odpowiada
+1201|Zadajesz ciemności małe pytanie, a ona pochyla się bliżej.
+1202|Zwiąż to
+1203|Rozum i wprawa
+1204|Daje ci jedną prawdziwą odpowiedź, potem drugą, z urazą.
+1205|Puszcza cię wolno. Inaczej tego nazwać nie można.
+1206|Zamknij krąg
+1207|Świece się prostują. Śpisz przy zapalonej lampie.
+1208|Zapytaj, czego chce
+1209|Żeby ktoś je o to zapytał, jak się okazuje.
+1210|Mówi ci. Lepiej byłoby nie wiedzieć.
+1211|Przychodzą po zmroku
+1212|{0} leży na drzwiach, które wnosi rodzina. Medycy poszli już do domów.
+1213|Użyj daru
+1214|{0} siada i prosi o zupę.
+1215|To za mało, a teraz boją się także ciebie.
+1216|Powiedz, że nie możesz pomóc
+1217|Nie wierzą ci. I tak ci dziękują.
+1218|Za drzwiami
+1219|Przynosisz tylko wino. Nie słyszą cię i wymieniają pewne imię.
+1220|Zapomnij o tym
+1221|Bardzo dobrze umiesz zapominać. To większa część tej pracy.
+1222|Powiedz osobie, o której mówili
+1223|Słyszysz podziękowanie, a pewnej nocy dostajesz lanie na tylnych schodach.
+1224|Dziękuje ci ktoś, kto nikomu nie dziękuje.
+1225|Zapamiętaj to
+1226|Pewną ręką nalewasz wino.
+1227|Pieczęć
+1228|Władza jest pijana, traktat jest okropny, a pieczęć leży w twojej dłoni.
+1229|Przyłóż pieczęć
+1230|Rozkaz to rozkaz. Tak piszą na wielu grobach.
+1231|Zgub ją do rana
+1232|{?nie dopuścił|nie dopuściła} do zapieczętowania złego traktatu
+1233|Rano traktat zostaje przeczytany jeszcze raz, a potem długo czujesz na sobie czyjeś spojrzenie.
+1234|Każą ci ją znaleźć. Natychmiast.
+1235|Zmień jedno słowo
+1236|Jedno słowo. Cztery wsie zostają tam, gdzie były.
+1237|Podział łupu
+1238|Powinno być po dziesięć monet. {0} dwa razy odlicza dziewięć i nie patrzy na ciebie.
+1239|Powiedz to
+1240|Idą w ruch noże. Dostajesz swoją monetę.
+1241|Dziesiąta moneta była w rękawie.
+1242|Odpuść i zapamiętaj
+1243|To warte więcej niż moneta.
+1244|Tej nocy zabierz całą sakiewkę
+1245|O świcie jesteś już trzy doliny dalej.
+1246|Małe rączki
+1247|Ma osiem lat, trzyma twoją sakiewkę i prawie jej się udało.
+1248|Naucz ją porządnie
+1249|Po roku jest lepsza od ciebie.
+1250|Znajdź jej miejsce w kuchni
+1251|Kradnie z kuchni, ale je.
+1252|Odbierz sakiewkę
+1253|Pokazuje ci język.
+1254|Oczy przy zagrodzie
+1255|Od trzech nocy coś dobiera się do owiec.
+1256|Czuwaj z włócznią
+1257|Odwaga
+1258|Sprzedajesz skórę, a zęby zatrzymujesz.
+1259|Były dwa.
+1260|Zapłać myśliwemu
+1261|Łapie go drugiej nocy.
+1262|Zagoń stado pod dach
+1263|Śpisz przy owcach do zmiany księżyca.
+1264|Płot na wspólnej łące
+1265|Ludzie pana ogrodzili dolną łąkę. Pasie się tam bydło czterdziestu rodzin.
+1266|Rozbierz go nocą
+1267|niszczenie ogrodzeń
+1268|Rano jest z niego bardzo piękne ognisko.
+1269|Odszukaj stary dokument
+1270|{?ocalił|ocaliła} wspólną łąkę
+1271|Leży w świątynnej skrzyni, pod myszami. Płot znika zgodnie z prawem.
+1272|Dokument istnieje. Mówi coś odwrotnego, niż wszyscy pamiętają.
+1273|Weź od pana pieniądze i ucisz ich
+1274|Dostajesz nowy płaszcz. Nosisz go tylko w domu.
+1275|Woda w kopalni
+1276|Sięga nad kostki, a przed godziną jej nie było.
+1277|Wyprowadź wszystkich
+1278|Strop zawala się tuż za ostatnim z was.
+1279|Podeprzyj i kop dalej
+1280|Za wodą leży najbogatsza żyła, jaką ktokolwiek widział.
+1281|Odkopują cię drugiego dnia.
+1282|Uciekaj
+1283|Wchodzisz na drabinę przed wszystkimi. Każdy to zapamięta.
+1284|Pieśń o kimś ważnym
+1285|Jest bardzo zabawna, rymuje się, a on siedzi w pierwszym rzędzie.
+1286|Zaśpiewaj ją
+1287|Śmieje się pierwszy. Potem już wszystkim wolno.
+1288|Nie śmieje się. Jego ludzie czekają przy stajni.
+1289|Zmień imię
+1290|Wszyscy wiedzą. On stawia ci kolejkę.
+1291|Zaśpiewaj tę o pasterce
+1292|Rzucają drobne monety, grzecznie.
+1293|{0} kończy naukę
+1294|Niczego więcej już nie nauczysz. Oboje o tym wiecie.
+1295|Pożegnaj z błogosławieństwem
+1296|{0} będzie o tobie mówić do końca życia.
+1297|Zatrzymaj do pracy u siebie
+1298|To się opłaca. To nie jest miłe.
+1299| Zabici: {0}.
+1300|żołnierz
+1301|żołnierzy
+1302|Wrogie wojsko: {0}
+1303|Na grzbiecie wzgórza stoi ich {0}. Ty masz {1}. Kapitanowie czekają na słowo.
+1304|Atakuj o świcie
+1305|Dowodzenie i liczebność
+1306|{?pobił|pobiła} wrogie wojsko ({0})
+1307|Łamią się przy trzeciej szarży.
+1308|Twoja chorągiew upada, a ty razem z nią.
+1309|Zbocze jest bardziej strome, niż się wydawało.
+1310|Zwab ich na bagna
+1311|Ich konie zapadają się po popręgi. Potem to już nie jest bitwa.
+1312|Nie idą za wami. Toną twoje własne wozy.
+1313|Broń się za rzeką
+1314|Nic się nie dzieje, za to bardzo drogo.
+1315|Poproś o rozejm
+1316|Puste spichlerze
+1317|Piekarze zamknęli drzwi, a tłum odkrył, które okna są twoje.
+1318|Otwórz królewskie zapasy
+1319|Aż do żniw przy bramie pałacu rozdają chleb.
+1320|Ustal cenę chleba
+1321|Chleb jest teraz tani. I nie ma go wcale.
+1322|Wyślij straż
+1323|Wieczorem plac jest pusty. Ktoś myje kamienie.
+1324|{0} nie żyje, i to, co było między wami, jest skończone.
+1325|Pół mapy
+1326|Umierający żeglarz w karczmie wciska ci w dłoń skrawek skóry. Widać na nim brzeg, wieżę i słowo SIEDEM, przedarte na pół.
+1327|Zapytaj, kto ma drugą połowę
+1328|„{0} – mówi. – I nie ufaj”.
+1329|Sprzedaj to następnemu głupcowi
+1330|Następny głupiec jest zachwycony.
+1331|{0} ma drugą połowę
+1332|{0?Kładzie|Kładzie} ją na stole i przytrzymuje róg jednym palcem. „Pół na pół” – mówi.
+1333|Zgódź się
+1334|Spluwacie i podajecie sobie ręce.
+1335|Zabierz ją nocą
+1336|Znikasz, zanim obudzi się pies.
+1337|Pies już nie spał.
+1338|Odejdź
+1339|Palisz swoją połowę i czujesz się lżej.
+1340|Wieża podczas odpływu
+1341|Stoi tam, gdzie mówi mapa, czarna i ociekająca wodą. Jest siedmioro drzwi i jedna lampa.
+1342|Spróbuj siódmych drzwi
+1343|Otwierają się do środka, jakby kogoś się spodziewały.
+1344|To były tamte drugie siódme drzwi. Docierasz na miejsce, krwawiąc.
+1345|Idź za przeciągiem
+1346|Zimne powietrze, potem schody w dół.
+1347|Nadchodzi przypływ. Porzucasz wszystko i płyniesz.
+1348|Co było pod wieżą
+1349|Siedem skrzyń. W sześciu jest piasek. W siódmej leży stare złoto: {0}{1}.
+1350|, a {0} za twoimi plecami jest bardzo cicho
+1351|Podziel się, jak każe przysięga
+1352|{?znalazł|znalazła} złoto siedmiorga drzwi
+1353|Połowa to i tak więcej, niż ktokolwiek z was widział w życiu. {0} płacze.
+1354|Uderz pierwsz{?y|a}
+1355|Wnosisz to wszystko na górę bez niczyjej pomocy. Potem latami słyszysz ten głos: {0}.
+1356|Nie tylko ty masz takie myśli. Budzisz się w pustej wieży.
+1357|Weź je i idź
+1358|Trzeba trzech podróży, a w każdej gospodzie kłamiesz inaczej.
+1359|Zostaw je tam, gdzie jest
+1360|Ktoś zadał sobie wiele trudu, żeby je tu ukryć. Gasisz lampę.
+1361|Ciało w studni
+1362|Wędrownego handlarza nikt nie widział od jarmarku. Teraz woda dziwnie smakuje. Wszyscy podejrzewają już jedną osobę: {0}.
+1363|Wypytaj ludzi
+1364|Zaczynasz od liny, bo jest nowa.
+1365|Niech zajmie się tym sędzia
+1366|Sędzia się tym zajmuje, na swój sposób.
+1367|Co widzieli sąsiedzi
+1368|Ktoś widział światło. Ktoś słyszał kłótnię. {0} mówi, że to była pora snu.
+1369|Przyciśnij świadka
+1370|Powoli wychodzi to na jaw. Głos w tej kłótni to {0}.
+1371|Powoli wychodzi to na jaw. Światło niósł ktoś wyższy.
+1372|Drzwi zamykają ci się przed nosem.
+1373|Obejrzyj ciało
+1374|W zaciśniętej pięści jest guzik. {0} ma płaszcz, w którym jednego brakuje.
+1375|Cios zadano lewą ręką. Osoba, na którą wszyscy patrzą, jest praworęczna.
+1376|Dowiadujesz się tylko tego, że masz słaby żołądek.
+1377|Wieś chce nazwiska
+1378|Cała ulica wyszła z domów. {0} stoi między dwoma ludźmi z kijami.{1}
+1379| Jesteś tego prawie pew{?ien|na}.
+1380| Masz prawie pewność, że było inaczej.
+1381| Nie wiesz.
+1382|Powiedz: {0}
+1383|zeznanie, po którym na szubienicy zawisa {0}
+1384|{0} przyznaje się na drabinie. Na wiosnę woda znów jest słodka.
+1385|{0} zawisa. Latem dwa miasta dalej łapią wspólnika handlarza, z jego pierścieniem na palcu.
+1386|Stań w obronie
+1387|Urok i sława
+1388|{?uratował|uratowała} przed stryczkiem niewinną osobę z sąsiedztwa
+1389|Słuchają i puszczają. Tej nocy {0} dziękuje ci w taki sposób, że robi ci się zimno.
+1390|Słuchają. Tydzień później prawdziwy zabójca wpada z pierścieniem handlarza.
+1391|Nie słuchają. Ostatnie, co widzisz w tym tłumie, to {0}.
+1392|Księga bez tytułu
+1393|Przychodzi w skrzyni tanich psałterzy. Pismo jest piękne, a pierwszy wers brzmi: nie pożyczaj mnie nikomu.
+1394|Przeczytaj ją
+1395|Czytasz, aż świeca utonie we własnym wosku.
+1396|Oddaj ją duchownym
+1397|Dziękują ci i zamykają ją na klucz.
+1398|Sprzedaj ją
+1399|Kupujący nosi rękawiczki.
+1400|Drugie czytanie
+1401|Słowa są inne niż ostatnio. Jest tam rozdział o tobie.
+1402|Przeczytaj swój rozdział
+1403|Jest dokładny i nie jest skończony.
+1404|Przepisz użyteczne części
+1405|Zioła, gwiazdy i sposób na składanie kości, który działa.
+1406|Spal ją
+1407|Pali się jak każda inna książka. Trudno uwierzyć, że to już wszystko.
+1408|Trzech ludzi i nakaz
+1409|Znają tytuł, choć go nie ma. „Oddaj nam ją – mówi najstarszy – a nigdy nas tu nie było”.
+1410|Oddaj ją
+1411|Zawijają ją w ołów. Najstarszy patrzy na ciebie ze współczuciem.
+1412|Zaprzecz wszystkiemu
+1413|Szukają i nie znajdują. Leżała na stole.
+1414|Znajdują ją, karzą cię grzywną i zapisują twoje nazwisko.
+1415|Zapytaj księgę
+1416|Zdradza ci tajemnicę najstarszego. Mówisz ją na głos i odchodzą.
+1417|Ostatnia strona
+1418|W twoim rozdziale brakuje jednego zdania. Czeka, aż je napiszesz.
+1419|Na końcu jest pusta strona i pióro, którego wcześniej nie było.
+1420|Pisz
+1421|{?obudził|obudziła} w sobie dar dzięki bezimiennej księdze
+1422|Atrament jest ciepły. Kiedy podnosisz pióro, na ulicy płoną wszystkie latarnie.
+1423|Piszesz jedno prawdziwe zdanie. Księga ci dziękuje i się zamyka.
+1424|Zamknij ją i zakop
+1425|Nic tam nie rośnie, ale nic też nie umiera.
+1426|Zaczyna się od psa
+1427|Twój pies nie żyje. Winna jest jedna osoba: {0}. Sama mówi, że to był lis. Na ulicy padają słowa, których nie da się cofnąć.
+1428|Zabij jedno z ich zwierząt
+1429|To była tylko gęś. Nie kończy się na gęsi.
+1430|Zażądaj zapłaty przed sołtysem
+1431|Zasądzają ci cztery pensy, których nikt nie płaci.
+1432|Przełknij to
+1433|Zakopujesz psa i następnego dnia mówisz „dzień dobry”. W tym roku nic nie jest trudniejsze.
+1434|Stodoła
+1435|W bezwietrzną noc płonie twoje siano. {0} przynosi wiadro, odrobinę za późno.
+1436|Spal ich siano
+1437|Oświetla całą dolinę. Widzisz własne ręce.
+1438|Udowodnij to w sądzie
+1439|Płacą za siano. Sędzia prosi obie strony, żeby przestały.
+1440|Nikt nic nie widział. Wszyscy wiedzą.
+1441|Odnieś im wiadro
+1442|{0} długo patrzy na wiadro. Wiosną na twoim strychu leży nowe siano.
+1443|Wiadro leci za tobą.
+1444|Nóż na jarmarku
+1445|{0} ma swoich ludzi przy koniach. Ty też masz tam swoich.
+1446|{0} zastępuje ci drogę, a patrzy na to pół miasta.
+1447|Walcz
+1448|{?zakończył|zakończyła} dawną waśń zabójstwem
+1449|{0} umiera na słomie między końmi. To koniec, i nikt nie wygrał.
+1450|Powalasz przeciwnika i pozwalasz mu wstać. Potem to już koniec.
+1451|Drugiego noża nie widzisz.
+1452|Niosą cię do domu na furtce. Honorowi, zdaje się, stało się zadość.
+1453|Zaproponuj zgodę przy wszystkich
+1454|{?zakończył|zakończyła} pokojem dawną waśń
+1455|Pijecie z jednego kubka i oboje się krzywicie. Wnuki nie będą wiedziały, czemu tego dnia jest święto.
+1456|Śmieją się, ale tłum nie. Potem jakoś to stygnie.
+1457|Stara piastunka
+1458|Szła dziewięć dni, żeby spojrzeć ci w twarz. „To jego oczy – mówi. – Starego pana. Powiedzieli mu, że dziecko urodziło się martwe”.
+1459|Wysłuchaj jej
+1460|Ma łyżeczkę od chrztu z herbem, zawiniętą w pończochę.
+1461|Daj jej kolację i odeślij do domu
+1462|Zostawia łyżeczkę na stole. Używasz jej do soli.
+1463|Łyżeczka
+1464|Herb należy do rodu, który ma bardzo dużo ziemi i dziedzica o bardzo złym usposobieniu.
+1465|Przeszukaj księgi parafialne
+1466|Jedna strona jest wycięta. Wycięta bardzo równo, z dniem twoich narodzin.
+1467|Daty się nie zgadzają, prawie o rok. Ale księgę widzisz tylko ty.
+1468|Kapłan mówi, że ten rok zjadły myszy.
+1469|Napisz do tego rodu
+1470|Odpowiedź nie przychodzi. Za to ktoś zaczyna chodzić za tobą do domu.
+1471|Powiedz to głośno w karczmie
+1472|Przez tydzień wołają na ciebie „wielmożn{?y panie|a pani}” i rzucają chlebem.
+1473|Dwóch ludzi na moście
+1474|Prawnik
+1475|„Młody pan – mówi jeden z nich – wolałby, żeby panów było mniej”.
+1476|Jest chudy, drogi i zainteresowany. Zaniesie sprawę przed sam dwór.
+1477|Jeden wpada do rzeki. Drugi mówi ci, kto mu zapłacił.
+1478|Zostawiają cię, bo wyglądasz na trupa. To był ich błąd.
+1479|Żyjesz. Postanawiasz, że jesteś dzieckiem swojej matki i niczyim więcej.
+1480|Skacz
+1481|Woda jest bardzo zimna i bardzo mile widziana.
+1482|Wyławiają cię przy młynie i dajesz tej sprawie spokój.
+1483|Zapłać mu ({0})
+1484|Patrzy na twoje buty i przypomina sobie o innym spotkaniu.
+1485|Zaczyna od kupienia sobie kapelusza.
+1486|Daj temu spokój
+1487|Łyżeczkę zatrzymujesz.
+1488|Przed tronem
+1489|Sala jest pełna. Młody dziedzic nie chce na ciebie spojrzeć. Z tronu pada proste pytanie: kim jesteś?
+1490|Opowiedz swoją historię
+1491|Urok i prawda
+1492|Urok i zimna krew
+1493|okazuje się zaginionym dzieckiem szlachetnego rodu
+1494|{?przekonał|przekonała} dwór o swoim szlachetnym pochodzeniu
+1495|Wnoszą portret starego pana i trzymają obok ciebie. Nikt nic nie mówi. Dostajesz swoje nazwisko i część ziemi.
+1496|Wierzą ci. W nocy wyjmujesz łyżeczkę i zastanawiasz się, kto naprawdę był tym dzieckiem.
+1497|podszywanie się pod szlachetny ród
+1498|Z tronu dobiega westchnienie. Dostajesz małą sakiewkę i pokazują ci drzwi kuchenne.
+1499|Powiedz, że jesteś nikim
+1500|Młody dziedzic zamyka oczy. Wieczorem przychodzi sakiewka, bez listu.
+1501|Srebra z opactwa
+1502|{0} zna murarza, który zna kanał. „Wchodzimy i wychodzimy – słyszysz. – Złote kielichy. O dziewiątej wszyscy tam śpią”.
+1503|Wchodzisz w to
+1504|Pod stołem podajecie sobie ręce.
+1505|Za żadne pieniądze
+1506|Wracasz do domu główną ulicą, tak żeby ludzie widzieli.
+1507|Ostrzeż opata
+1508|Tej nocy w kanale świecą latarnie. Jedni ci dziękują, drudzy cię nienawidzą.
+1509|Przygotowania
+1510|Do święta, kiedy wszyscy piją, został miesiąc.
+1511|Zatrudnij się w kuchni
+1512|Poznajesz każde drzwi i zaczynasz lubić ich ser.
+1513|Mają dość kucharzy.
+1514|Wydaj pieniądze na dobre narzędzia
+1515|Naoliwione, owinięte i ciche.
+1516|Zaufaj szczęściu
+1517|Na ogół ci sprzyjało.
+1518|Kanał
+1519|Jest węższy, niż mówił murarz. Nad tobą ktoś bardzo źle śpiewa.
+1520|Idź dalej
+1521|Zręczność i zimna krew
+1522|Jedenaście kielichów, dwa talerze i wysadzana klejnotami dłoń, po której masz złe sny.
+1523|obrabowanie opactwa
+1524|Zawróć
+1525|Słyszysz niemiłe słowo, a potem twój wspólnik też zawraca, tylko szybciej.
+1526|Sprzedaż
+1527|To złoto jest zbyt znane, żeby je sprzedać. {0} chce je przetopić. Kupiec chce je w całości, jutro, w starym młynie.
+1528|Przetopcie i podzielcie się
+1529|Do tygla idzie mnóstwo piękna. Wychodzi z niego trochę mniej pieniędzy.
+1530|Spotkaj się z kupcem
+1531|{?obrabował|obrabowała} opactwo i nikt tego nie wykrył
+1532|Bez słowa odlicza pieniądze. Po latach widzisz te kielichy na bardzo wysokim stole.
+1533|Zostaw je nocą na ołtarzu
+1534|Mówią, że to cud. Tylko ty wiesz, ile ważył.
+1535|Bród
+1536|Tej wiosny utonęło w nim dwoje dzieci i woźnica. Wszyscy zawsze mówią, że powinien tu być most.
+1537|Powiedz, że się tym zajmiesz
+1538|Własne słowa cię zaskakują.
+1539|Przyznaj, że powinien
+1540|Wszyscy dalej tak mówią.
+1541|Kamień kosztuje
+1542|Masz obietnice, muła i rysunek.
+1543|Daj z własnej kieszeni {0}
+1544|Dajesz tyle, ile masz. To mniej, niż było obiecane.
+1545|Pierwszy kamień kładą na twojej monecie.
+1546|Chodź od drzwi do drzwi
+1547|Pensy, jajka, koza i dziewięć dni pracy od młynarza.
+1548|Są za mostem. Nie są za tym, żeby za niego płacić.
+1549|Złóż prośbę do pana
+1550|Pisarz z westchnieniem ją zapisuje.
+1551|Rzeka wzbiera
+1552|Pada od jedenastu dni. Środkowy filar stoi, ale zaprawa jest jeszcze mokra.
+1553|Pracujcie wszyscy przez całą noc
+1554|Siła
+1555|O świcie filar stoi, a ty przy nim, z rękami na kamieniu.
+1556|Osuwa się z dźwiękiem podobnym do kaszlu. Zaczynacie od nowa, skromniej.
+1557|Wycofaj ludzi i czekaj
+1558|Nie śpisz i słuchasz.
+1559|Dzień otwarcia
+1560|Trzy przęsła i kamień z pustym miejscem na nazwisko.
+1561|Jest z drewna, przechyla się i można po nim przejść suchą stopą.
+1562|Zostaw kamień pusty
+1563|{?zbudował|zbudowała} most tam, gdzie był tylko bród
+1564|I tak nazywają go twoim imieniem.
+1565|Każ wykuć swoje nazwisko
+1566|{?zbudował|zbudowała} most i {?podpisał|podpisała} go własnym nazwiskiem
+1567|Kamieniarz robi błąd. Zostanie tam na zawsze.
+1568|Pobieraj myto
+1569|Ludzie chodzą przez bród.
+1570|Czyste studnie i zamiecione ulice
+1571|Przez parę lat mniej ludzi choruje
+1572|Kupy gnoju wyjeżdżają wozami. Ludzie narzekają, że niczym nie pachnie.
+1573|Tani chleb dla ubogich
+1574|Uspokaja ulice
+1575|Kolejka dwa razy okrąża świątynię i jest to cicha kolejka.
+1576|Opłać porządną straż nocną
+1577|Porządek i mniej złodziei
+1578|Mają latarnie, pałki i nowe kapelusze.
+1579|Urządź wielki jarmark
+1580|Handel rośnie
+1581|Kupcy zjeżdżają z czterech hrabstw. Jeden przyprowadza wielbłąda.
+1582|Załóż szkołę miejską
+1583|Dzieci uczą się czytać
+1584|{?założył|założyła} szkołę ({0})
+1585|Trzydzieści ławek, jeden nauczyciel i mnóstwo hałasu.
+1586|Załóż szpital
+1587|Chorzy częściej przeżywają
+1588|{?założył|założyła} szpital ({0})
+1589|Pierwszego dnia jest dwanaście łóżek i dwadzieścioro ludzi w środku.
+1590|Podwyższ mury
+1591|Trudniej je zdobyć
+1592|{?podwyższył|podwyższyła} mury ({0})
+1593|Każdy dom ma tydzień nosić kamienie. Potem każdy będzie twierdził, że nosił dwa.
+1594|Zapłać sobie za fatygę
+1595|Trzecia część skarbony i tajemnica
+1596|{0} staje się „drobnymi naprawami”.
+1597|Ubiegaj się o urząd burmistrza
+1598|Ubiegaj się o miejsce w radzie miasta
+1599|Płacisz za piwo, świece i przemowę. Rada zarządza miejską skarboną.
+1600|Żeby brali cię poważnie, potrzeba {0:g}.
+1601|Zwycięża {0}. Podajecie sobie ręce, bo tak wypada.
+1602|Wybierają kogoś innego.
+1603|{?został burmistrzem|została burmistrzynią} ({0})
+1604|{0} ma w tobie burmistrz{?a|ynię}. Łańcuch jest cięższy, niż wygląda.
+1605|{?wszedł|weszła} do rady miasta ({0})
+1606|{0}: masz miejsce w radzie, klucz do skarbony i widok na wszystko, co tu nie działa.
+1607|Wydaj pieniądze z miejskiej skarbony
+1608|Studnie, chleb, jarmark, szkoła, mury. Burmistrz zawsze stawia na swoim, a rajca musi przekonywać.
+1609|Pisarz z powrotem zamyka księgę.
+1610|W skarbonie jest {0}. Na to potrzeba {1:g}.
+1611|W głosowaniu brakuje jednej ręki i wiesz czyjej.
+1612|Odejdź z rady
+1613|Oddaj klucz.
+1614|Oddajesz klucz. Śpisz do południa.
+1615|Podarunek od garbarzy
+1616|Chcieliby przenieść się w górę rzeki, powyżej studni. Przynoszą {0} i bardzo dobrą szynkę.
+1617|Weź i głosuj za
+1618|Szynka jest wyśmienita. Woda nie.
+1619|Odeślij to
+1620|Wciąż myślisz o tej szynce.
+1621|Odczytaj ich list na głos na placu
+1622|Słychać śmiech. Jedna osoba się nie śmieje.
+1623|Tłum pod ratuszem
+1624|Zaczęło się od ceny chleba. Teraz ma pochodnie i zna twoje imię.
+1625|Wyjdź i przemów
+1626|Odwaga i urok
+1627|Przez godzinę mówisz w deszczu. Idą do domów, głównie po to, żeby kłócić się ze sobą nawzajem.
+1628|Ktoś ma dobre ramię i pół cegły.
+1629|Otwórz skarbonę
+1630|Kosztuje to ponad połowę majątku miasta. Nic nie płonie.
+1631|Wezwij straż
+1632|Po dziesięciu minutach jest po wszystkim. Przy fontannie leżą dwa ciała i nigdy już nie jest całkiem po wszystkim.
+1633|Wyjdź przez kuchnię
+1634|Widzi cię dziecko i latami wszystkim o tym opowiada.
+1635|Stary most
+1636|Murarz mówi, że wytrzyma jeszcze jedną powódź. Przed ostatnią powodzią mówił to samo.
+1637|Odbuduj go teraz
+1638|Powódź przychodzi w marcu i mrucząc, omija most.
+1639|Podeprzyj go
+1640|Wali się nocą, razem z woźnicą i dwoma mułami. Wdowa po nim przychodzi na każde posiedzenie.
+1641|Trzyma się. Nigdy po nim nie chodzisz.
+1642|Pobieraj za niego myto
+1643|Ludzie brodzą.
+1644|Majstrowie i czeladnicy
+1645|Czeladnicy chcą krótszego dnia. Majstrowie chcą, żeby ich wychłostać. Jedni i drudzy siedzą w ratuszu, na dwóch końcach sali.
+1646|Stań po stronie majstrów
+1647|Majstrowie przysyłają wino. Czeladnicy nie przysyłają nic i są na ulicy uprzejmi.
+1648|Stań po stronie czeladników
+1649|Praca kończy się godzinę przed zachodem słońca. Rzeka zapełnia się pływakami.
+1650|Zamknij drzwi, aż się dogadają
+1651|Trwa to do świtu i kosztuje cały ser.
+1652|O świcie zgadzają się co do jednego: co do ciebie.
+1653|Statki w roku zarazy
+1654|Na nabrzeżu stoją rodziny z miasta, które nie odpowiada już na listy.
+1655|Odpraw ich
+1656|Siedzą tam do zmroku, a rano ich nie ma. Nie pytasz, w którą stronę poszli.
+1657|Umieść ich na czterdzieści dni w starych stodołach
+1658|Sam{?|a} przynosisz chleb i zostawiasz go na granicy. Większość z nich wychodzi wiosną.
+1659|Niektórzy byli zdrowi.
+1660|Drugi klucz
+1661|Stary pisarz zsumował „drobne naprawy”. Bardzo przeprasza, że zawraca ci głowę.
+1662|Oddaj wszystko
+1663|Zapisuje to jako darowiznę. Nie jest pewien czyją.
+1664|Zrzuć winę na poprzednika
+1665|Poprzednik nie żyje, co pomaga.
+1666|Zachował kwity. Dostajesz osiem miesięcy więzienia.
+1667|Zachował kwity. Tracisz miejsce w radzie i wielu przyjaciół.
+1668|Zaproponuj mu udział
+1669|Długo myśli, a potem pyta, czy może być w naturze. Przecieka mu dach.
+1670|{0} kłamie
+1671|To dobre kłamstwo, z psem. Można by w nie uwierzyć, tylko że nie macie psa.
+1672|Ukarz
+1673|{0} więcej nie kłamie albo robi to coraz lepiej.
+1674|Zapytaj, co się stało z psem
+1675|Pies wyruszył na morze. Jest teraz admirałem.
+1676|Odpowiedz własnym kłamstwem
+1677|Oboje mówicie o tym z wielką powagą. Trwa to aż do pory snu.
+1678|{0} wraca do domu z rozciętą wargą
+1679|To znowu chłopcy młynarza.
+1680|Naucz, jak się oddaje ({0})
+1681|Przychodzi młynarz, bardzo zły, z chłopcem, który ma rozciętą wargę.
+1682|Idź porozmawiać z młynarzem
+1683|To ustaje. {0} wolał{0?by|aby}, żeby ustało jakoś inaczej.
+1684|Powiedz, że to minie
+1685|Mija. Po czterech latach.
+1686|{0} ma talent
+1687|{0} rysuje węglem na drzwiach stodoły całą ulicę, a wszystkie twarze się zgadzają.
+1688|Znajdź nauczyciela
+1689|Nauczyciel pyta, kto to zrobił, a potem pyta jeszcze raz.
+1690|Powiedz, że to dobra robota
+1691|{0} udaje, że nie słyszy, i przez tydzień jest nie do zniesienia.
+1692|Każ wyszorować drzwi
+1693|Kiedy pada, nadal to widać, bardzo słabo.
+1694|Pytanie przed snem
+1695|„Czy ty umrzesz?” – pyta {0}, jakby chodziło o pogodę.
+1696|Tak, ale jeszcze długo nie
+1697|„Jak długo?” Umawiacie się na sto lat. Chyba wystarczy.
+1698|Każdy umiera
+1699|{0} myśli, a potem pyta o kota.
+1700|Nie
+1701|{0} od razu zasypia. Ty nie.
+1702|{0} wychodzi nocą przez okno
+1703|Wiesz to, bo w rozmarynie leży but. Wiesz też, czyj dom stoi na końcu tej drogi.
+1704|Zabij okno gwoździami
+1705|Jest drugie okno. Dowiadujesz się o nim w czerwcu.
+1706|Nie rygluj drzwi
+1707|Nikt z was nigdy nie mówi o tym ani słowa.
+1708|Czekaj w rozmarynie
+1709|„Dobry wieczór” – mówisz. Krzyk jest tak głośny, że budzi kapłana.
+1710|{0} w końcu to mówi
+1711|„Nie będę taki jak ty”. Chleb wciąż jest w {0?jego|jej} dłoni.
+1712|Dobrze
+1713|{0} zna odpowiedź na wszystko, tylko nie na to.
+1714|Pokaż drzwi
+1715|Mijają dwa tygodnie, zanim któreś z was przejdzie na drugą stronę ulicy.
+1716|Zaproponuj większy udział w decyzjach
+1717|{0} przestawia całą stodołę. Jest, niestety, lepiej.
+1718|{0} ma długi
+1719|To była pewna sprawa, a potem było to już {0}. Przy furtce stoi człowiek, któremu się nie spieszy.
+1720|Zapłać mu
+1721|Przetrząsasz każdy garnek w domu. To za mało, więc zabiera też łóżko.
+1722|{0} obiecuje poprawę. Znasz tę obietnicę, kiedyś brzmiała twoim głosem.
+1723|Niech radzi sobie bez ciebie
+1724|{0} pracuje dwie zimy w garbarni i nigdy więcej się nie zakłada.
+1725|Porozmawiaj z człowiekiem przy furtce
+1726|Bierze trzecią część i kurę. Stwierdzasz, że całkiem go lubisz.
+1727|Za rozmowę dolicza jedną piątą.
+1728|Zasypani śniegiem
+1729|Za drzwiami jest biała ściana. Chleba starczy na dziewięć dni, a jesteście tu wszyscy.
+1730|Opowiadajcie historie
+1731|Szóstego dnia już je zmyślacie i są lepsze.
+1732|Przekop się do sąsiadów
+1733|Mieli chleba na cztery dni. Nikt nie mówi, co mogło się stać.
+1734|Napraw wszystko w domu
+1735|Kiedy topnieje śnieg, masz jedenaście dobrych krzeseł.
+1736|Rzeka jest w kuchni
+1737|Weszła grzecznie, pod drzwiami, około trzeciej nad ranem.
+1738|Ratuj zwierzęta
+1739|Stoisz w wodzie po pierś i trzymasz kozę, która jest wściekła.
+1740|Ratuj pieniądze
+1741|Ratujesz każdego pensa. Dzieci latami mówią o kozie.
+1742|Weź całą ulicę na swój dach
+1743|Jest was tam czternaścioro. Ktoś przyniósł flet.
+1744|Jaskółki
+1745|Znowu zbudowały gniazdo nad twoimi drzwiami, dokładnie tam, gdzie każdy musi przejść.
+1746|Zostaw je
+1747|Do sierpnia wszyscy chodzicie tylnymi drzwiami.
+1748|Przenieś gniazdo
+1749|Do czwartku budują je z powrotem.
+1750|Idzie deszcz
+1751|Jęczmień leży skoszony, a niebo nad wzgórzem ma kolor łupku.
+1752|Pracuj przez noc
+1753|Ostatni wóz wjeżdża pod dach razem z pierwszymi kroplami.
+1754|Najpierw zwieź pole wdowy
+1755|Tracisz trzecią część swojego. Ona do śmierci zostawia ci jajka na progu.
+1756|Zaufaj wiatrowi
+1757|Przechodzi bokiem. Starasz się nie robić mądrej miny.
+1758|Nie przechodzi bokiem.
+1759|Świniobicie
+1760|Trzeba było nie nadawać jej imienia.
+1761|Zrób to szybko
+1762|Boczek jest aż do marca. Nikt nie wymawia imienia.
+1763|Kup raczej boczek
+1764|Świnia dożywa późnej starości i jest olbrzymia i niegrzeczna.
+1765|Poproś sąsiada
+1766|Ty robisz to u niego. To stary układ, i życzliwy.
+1767|Ten sam sen
+1768|Jest dom, który ma o jedne drzwi za dużo. Dziś w nocy trzymasz rękę na klamce.
+1769|Przy stole siedzą wszyscy, których już nie ma, i podnoszą wzrok. Jedno krzesło jest odsunięte. Budzisz się.
+1770|Odwróć się
+1771|Ten sen już nie wraca. Brakuje ci go.
+1772|Ząb
+1773|Od niedzieli nie myślisz o niczym innym.
+1774|Idź do kowala
+1775|Ma szczypce, ramiona i pewien takt. Zanim powiesz „nie”, jest po wszystkim.
+1776|Goździki i cierpliwość
+1777|Po miesiącu samo przestaje. Nie jesteś już tą samą osobą.
+1778|Ofiaruj go świętemu
+1779|Wypada podczas błogosławieństwa. Jesteś małym miejscowym cudem.
+1780|Święty ma innych petentów.
+1781|List do kogoś innego
+1782|Jest zaadresowany do osoby, która mieszkała w twoim domu czterdzieści lat temu. To oświadczyny.
+1783|Przeczytaj do końca
+1784|Napisano tam: będę czekać przy młynie w każdą niedzielę, aż odpowiesz.
+1785|Odszukaj adresata
+1786|To kobieta, ma siedemdziesiąt lat. Czyta na stojąco. „Głupiec” – mówi i prosi, żeby podać jej buty.
+1787|Nikt nie pamięta. W którąś niedzielę idziesz pod młyn, tylko popatrzeć.
+1788|To była prywatna sprawa.
+1789|Zakład
+1790|Późnym wieczorem cała karczma jest zgodna: nie przepłyniesz rzeki tam i z powrotem.
+1791|Przepłyń
+1792|Dotykasz drugiego brzegu, robisz nieprzyzwoity gest i płyniesz do domu.
+1793|Milę niżej wyławiają cię za włosy.
+1794|Postaw na kogoś innego
+1795|Udaje się. Wygrywasz {0}.
+1796|Udaje się w połowie.
+1797|Przyznaj, że nie przepłyniesz
+1798|To najmądrzejsze zdanie tego wieczoru i nikt go nie słyszy.
+1799|Cmentarz
+1800|Przychodzisz wyrwać chwasty. Zauważasz, że znasz tu więcej ludzi niż na ulicy.
+1801|Wypowiedz wszystkie imiona
+1802|Zajmuje to większą część popołudnia. Nie pomijasz nikogo, nawet tych, których nie lubisz.
+1803|Wybierz miejsce dla siebie
+1804|Pod cisem, przy murze, z widokiem na drogę. Dobrze mieć to ustalone.
+1805|Wróć do żywych
+1806|Po drodze kupujesz ciasto.
+1807|Twoje miejsce w radzie dostaje ktoś inny.
+1808|{0}: nowe głosowanie. Zostajesz na urzędzie, tytuł ten sam: {1}.
+1809|rajca
+1810|{0}: nowe głosowanie. Wybierają kogoś innego. Tracisz urząd ({1}).
+1811|miejsce w radzie

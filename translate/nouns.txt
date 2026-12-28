@@ -1,0 +1,396 @@
+child|dziecko|||n
+children|dzieci
+daughter|córka|||f
+son|syn|||m
+girl|dziewczynka|||f
+boy|chłopiec|||m
+husband|mąż|||m
+wife|żona|||f
+mother|matka|||f
+father|ojciec|||m
+mother and father|matka i ojciec
+sister|siostra|||f
+brother|brat|||m
+beloved|{?ukochany|ukochana}
+friend|{?przyjaciel|przyjaciółka}
+enemy|{?wróg|wroga dusza}
+rival|{?rywal|rywalka}
+granddaughter|wnuczka|||f
+grandson|wnuk|||m
+acquaintance|{?znajomy|znajoma}
+has a secret|ma tajemnicę
+first|pierwsze
+second|drugie
+third|trzecie
+fourth|czwarte
+fifth|piąte
+sixth|szóste
+seventh|siódme
+eighth|ósme
+ninth|dziewiąte
+tenth|dziesiąte
+thralls|niewolni
+serfs|poddani
+townsfolk|mieszczanie
+clergy|duchowni
+gentry|ziemianie
+nobility|szlachta
+nobody|nikt
+strong|{?silny|silna}
+frail|{?wątły|wątła}
+hardy|{?wytrzymały|wytrzymała}
+sickly|{?chorowity|chorowita}
+nimble|{?zwinny|zwinna}
+clumsy|{?niezdarny|niezdarna}
+clever|{?mądry|mądra}
+slow|{?powolny|powolna}
+charming|{?uroczy|urocza}
+awkward|{?niezręczny|niezręczna}
+brave|{?odważny|odważna}
+timid|{?bojaźliwy|bojaźliwa}
+devout|{?pobożny|pobożna}
+irreverent|{?bezbożny|bezbożna}
+ambitious|{?ambitny|ambitna}
+content|{?zadowolony z życia|zadowolona z życia}
+honest|{?uczciwy|uczciwa}
+sly|{?przebiegły|przebiegła}
+kind|{?dobry|dobra}
+hard-hearted|{?nieczuły|nieczuła}
+quick-tempered|{?porywczy|porywcza}
+even-tempered|{?opanowany|opanowana}
+hard-working|{?pracowity|pracowita}
+idle|{?leniwy|leniwa}
+skill|umiejętność
+Skill|Umiejętność
+arms|walka
+Arms|Walka
+courage|odwaga
+Courage|Odwaga
+charm|urok
+Charm|Urok
+wits|spryt
+Wits|Spryt
+honesty|uczciwość
+Honesty|Uczciwość
+diligence|pracowitość
+Diligence|Pracowitość
+kindness|dobroć
+Kindness|Dobroć
+command|dowodzenie
+Command|Dowodzenie
+renown|sława
+Renown|Sława
+learning|wiedza
+Learning|Wiedza
+agility|zręczność
+Agility|Zręczność
+Strength|Siła
+strength|siła
+Intellect|Intelekt
+intellect|intelekt
+Constitution|Wytrzymałość
+Ambition|Ambicja
+Piety|Pobożność
+Temper|Porywczość
+Hardiness|Hart
+Trade|Zawód
+Ordinary|Zwyczajna szansa
+blade|miecz
+armour|zbroja
+clothes|ubranie
+books|książki
+horse|koń
+serjeant|{?sierżant|sierżantka}
+captain|kapitan
+marshal|{?marszałek|marszałkini}
+dean|{?dziekan|dziekanka}
+provost|{?prepozyt|prepozytka}
+master|{?mistrz|mistrzyni}
+mayor|burmistrz
+mate|{?bosman|bosmanka}
+admiral|{?admirał|admiralka}
+doctor|{?doktor|doktorka}
+rector|rektor
+adept|{?adept|adeptka}
+magister|magister
+archmage|{?arcymag|arcymagini}
+chamberlain|szambelan
+chancellor|{?kanclerz|kanclerka}
+hayward|{?polowy|polowa}
+reeve|{?sołtys|sołtyska}
+bailiff|{?ekonom|ekonomka}
+foreman|{?brygadzista|brygadzistka}
+workshop|warsztat
+inn|gospoda
+mill|młyn||młyn
+home|dom
+walls|mury||mury
+new walls|nowe mury||nowe mury
+trade|handel
+war|wojna
+smuggling|przemyt
+desertion|dezercja
+robbery|rozbój
+theft|kradzież
+manslaughter|zabójstwo
+murder|morderstwo
+the letters|litery
+letters|litery
+enlist|zaciąg
+haunts|nęka
+more|więcej
+less|mniej
+provinces|prowincje
+province|prowincję
+priest|{?kapłan|kapłanka}
+druid|{?druid|druidka}
+hierophant|{?hierofant|hierofantka}
+lampbearer|{?lampnik|lampniczka}
+sky-seer|{?wieszcz nieba|wieszczka nieba}
+elder|{?starszy|starsza} rodu
+forge-priest|{?kapłan|kapłanka} kuźni
+blood-speaker|{?głosiciel|głosicielka} krwi
+preacher|{?kaznodzieja|kaznodziejka}
+zealot|{?gorliwiec|gorliwa wyznawczyni}
+mender|{?uzdrowiciel|uzdrowicielka}
+farmer|{?rolnik|rolniczka}
+herder|{?pasterz|pasterka}
+fisher|{?rybak|rybaczka}
+woodcutter|{?drwal|drwalka}
+miner|{?górnik|górniczka}
+hunter|{?łowca|łowczyni}
+miller|{?młynarz|młynarka}
+baker|{?piekarz|piekarka}
+brewer|{?piwowar|piwowarka}
+smith|{?kowal|kowalka}
+carpenter|{?stolarz|stolarka}
+mason|{?murarz|murarka}
+weaver|{?tkacz|tkaczka}
+tailor|{?krawiec|krawcowa}
+tanner|{?garbarz|garbarka}
+potter|{?garncarz|garncarka}
+butcher|{?rzeźnik|rzeźniczka}
+merchant|{?kupiec|kupcowa}
+pedlar|{?domokrążca|domokrążczyni}
+innkeeper|{?karczmarz|karczmarka}
+sailor|{?żeglarz|żeglarka}
+servant|{?służący|służąca}
+labourer|{?wyrobnik|wyrobnica}
+soldier|{?żołnierz|żołnierka}
+knight|{?rycerz|rycerka}
+guard|{?strażnik|strażniczka}
+monk|{?mnich|mniszka}
+bishop|{?biskup|biskupka}
+scholar|{?uczony|uczona}
+scribe|{?pisarz|pisarka}
+physician|{?medyk|medyczka}
+midwife|{?akuszer|położna}
+mage|{?mag|magini}
+minstrel|{?minstrel|minstrelka}
+thief|{?złodziej|złodziejka}
+beggar|{?żebrak|żebraczka}
+steward|{?rządca|rządczyni}
+lord|{?pan włości|pani włości}
+ruler|{?władca|władczyni}
+courtier|{?dworzanin|dworka}
+homemaker|{?gospodarz domu|gospodyni domowa}
+jeweller|{?złotnik|złotniczka}
+armourer|{?płatnerz|płatnerka}
+banker|{?bankier|bankierka}
+adventurer|{?poszukiwacz|poszukiwaczka} przygód
+gravedigger|{?grabarz|grabarka}
+executioner|{?kat|katka}
+shipwright|{?szkutnik|szkutniczka}
+apothecary|{?aptekarz|aptekarka}
+retired|na odpoczynku
+outlaw|{?banita|banitka}
+squire|{?giermek|giermkini}
+plague|dżuma|dżumy|dżumę
+smallpox|ospa|ospy|ospę
+measles|odra|odry|odrę
+the bloody flux|krwawa biegunka|krwawej biegunki|krwawą biegunkę
+camp fever|gorączka obozowa|gorączki obozowej|gorączkę obozową
+the sweat|poty|potów|poty
+greywither|szare więdnięcie|szarego więdnięcia|szare więdnięcie
+marsh ague|gorączka bagienna|gorączki bagiennej|gorączkę bagienną
+a festering wound|ropiejąca rana|ropiejącej rany|ropiejącą ranę
+fever|gorączka|gorączki|gorączkę
+wounds|rany
+old age|starość
+infant weakness|słabość niemowlęca
+childbirth|poród
+hunger|głód
+battle|bitwa
+the sack of their home|splądrowanie domu
+an accident|wypadek
+execution|egzekucja
+a beast|bestia
+consumption|suchoty|suchot|suchoty
+leprosy|trąd|trądu|trąd
+illness|choroba
+a duel|pojedynek
+a witch trial|proces o czary
+wild magic|dzika magia
+drowning|utonięcie
+grief|żal
+maimed|{?okaleczony|okaleczona}
+blind|{?niewidomy|niewidoma}
+lame|{?kulawy|kulawa}
+leprous|{?trędowaty|trędowata}
+consumptive|{?chory|chora} na suchoty
+barren|{?bezpłodny|bezpłodna}
+pox-scarred|ze śladami ospy
+lake|jezioro
+woodland|las
+plains|równiny
+steppe|step
+desert|pustynia
+marsh|bagna
+hills|wzgórza
+mountains|góry
+hamlet|przysiółek
+village|wieś
+town|miasteczko
+city|miasto
+farming|rolnictwo
+fishing|rybołówstwo
+mining|górnictwo
+forest|las
+pasture|pastwiska
+salt|sól
+vineyard|winnice
+church|świątynia||świątynię
+market|targ||targ
+school|szkoła||szkołę
+hospital|szpital||szpital
+castle|zamek||zamek
+port|port||port
+mine|kopalnia||kopalnię
+abbey|opactwo||opactwo
+cathedral|katedra||katedrę
+wizards' tower|wieża czarodziejów||wieżę czarodziejów
+guildhall|dom cechowy||dom cechowy
+tourney ground|plac turniejowy||plac turniejowy
+Grain|Zboże|Zboża|Zboże
+Meat|Mięso|Mięsa|Mięso
+Fish|Ryby|Ryb|Ryby
+Salt|Sól|Soli|Sól
+Timber|Drewno|Drewna|Drewno
+Wool|Wełna|Wełny|Wełnę
+Iron|Żelazo|Żelaza|Żelazo
+Cloth|Sukno|Sukna|Sukno
+Tools|Narzędzia|Narzędzi|Narzędzia
+Ale and wine|Piwo i wino|Piwa i wina|Piwo i wino
+Luxuries|Zbytki|Zbytków|Zbytki
+Weapons|Broń|Broni|Broń
+dragon|smok
+troll|troll
+faith|wiara
+rebellion|bunt
+border land|ziemia graniczna
+black|czarne
+brown|brązowe
+chestnut|kasztanowe
+auburn|kasztanoworude
+red|rude
+fair|jasne
+white-blond|prawie białe
+dark|ciemne
+hazel|piwne
+green|zielone
+grey|siwe
+eyes:grey|szare
+blue|niebieskie
+amber|bursztynowe
+thin|{?chudy|chuda}
+lean|{?szczupły|szczupła}
+average|przeciętnej budowy
+sturdy|{?krzepki|krzepka}
+broad|{?barczysty|barczysta}
+heavy|{?tęgi|tęga}
+huge|{?ogromny|ogromna}
+short|{?niski|niska}
+shortish|{?raczej niski|raczej niska}
+middling|średniego wzrostu
+tall|{?wysoki|wysoka}
+towering|{?olbrzymi|olbrzymia}
+drowned|{?utonął|utonęła}
+died of plague|{?umarł|umarła} na dżumę
+died of smallpox|{?umarł|umarła} na ospę
+died of measles|{?umarł|umarła} na odrę
+died of the bloody flux|{?umarł|umarła} na krwawą biegunkę
+died of camp fever|{?umarł|umarła} na gorączkę obozową
+died of the sweat|{?umarł|umarła} na poty
+died of greywither|{?umarł|umarła} na szare więdnięcie
+died of marsh ague|{?umarł|umarła} na gorączkę bagienną
+died of wounds|{?umarł|umarła} od ran
+died of fever|{?umarł|umarła} na gorączkę
+died of old age|{?umarł|umarła} ze starości
+died of infant weakness|{?umarł|umarła} w niemowlęctwie
+died of hunger|{?umarł|umarła} z głodu
+died of consumption|{?umarł|umarła} na suchoty
+died of leprosy|{?umarł|umarła} na trąd
+died of illness|{?umarł|umarła} z choroby
+died of grief|{?umarł|umarła} z żalu
+died of |{?umarł|umarła}, przyczyna nieznana
+nothing|nic
+penniless|bez grosza
+you|ty
+in|w
+to|do
+battles|bitwy
+truce|rozejm
+hostile|wrogość
+friendly|przyjaźń
+wary|nieufność
+ally|sojusznik
+peace|pokój
+occupied|pod okupacją
+ordinary|zwyczajna
+harsh|surowa
+people|ludzi
+person|osoba
+Peace|Pokój
+War|Wojna
+Ally|Sojusz
+Gift|Dar
+Follow|Śledź
+Name|Imię
+Yes|Tak
+No|Nie
+Married|Po ślubie
+thing|rzecz
+things|rzeczy
+Realm|Kraj
+Faith|Wiara
+Work|Praca
+Lord|Pan
+Mayor|Burmistrz
+Menu|Menu
+Home|Dom
+heresy|herezja|herezji|herezję|f
+riot|rozruchy|rozruchów
+forgery|fałszerstwo|fałszerstwa||n
+mutiny|bunt|buntu
+High Hearthkeeper|{?Wielki Strażnik Ogniska|Wielka Strażniczka Ogniska}
+Archdruid|Arcydruid|Arcydruida|Arcydruida|m
+Archdruidess|Arcydruidka|Arcydruidki|Arcydruidkę|f
+Grand Hierophant|{?Wielki Hierofant|Wielka Hierofantka}
+Keeper of the Lantern|{?Strażnik Latarni|Strażniczka Latarni}
+Voice of the Sky|Głos Nieba|Głosu Nieba||m
+Eldest|{?Najstarszy|Najstarsza}
+Master of the Forge|Mistrz Kuźni|Mistrza Kuźni|Mistrza Kuźni|m
+Mistress of the Forge|Mistrzyni Kuźni|Mistrzyni Kuźni|Mistrzynię Kuźni|f
+High Blood-speaker|{?Wielki Mówca Krwi|Wielka Mówczyni Krwi}
+First Preacher|{?Pierwszy Kaznodzieja|Pierwsza Kaznodziejka}
+First of the Few|{?Pierwszy z Nielicznych|Pierwsza z Nielicznych}
+First Mender|{?Pierwszy Naprawiacz|Pierwsza Naprawiaczka}
+grand marshal|wielki marszałek|wielkiego marszałka|wielkiego marszałka|m
+treasurer|skarbnik|skarbnika|skarbnika|m
+spymaster|mistrz szpiegów|mistrza szpiegów|mistrza szpiegów|m
+chief justice|najwyższy sędzia|najwyższego sędziego|najwyższego sędziego|m
+court chaplain|kapelan dworski|kapelana dworskiego|kapelana dworskiego|m
+host of the dead|horda umarłych|hordy umarłych|hordę umarłych|f
+vampire|wampir|wampira|wampira|m
+a dark rite|mroczny obrzęd|mrocznego obrzędu|mroczny obrzęd|m
+the wrath of heaven|gniew niebios|gniewu niebios|gniew niebios|m

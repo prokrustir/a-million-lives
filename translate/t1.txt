@@ -1,0 +1,795 @@
+202|Staw przy młynie
+203|Starsze dzieci namawiają cię, żeby przejść po mokrej belce nad młynówką.
+204|Przejdź
+205|Dotykasz słupa po drugiej stronie i wracasz z rozłożonymi rękami, dumnie jak król.
+206|Wpadasz do wody. Chłopak od młynarza wyciąga cię za włosy.
+207|Powiedz, że to głupie
+208|Śmieją się, ale nikt inny też nie próbuje.
+209|Wepchnij najgłośniejszego
+210|Dostajesz za to lanie. Było warto.
+211|Opowieść przy ogniu
+212|Stary żołnierz, pijany i życzliwy, opowiada ci o świecie za wzgórzami.
+213|Zapytaj o bitwy
+214|Śnią ci się chorągwie.
+215|Zapytaj o dalekie miasta
+216|Rysujesz wieże patykiem w popiele.
+217|Zapytaj, co się stało z jego przyjaciółmi
+218|Długo milczy, a potem kładzie ci rękę na głowie.
+219|{0} zabiera ci chleb
+220|{0} ma nad tobą przewagę wzrostu i robi to już trzeci dzień z rzędu.
+221|Czwartego razu nie ma.
+222|Tracisz ząb, ale nie dumę.
+223|Spróbuj się zaprzyjaźnić
+224|Następnego dnia przynosisz dwie kromki. {0} nie wie, co powiedzieć.
+225|Tracisz obie kromki.
+226|Powiedz komuś dorosłemu
+227|Jest za to lanie, i przez cały czas ktoś patrzy prosto na ciebie.
+228|Znaki na stronie
+229|Wędrowny {0} widzi, jak wpatrujesz się w księgę, i proponuje, że będzie cię uczyć tak długo, jak długo potrwa deszcz.
+230|Naucz się każdej litery, jakiej zdołasz
+231|Zanim niebo się przejaśni, umiesz czytać.
+232|Uczysz się połowy liter i własnego imienia.
+233|Poproś raczej o święte opowieści
+234|Pamiętasz je przez całe życie.
+235|Wymknij się na dwór
+236|Kałuże są wyśmienite.
+237|Pomoc w domu
+238|{0?Twój|Twoja|Twoje} {0} ledwo stoi na nogach, a pracy jest dwa razy więcej, niż powinno.
+239|Pracuj obok aż do zmroku
+240|{0?Twój|Twoja|Twoje} {0} nic nie mówi i daje ci większą miskę.
+241|Zrób swoje i nic ponadto
+242|Co sprawiedliwe, to sprawiedliwe.
+243|Schowaj się na sianie
+244|Śpisz znakomicie.
+245|Świeca
+246|Marzniesz i złościsz się, patrzysz na zgaszoną świecę, a ona się zapala.
+247|Powiedz rodzinie
+248|Każą ci przysiąc, że nigdy nie zrobisz tego na oczach innych.
+249|Nie mów nikomu
+250|Gasisz ją. Zapalasz znowu. Gasisz.
+251|Spróbuj jeszcze raz, z większym ogniem
+252|Płonie pół strzechy. Wszyscy winią lampę.
+253|Wygłodzony pies
+254|Idzie za tobą do domu i kładzie się w progu.
+255|Zatrzymaj go
+256|Nazywasz go Jeżyna.
+257|Przepędź go
+258|Dwa razy ogląda się za siebie.
+259|Stary pies
+260|Dziś rano już nie wstał. Był z tobą ponad dziewięć lat.
+261|Pochowaj go pod jabłonią
+262|Siedzisz tam, dopóki nie zgaśnie światło.
+263|Weź się za codzienne sprawy
+264|Robota czeka.
+265|Widujesz {0?go|ją} od dawna, na targu i w święta. Dzisiaj {0?on|ona} też patrzy na ciebie. Lat {3}, {4}, {5}.
+266|Podejdź i zagadaj
+267|Rozmawiacie, aż dzwony biją na wieczór. To miłość, i to z obu stron.
+268|Mówisz coś o pogodzie. Będziesz o tym myśleć tygodniami.
+269|Wyślij drobny podarek
+270|W następne święto {0} ma na sobie tę wstążkę.
+271|Chwila mija.
+272|Rodzina znalazła ci kogoś
+273|{0?Twój|Twoja|Twoje} {0} rozmawia już z tamtą rodziną. {1}, lat {2}, {3}, {4}. Mówią, że {5?jest|jest} {6}.
+274|Zgódź się
+275|Przeprowadzasz się. Twój nowy dom to {0}.
+276|Bierzecie ślub, ty i {0}.
+277|Poproś najpierw o spotkanie
+278|{0} ci się podoba. Jest czas na decyzję.
+279|Ty i {0} nie macie sobie nic do powiedzenia.
+280|{0?Twój|Twoja|Twoje} {0} nie odzywa się do ciebie przez tydzień.
+281|Noc świętojańska
+282|Na wzgórzu płonie ognisko, grają skrzypce, a piwa jest za dużo.
+283|Tańcz do świtu
+284|Przez większą część nocy tańczysz z {0:i}.
+285|Twoje buty tego nie przeżywają.
+286|Skacz przez ogień
+287|Lądujesz źle i osmalasz sobie nogi.
+288|Wszyscy ryczą z zachwytu.
+289|Wracaj wcześnie do domu
+290|Słyszysz to wszystko przez okiennice.
+291|{0} chce odpowiedzi
+292|„Nie możemy wiecznie spotykać się za stodołą dziesięcinną – {0?mówi|mówi}. – Weź ze mną ślub albo daj mi odejść”.
+293|Weź ślub
+294|ślub z miłości: {0}
+295|W wietrzny poranek, przy sześciorgu gości, bierzesz ślub z {0:i}.
+296|Poproś o więcej czasu
+297|{0} kiwa głową i patrzy gdzie indziej.
+298|Daj odejść
+299|Patrzysz, jak latarnia oddala się drogą.
+300|Kłótnia z {0:i}
+301|Zaczęło się od dzbanka na mleko, a teraz chodzi już o wszystko.
+302|Znowu późno wracasz do domu.
+303|{0} mówi, że bardziej zależy ci na pracy niż na tym domu.
+304|Chodzi o twoją teściową.
+305|Wysłuchaj i przeproś
+306|Życzliwość
+307|Siedzicie do późna, a na koniec śmiejecie się z dzbanka.
+308|Przepraszasz niewłaściwym tonem.
+309|Odkrzyknij
+310|Sąsiedzi słyszą wszystko.
+311|Idź do karczmy
+312|Piwo jest kwaśne. Ty też.
+313|Dłoń na twoim rękawie
+314|{0} staje bliżej, niż trzeba. „Nikt by się nie dowiedział”.
+315|Pójdź z tą osobą
+316|Rano {0} już wie, bo wie cała ulica.
+317|Nikt nie wie. Na razie.
+318|Zabierz rękaw
+319|Wracasz do domu najkrótszą drogą.
+320|{0} ma gorączkę
+321|{0?Twój|Twoja|Twoje} {0} płonie jak kamień wyjęty z ognia i nie chce się dobudzić.
+322|Wezwij medyka ({0})
+323|Nic nie pomaga. {0} umiera przed świtem.
+324|Trzeciego dnia {0} otwiera oczy i prosi o chleb.
+325|Czuwaj przez kolejne noce
+326|Trzymasz {0?go|ją} za rękę, kiedy to się kończy.
+327|O wschodzie słońca gorączka spada.
+328|Zaufaj wierze
+329|{0} umiera. Ludzie mówią, że tak miało być.
+330|Cud, mówi sąsiadka. Może.
+331|{0} dobrze rokuje
+332|Wszyscy to widzą: {0?twój|twoja|twoje} {0} wyróżnia się wśród innych. Cecha: {1}.
+333|Zachęcaj
+334|{0} promienieje.
+335|Naucz pokory
+336|Duma to marna kolacja.
+337|Zrób z tego użytek
+338|Już teraz trochę się to opłaca.
+339|Kłopot: {0}
+340|{0?Twój|Twoja|Twoje} {0} sprawia kłopoty. Chodzi o {1}.
+341|przegrywanie w kości cudzych pieniędzy
+342|schadzki z kimś, kto ma już ślub za sobą
+343|bójki za karczmą
+344|gadanie o tym, żeby wyruszyć na wojnę
+345|Bądź surow{?y|a}
+346|Przez miesiąc w domu panuje cisza, ale to działa.
+347|Porozmawiaj spokojnie
+348|{0} słucha. Naprawdę słucha.
+349|{0} przewraca oczami.
+350|Spłać długi i nic nie mów
+351|To się powtórzy.
+352|{0?Twój|Twoja|Twoje} {0} podupada na zdrowiu
+353|{0} nie radzi już sobie {0?sam|sama}.
+354|Przyjmij pod swój dach
+355|{0} siedzi przy twoim ogniu i narzeka na zupę.
+356|Co miesiąc posyłaj pieniądze
+357|To uspokaja sumienie.
+358|Zostaw to innym
+359|Rodzina to zapamięta.
+360|Spadek
+361|{0} mówi, że dobre pastwisko dawno obiecano komu innemu i że zawsze o tym wiesz, tylko milczysz.
+362|Ustąp
+363|Pokój kosztuje cię jedno pole.
+364|Idź do sądu
+365|Zyskujesz pole, a tracisz miejsce przy zimowym stole.
+366|Tracisz pole i płacisz obu prawnikom.
+367|Podzielcie się
+368|Odmierzacie je razem krokami i spieracie się o długość waszych stóp.
+369|Bogate zamówienie
+370|Wieść o twoim fachu się rozeszła ({0}). Bogaty nieznajomy chce mieć coś zrobione do końca miesiąca.
+371|Przyjmij
+372|To najlepsza praca w twoim życiu. Zapłata: {0}.
+373|Nie zdążasz na czas. Nieznajomy odchodzi i nie płaci.
+374|Odmów, i tak masz dość roboty
+375|Śpisz spokojnie.
+376|Wypadek przy pracy
+377|Pęka lina.
+378|Belka się osuwa.
+379|Koń ponosi.
+380|Rusztowanie jęczy i się wali.
+381|Rzuć się w bok
+382|Leżysz na plecach i patrzysz w niebo, cał{?y|a} i zdr{?ów|owa}.
+383|Zostanie ci to do końca życia.
+384|Dwa żebra i nadgarstek.
+385|Najpierw wyciągnij towarzysza
+386|{0} zawdzięcza ci życie i mówi o tym każdemu.
+387|Obaj wychodzicie cało.
+388|Przygniata cię do ściany, ale on żyje.
+389|Surowy majster
+390|Obrywasz za cudzy błąd.
+391|Znieś to i ucz się
+392|Stajesz się bardzo dobr{?y|a} w swoim fachu, i to bardzo cicho.
+393|Odpowiedz mu
+394|Lądujesz na ulicy, zanim skończysz zdanie.
+395|Patrzy na ciebie, po czym mruczy. Więcej się to nie zdarza.
+396|Zepsuj następną partię
+397|Nigdy nie dochodzi, dlaczego.
+398|Ludzie na drodze
+399|Jest ich czterech, a jeden ma kuszę.
+400|Dwóch ucieka. Dwóch się nie podnosi.
+401|Budzisz się w rowie bez butów.
+402|Wygadaj się z tego
+403|Okazuje się, że znasz jego kuzyna.
+404|Pozwalają ci skończyć, zanim cię obrabują.
+405|Są przy tym bardzo grzeczni.
+406|Złote żniwa
+407|Zniszczone plony
+408|Żniwa
+409|Kłosy ciężko zwisają. Przed deszczem potrzebna jest każda para rąk.
+410|Czarne łodygi i błoto. Nie wystarczy.
+411|Wystarczy. Musi.
+412|Pracuj do upadłego
+413|Zwozisz każdy snop.
+414|Pomóż też wdowie z sąsiedztwa
+415|{0} ci tego nie zapomni.
+416|Ludzie to widzą.
+417|Ukryj parę worków przed pańskim ekonomem
+418|oszukiwanie pana
+419|Leżą pod podłogą, a podłóg nikt nie liczy.
+420|Chleb podrożał
+421|Przed piekarnią stoi tłum i ktoś już podniósł kamień.
+422|Okiennice pękają. Biegniesz do domu z sześcioma bochenkami pod koszulą.
+423|Uspokój ich
+424|Odkładają kamienie. Ktoś zaczyna płakać.
+425|Pierwszy kamień trafia w ciebie.
+426|Kup chleb dla wszystkich
+427|Niosą cię do domu na rękach.
+428|Wróć do domu i zarygluj drzwi
+429|Słyszysz brzęk szkła.
+430|Kuzyn z pomysłem
+431|Ma mapę, wspólnika i statek, któremu brakuje tylko odrobiny pieniędzy.
+432|Zainwestuj dziesiątą część gotówki
+433|Wbrew rozsądkowi wraca potrójnie: {0}.
+434|Pieniędzy już nigdy nie widzisz. Kuzyna widujesz na każdym weselu.
+435|Odmów
+436|W ciągu godziny znajduje kogoś innego.
+437|Poborca podatkowy
+438|Mówi, że zalegasz z podatkiem za rok przedostatni: {0}.
+439|Zapłać
+440|Coś zapisuje i nie pokazuje ci co.
+441|Poproś o wgląd do ksiąg
+442|Tej sumy tam nie ma. On przypomina sobie o innym spotkaniu.
+443|Każe ci zapłacić za samo czytanie.
+444|Schowaj się w piwnicy
+445|Puka przez jakiś czas.
+446|Zagląda do piwnicy.
+447|{0} przesuwa kamień graniczny
+448|Tylko o łokieć. Tylko nocą.
+449|Przesuń go z powrotem, za dnia
+450|{0} patrzy od progu.
+451|Przesuń go o dwa łokcie dalej
+452|Teraz to już wojna.
+453|Postaw dzban i dogadajcie się
+454|Na dnie dzbana ustalacie, że razem wykopiecie rów.
+455|Na dnie dzbana oboje już krzyczycie.
+456|Odpuść
+457|Za rok przesunie się znowu.
+458|Pożar!
+459|Trzy domy dalej płonie strzecha, a wiatr wieje w złą stronę.
+460|Wbiegnij po tych, którzy są w środku
+461|Wali się dach.
+462|{?uratował|uratowała} komuś życie w pożarze
+463|{0}: tę osobę wynosisz przez dym na własnych plecach.
+464|Wyprowadzasz ich.
+465|Dołącz do łańcucha z wiadrami
+466|O świcie okazuje się, że przepadły tylko dwa domy.
+467|Ratuj własny dobytek
+468|Twój dom nie płonie. Ludzie widzieli, jak wynosisz cynowe talerze.
+469|Czary
+470|Na twoich drzwiach ktoś wypisał to słowo smołą.
+471|Staw im czoło na placu
+472|Pytasz, komu z nich stała się przez ciebie krzywda. Nikt nie odpowiada.
+473|Drewno jest już zebrane.
+474|Poddają cię próbie wody. Wyciągają cię ledwo żyw{?ego|ą}.
+475|Wyjedź jeszcze dziś w nocy
+476|Zabierasz tyle, ile uniesie muł.
+477|Oskarż kogoś innego
+478|{0} płonie zamiast ciebie.
+479|Tłum się odwraca. Na razie.
+480|Obcy u drzwi
+481|Przemoczeni, kulejący i uprzejmi. Proszą o kąt przy ogniu.
+482|Wpuść ich
+483|Rano nie ma ani ich, ani srebra.
+484|{?przygarnął|przygarnęła} nieznajomego, który okazał się wielkim panem
+485|Miesiąc później jeździec przywozi sakiewkę i list z pieczęcią.
+486|Czytali wszystko. Rozmawiacie do świtu.
+487|Przed odejściem naprawiają ci furtkę.
+488|Wskaż im drogę do świątyni
+489|I tak ci dziękują.
+490|Poszczuj ich psem
+491|Słuchasz, jak odchodzą.
+492|Chcą, żebyś mówi{?ł|ła} w ich imieniu
+493|{0}: tutejsi ludzie proszą, żeby twój urząd brzmiał odtąd: {1}.
+494|rajca
+495|{?został wybrany|została wybrana} na głos mieszkańców ({0})
+496|Dostajesz w spadku czterdzieści sporów i bardzo duży klucz.
+497|Wybierają zamiast ciebie głupca.
+498|{0} ma kłopoty
+499|{0} przychodzi do ciebie nocą. „Nie prosił{0?bym|abym}, gdyby był ktoś inny”.
+500|Pomóż, cokolwiek to jest
+501|Sporo cię to kosztuje. {0} to odtąd przyjaźń na całe życie.
+502|Daj radę
+503|To dobra rada i żadna pomoc.
+504|Powiedz, że nie masz czasu
+505|Schodek nawet nie skrzypi. To musiał być bieg.
+506|{0} rozsiewa kłamstwa
+507|Ludzie milkną, kiedy wchodzisz. {0} nie próżnuje.
+508|Odpowiedz publicznie
+509|Cała izba się śmieje, i to nie z ciebie.
+510|Im więcej mówisz, tym gorzej to brzmi.
+511|Zaczekaj w zaułku
+512|{0} nie mówi nic więcej, z braku zębów.
+513|{0} nie przychodzi {0?sam|sama}.
+514|Bądź ponad to
+515|To długa wspinaczka.
+516|Pytanie w środku nocy
+517|Budzisz się przed świtem i nie ma już tej pewności.
+518|Módl się, aż wróci
+519|Wraca, trochę odmieniona.
+520|Przeczytaj, co pisali wątpiący
+521|Oni też się bali.
+522|Śpij dalej
+523|Kogut rozstrzyga sprawę.
+524|Światło na polu
+525|Stoi nad jęczmieniem i wymawia twoje imię.
+526|Powiedz wszystkim
+527|{?miał|miała} widzenie, i ludzie uwierzyli
+528|Pod koniec tygodnia przychodzą pielgrzymi.
+529|Pod koniec tygodnia wszyscy z ciebie żartują.
+530|Nosisz to w sobie jak żar w dłoniach.
+531|Mówi: „Napraw północny mur”. Naprawiasz północny mur. Tej zimy burza nadchodzi z północy.
+532|Pytają, w co wierzysz
+533|W twoich drzwiach stoi trzech mężczyzn. Ich wiara: {0}.
+534|Umierasz za to.
+535|Zabierają trzecią część tego, co masz, dla dobra twojej duszy.
+536|Patrzą na twoje ręce, na twoje dzieci, na czystą podłogę i odchodzą.
+537|Skłam
+538|Każą ci to powtórzyć.
+539|Klękasz razem z nimi. Twoja nowa wiara: {0}.
+540|Relikwia na sprzedaż
+541|Wędrowny handlarz przysięga, że to palec świętego.
+542|Kup ją ({0})
+543|Śpisz z nią pod poduszką i pierwszy raz od lat budzisz się bez bólu.
+544|To pewnie kurczak. I tak ją zatrzymujesz.
+545|Zdemaskuj oszustwo
+546|Na głos liczysz stawy. Resztę robi tłum.
+547|Tłum woli palec.
+548|Idź dalej
+549|Znajduje kupca, zanim dojdziesz do rogu.
+550|Światła między drzewami
+551|Muzyka, bardzo cicha. Na ścieżce, którą dobrze znasz, jest zakręt, którego nie ma.
+552|Skręć tam
+553|Tańczysz, aż krwawią ci stopy. Po powrocie ludzie patrzą na ciebie inaczej i nie umieją powiedzieć dlaczego.
+554|Za piosenkę płacą ci liśćmi. Rano liście są ze srebra.
+555|Zostajesz na jeden wieczór. Kiedy wychodzisz, okazuje się, że minął rok.
+556|Biegniesz, a coś biegnie obok ciebie aż pod same drzwi.
+557|Ktoś bez cienia dotyka twojego czoła. Odtąd czujesz ogień, zanim zapłonie.
+558|Wywróć płaszcz na lewą stronę i idź do domu
+559|Babcia byłaby z ciebie dumna.
+560|Pobór
+561|{0}: poborcy tego kraju stoją na placu z listą, a na liście jest twoje imię.
+562|Idź na wojnę
+563|Dostajesz włócznię z cudzymi inicjałami.
+564|Zapłać zastępcy ({0})
+565|Zamiast ciebie idzie głodny chłopak.
+566|Ukryj się
+567|Przez dwa dni leżysz w trzcinach i oddychasz przez słomkę.
+568|Wywlekają cię i stawiają w pierwszym szeregu.
+569|Linia bitwy
+570|Po drugiej stronie mokrego pola stoi wrogie wojsko: {0}. Ktoś obok ciebie wymiotuje.
+571|wróg
+572|Stań w pierwszym szeregu
+573|{?walczył|walczyła} w trzech bitwach
+574|Wytrzymujesz. Potem zbierasz od tych, którym się już nie przyda, {0}.
+575|Nie widzisz, kto to robi.
+576|Budzisz się pod wozem, wśród rannych.
+577|Trzymaj głowę nisko
+578|Żyjesz. Taki był plan.
+579|Strzała znajduje cię w trzecim szeregu.
+580|Przebiega po tobie koń.
+581|O zmroku jesteś już trzy doliny dalej.
+582|Zimowy obóz
+583|Deszcz, kości, złe mięso i opowieści.
+584|Graj w kości
+585|Wygrywasz: {0}.
+586|Przegrywasz, a potem przegrywasz jeszcze raz.
+587|Dbaj o broń i ćwicz
+588|Sierżant to zauważa.
+589|Napisz do domu albo poproś o to kogoś
+590|Piszesz, że jedzenie jest dobre.
+591|Jeniec
+592|Ma może szesnaście lat i oddaje ci swoje buty.
+593|Puść go
+594|Biegnie i się nie ogląda. Masz nadzieję, że kiedyś ktoś zrobi to samo dla twojego syna.
+595|Zatrzymaj go dla okupu
+596|Jego bliscy przysyłają okup: {0}.
+597|Zabij go
+598|Buty pasują.
+599|Pokój
+600|Chorągwie są zwinięte. Możesz wracać do domu.
+601|Wracaj do domu
+602|Droga jest ta sama. Ty nie.
+603|Zostań w wojsku
+604|Niczego innego już nie umiesz.
+605|Żołnierze na drodze
+606|Są głodni i nie są stąd.
+607|Daj im wszystko
+608|Zabierają też świnię, a dom zostawiają.
+609|Ukryj rodzinę w lesie
+610|Zastajecie bałagan, ale wracacie wszyscy.
+611|Znajdują was po dymie.
+612|Zarygluj drzwi i walcz
+613|Uznają, że są łatwiejsze domy.
+614|Jest ich zbyt wielu.
+615|Biją cię do nieprzytomności na twoim własnym podwórzu.
+616|Uklęknij
+617|Po walce {0} wzywa cię po imieniu.
+618|{?został pasowany|została pasowana} na rycerza
+619|Płaz miecza jest bardzo zimny. Wstajesz już jako rycerz.
+620|Poproś raczej o srebro
+621|Dostajesz {0} i dziwne spojrzenie.
+622|Przyszła zaraza
+623|{0}: na drzwiach pojawiają się znaki. Liczba chorych: {1}.
+624|Zamknij dom i czekaj
+625|Od środka zabijasz okiennice gwoździami.
+626|Uciekaj
+627|Mijasz wozy, do których nie zaglądasz.
+628|Pielęgnuj chorych
+629|Dziewiątego dnia wyczuwasz guz pod pachą.
+630|{?pielęgnował|pielęgnowała} chorych podczas zarazy
+631|Nosisz wodę, a potem nosisz zmarłych.
+632|Żyj, jakby to był ostatni miesiąc
+633|Karczmy nigdy nie były tak pełne.
+634|Drzwi się otwierają
+635|Dzwony umilkły. Na ulicy rośnie trawa.
+636|Wyjdź na zewnątrz
+637|Pachnie deszczem.
+638|Głodne miesiące
+639|W chlebie jest już kora.
+640|Jedz mniej, żeby starczyło innym
+641|Mówisz im, że twoja porcja już zjedzona.
+642|Zarżnij ostatnie zwierzę
+643|To dobra noc i zły interes.
+644|Napadnij na spichlerz
+645|Cztery worki. Nie śpisz, ale jesz.
+646|napad na spichlerz
+647|Kup ziarno za każdą cenę
+648|Kupiec nie patrzy ci w oczy.
+649|Zły upadek
+650|Lód na schodku.
+651|Drabina była starsza, niż się zdawało.
+652|Krowa nie chciała zrobić ci krzywdy.
+653|Każ to porządnie nastawić
+654|Boli na deszcz, ale jest proste.
+655|Zawiąż to i rób swoje
+656|Zrasta się krzywo. Odtąd będziesz utykać.
+657|Klniesz przez miesiąc.
+658|Tłum pod bramą
+659|Mówią, że opłaty za młyn to rozbój.
+660|Chcą, żeby znów otworzyć wspólny las.
+661|Mówią, że twój rządca bije ludzi.
+662|Zgódź się na ich prośby
+663|Wracają do domów ze śpiewem. Twój rządca nie.
+664|Wyjaśnij, dlaczego nie możesz
+665|Szemrają, ale odchodzą.
+666|Ktoś rzuca rzepą.
+667|Każ wychłostać prowodyrów
+668|Potem jest bardzo cicho.
+669|{0} rości sobie prawo do twoich lasów
+670|Jest na to dokument. Może nawet prawdziwy.
+671|Walcz w sądzie
+672|Pieczęć jest do góry nogami. Sąd żegna go śmiechem.
+673|Dokument jest prawdziwy.
+674|Wyrusz ze swoimi ludźmi
+675|Odzyskujesz lasy i trochę więcej.
+676|Wracasz bez lasów i z mniejszą liczbą ludzi.
+677|Zaproponuj ślub między waszymi rodami
+678|{0} wyraża zainteresowanie. Lasy mogą być posagiem.
+679|Szept o nożach
+680|Twój podczaszy nie patrzy ci dziś w oczy.
+681|Każ mu napić się pierwszemu
+682|Płacze i mówi ci wszystko. Trzy nazwiska.
+683|Wypija do dna, zraniony i zdumiony.
+684|Pij i śmiej się ze swoich obaw
+685|Smakuje migdałami.
+686|Chorujesz przez miesiąc i zatrudniasz nowego podczaszego.
+687|To tylko wino.
+688|Podwój straże
+689|Źle śpisz za trojgiem drzwi.
+690|Brak dziedzica
+691|Rada przestała robić aluzje i zaczęła mówić wprost.
+692|Wskaż krewnego
+693|To ich uspokaja. Na rok.
+694|Powiedz, że to nie ich sprawa
+695|To jest wyłącznie ich sprawa.
+696|Rada się spiera
+697|Skarbnik chce wyższych ceł. Przyjaciel kupców nie chce żadnych.
+698|Dwaj panowie dobyli mieczy z powodu miejsc przy stole.
+699|Duchowni proszą, by zakazać nowych nauk.
+700|Poprzyj wielkich panów
+701|Wznoszą za ciebie toast, na twój koszt.
+702|Poprzyj miasta
+703|Płynie srebro, a z nim krzywe spojrzenia.
+704|Znajdź drogę pośrednią
+705|Nikt nie jest zadowolony i nikt nie jest zły. Na tym polega rządzenie.
+706|Nikomu się to nie podoba.
+707|Przybywają posłowie. Przysyła ich {0}
+708|Przywożą sokoła, szkatułę i długą mowę.
+709|Przyjmij ich z honorami
+710|Będą o tobie dobrze mówić.
+711|Każ im czekać
+712|Stoją w sali przez sześć dni.
+713|Zatrzymaj sokoła
+714|To bardzo dobry sokół.
+715|Ciało ma własny kalendarz
+716|Twoje kolana zapowiadają deszcz na dwa dni przed deszczem.
+717|Trzymasz stronę coraz dalej od oczu, a potem jeszcze dalej.
+718|Opowiadasz historię i widzisz po twarzach, że nie pierwszy raz.
+719|Zwolnij
+720|Kupujesz lepszy fotel.
+721|Udawaj, że nic się nie dzieje
+722|Sam{?|a} niesiesz beczkę.
+723|Naucz kogoś tego, co umiesz
+724|{0} umie słuchać.
+725|Umieją słuchać.
+726|Wyróżnij: {0}
+727|{0} dostaje już teraz {1}, a reszta się o tym dowiaduje.
+728|Porządkowanie spraw
+729|Notariusz ma ostre pióro i miękki głos.
+730|Podziel po równo
+731|Prawo tego dopilnuje.
+732|Zostaw dziesiątą część ubogim
+733|Będą palić za ciebie świece.
+734|Czysta księga
+735|Od lat leży na półce.
+736|Spisz swoje życie
+737|{?spisał|spisała} historię własnego życia
+738|Zajmuje to dwie zimy. Na ogół piszesz prawdę.
+739|Zostaw ją pustą
+740|Ktoś znajdzie pożytek z tego pergaminu.
+741|{0} prosi o bajkę
+742|Małe, lepkie rączki i ani odrobiny cierpliwości.
+743|Opowiedz tę o smoku
+744|Mówisz wszystkimi głosami.
+745|Opowiedz tę prawdziwą
+746|{0} milczy, a potem pyta, czy to było straszne. Mówisz, że tak.
+747|W celi
+748|Słoma, ciemność i człowiek, który śpiewa.
+749|Ucz się od innych
+750|Uczysz się, jak myślą zamki.
+751|Spróbuj uciec
+752|Odpływ jest wąski, ale ty też już niewiele ważysz.
+753|Zamykają cię gdzieś głębiej.
+754|Trwaj przy wierze
+755|Wydrapujesz dni na ścianie.
+756|Twarz na drzwiach świątyni
+757|Podobizna jest marna, ale blizna się zgadza.
+758|Opuść miasto
+759|Wychodzisz, zanim otworzy się targ.
+760|Zapłać, żeby o tym zapomniano ({0})
+761|Nie masz tyle.
+762|Wieczorem drzwi są puste.
+763|Nie rób nic
+764|dawne przestępstwa
+765|Pada deszcz i atrament się rozpływa.
+766|Kometa
+767|Trzy noce z rzędu wisi nad wzgórzami, z ogonem jak rozdarty rękaw.
+768|Uznaj to za dobry znak
+769|Zabierasz się za rzeczy dawno odłożone.
+770|Uznaj to za ostrzeżenie
+771|Dwa razy sprawdzasz zapasy.
+772|Dojdź, co to takiego
+773|Piszesz do uczonego, a on odpisuje, zdumiony.
+774|Przynajmniej ją rysujesz.
+775|Chorujesz: {0}
+776|Guz pod pachą jest czarny i twardy. Wszyscy wiedzą, co to znaczy.
+777|Najpierw przychodzi gorączka, potem pęcherze.
+778|Czerwone plamy, płonąca głowa, oczy, które nie znoszą światła.
+779|Wnętrzności zamieniły się w wodę i krew.
+780|Głowa pęka, a po piersi pełznie wysypka.
+781|Przyszło między śniadaniem a południem. Ociekasz potem i drżysz.
+782|Czubki palców są koloru popiołu i nic w nich nie czujesz.
+783|Leż spokojnie i pij czystą wodę
+784|Zostajesz w łóżku.
+785|Poślij po medyka ({0})
+786|Medyk jest cichy, czysty i rozsądny.
+787|Medyk puszcza ci krew, aż mdlejesz.
+788|Módl się o ocalenie
+789|Oddajesz się w inne ręce.
+790|Zwróć dar ku sobie
+791|Wypalasz chorobę, nitka po nitce.
+792|Pracuj mimo choroby
+793|Żyjesz dalej, jakby nic się nie działo.
+794|{0} ma czternaście lat
+795|{0?Twój|Twoja} {0} {1} może już zacząć pracować. {0?Jest|Jest} {3}.
+796|Niech się uczy twojego fachu
+797|{0} będzie się uczyć od ciebie.
+798|Opłać naukę rzemiosła ({0})
+799|{0} idzie na naukę. Zawód: {1}.
+800|Wyślij na studia
+801|{0} wyjeżdża z atramentem na obu rękach.
+802|Oddaj na służbę wierze
+803|{0} wstępuje do klasztoru.
+804|Pozwól wybrać
+805|{0} {0?sam|sama} wybiera zawód: {1}.
+806|Dach świątyni
+807|Nikt nigdy nie dotknął kurka na wieży. Wszyscy patrzą na ciebie.
+808|Wejdź
+809|Zręczność
+810|To kura. Wiesz o tym tylko ty w całej parafii.
+811|Schodzisz szybciej, niż wchodzisz. Ręka zrasta się prawie prosto.
+812|Powiedz, że to głupi pomysł
+813|Bo jest. Do żniw mają na ciebie przezwisko.
+814|Namów kogoś innego
+815|Wchodzi. Schodzi. Dowiadujesz się czegoś o sobie i podoba ci się to.
+816|Jabłka
+817|Zwisają nad murem kapłana, a kapłan śpi. Słychać go aż tutaj.
+818|Napchaj koszulę
+819|Jedenaście jabłek. Przy dziewiątym robi ci się niedobrze.
+820|Nie spał. Za każde jabłko każe ci się nauczyć jednego psalmu.
+821|Weź te, które spadły
+822|Są obite, niczyje i bardzo słodkie.
+823|Zapukaj i zapytaj
+824|Daje ci kosz, drabinę i zadanie: zebrać całą resztę.
+825|Dlaczego?
+826|Pytasz w domu, dlaczego księżyc idzie za wozem, dokąd odchodzi świeca i co jest pod spodem spodu. {0} wzdycha.
+827|Zapytaj jeszcze raz
+828|Odsyłają cię do młynarza, a on do kowala. Kowal też nie wie i mówi to wprost. To najlepsza odpowiedź, jaką dostajesz.
+829|Wymyśl odpowiedź
+830|Księżyc lubi konia. Do niedzieli wierzy w to cała okolica.
+831|Przestań pytać
+832|Zamiatasz podwórze. Księżyc nadal idzie za wozem.
+833|Ktoś przy rowie
+834|{0} buduje tamę, i to źle, i nie podnosi wzroku.
+835|Pomóż budować
+836|Tama trzyma do wiosny. Ty i {0} trzymacie się trochę dłużej.
+837|Pokaż, jak to się robi
+838|{0} słucha z założonymi rękami, a potem robi po twojemu.
+839|Rozwal ją kopniakiem
+840|{0} nie płacze, i to jest gorsze.
+841|Coś pod łóżkiem
+842|Oddycha, kiedy ty oddychasz. Przestaje, kiedy ty przestajesz.
+843|Zajrzyj
+844|To kot. I cztery nowe koty.
+845|Zawołaj kogoś ({0})
+846|Ktoś przychodzi ze światłem i zostaje, aż zaśniesz. To światło pamiętasz całe życie.
+847|Leż bez ruchu do rana
+848|Wygrywasz. Nie wiadomo z czym.
+849|Straszenie wron
+850|Od świtu do zmroku, z kołatką, na polu bez końca.
+851|Rób to porządnie
+852|Dostajesz pensa. Śpisz z nim w dłoni.
+853|Naucz wronę mówić
+854|Uczy się jednego słowa. Nie jest to słowo, które można powtórzyć w domu.
+855|Śpij pod żywopłotem
+856|Wrony są bardzo wdzięczne. Gospodarz nie.
+857|Chuda zima
+858|W domu mówią, że już jedli. Miska jest sucha, i to od samego rana.
+859|jedli
+860|jadła
+861|Zjedz swoją porcję
+862|Jesz. Wiesz. Będziesz to wiedzieć przez sześćdziesiąt lat.
+863|Oddaj połowę
+864|Nikt nic nie mówi. Łyżka wędruje po stole tam i z powrotem.
+865|Wyjdź i poszukaj czegoś
+866|Dwa jajka i rzepa. Nie mówisz skąd, a nikt nie pyta.
+867|Są tam tylko inne dzieci, które też szukają.
+868|Żołnierze na drodze
+869|Idą i idą, przez cały ranek. Jeden mruga do ciebie, a nie ma uszu.
+870|Maszeruj za nimi
+871|Dochodzisz aż do mostu. Dobosz daje ci potrzymać pałeczki.
+872|Policz ich
+873|Sześciuset dwunastu. Jesienią liczysz ich znowu, w drodze powrotnej. Nie trwa to całego ranka.
+874|Schowaj kury
+875|Przez tydzień tylko w waszym domu są jajka.
+876|{0} nuci
+877|{0?On|Ona} nuci przy śniadaniu. Zawsze pierwszą połowę tej samej piosenki.
+878|Ona
+879|On
+880|Poproś o ciszę
+881|Dostajesz ją. Jest znacznie głośniejsza.
+882|Zanuć drugą połowę
+883|{0} odkłada łyżkę i patrzy na ciebie, jakby dopiero teraz ktoś wszedł do izby.
+884|Jedz w stodole
+885|Krowa też nuci.
+886|{0} kupuje zegar
+887|Cena: {0}. Zegar ma jedną wskazówkę, źle chodzi, a {1} nie posiada się z radości.
+888|Ciesz się razem
+889|Odtąd spóźniacie się na wszystko, za to razem.
+890|Każ go oddać
+891|Sprzedawcy nie ma już w mieście. Zegar zostaje. Cisza też.
+892|Przejmij sakiewkę
+893|Do zimy jest w niej więcej. Wszystkiego innego jest mniej.
+894|Pusta kołyska
+895|{0} siedzi przy niej, odkąd zgasła lampa. Nikt nigdy w niej nie spał.
+896|Usiądź obok
+897|Nie rozmawiacie. Rano razem wnosicie ją na strych.
+898|Powiedz, że będą jeszcze inne
+899|To niewłaściwe słowa. Właściwych nie ma.
+900|Wyjdź rąbać drewno
+901|Rąbiesz tyle, że starczy na trzy zimy.
+902|{0} nie może się ogrzać
+903|Na łóżku leżą wszystkie koce z domu i twój płaszcz.
+904|Zostań przy łóżku
+905|Dziewiątego dnia {0} pyta, co się, na litość, stało z kuchnią.
+906|Zapłać medykowi
+907|Przepisuje rosół w cenie wina.
+908|Idź do pracy jak zwykle
+909|{0} wstaje z łóżka bez niczyjej pomocy. Wspomina o tym raz, jedenaście lat później.
+910|Po tylu latach
+911|{0} pyta, czy zrobi{?łbyś|łabyś} to jeszcze raz.
+912|Tak
+913|„To dobrze – mówi {0} – bo twoje buty są schowane”.
+914|Poproś o czas do namysłu
+915|Oboje śmiejecie się tak, że nie da się dokończyć prania.
+916|Powiedz prawdę
+917|Prawda brzmi: tak, z paroma uwagami.
+918|Od lat czekała w tej izbie. Niemal z ulgą widzisz jej twarz.
+919|Jeleń nie w porę
+920|Ma może piętnaście lat. To był bardzo mały jeleń, a w domu jest ich sześcioro.
+921|Powieś go, jak każe prawo
+922|Nikt już nie kłusuje. Nikt też nie podnosi wzroku, kiedy przejeżdżasz.
+923|Zrób z niego gajowego
+924|Zna każdą dziurę w płocie. Jeleni jest więcej niż od lat.
+925|Ukarz go grzywną
+926|Spłaca ją przed trzydziestką.
+927|Nowy dom rządcy
+928|Ma piętro. Ty mu płacisz, więc dobrze wiesz, że to niemożliwe.
+929|Sam{?|a} przejrzyj księgi
+930|Wiedza
+931|Wpis „świece” pojawia się czterysta razy. Dom też mu zabierasz.
+932|Nic nie rozumiesz, a on to rozumie.
+933|Zwolnij go
+934|Następny jest uczciwy. Nic już nigdy nie jest gotowe na czas.
+935|Podnieś mu płacę
+936|Trochę płacze. Kradnie mniej i z większym szacunkiem.
+937|Królewska wizyta
+938|Czterdzieści koni, dziewięćdziesięcioro ludzi i lampart. Zostaną, dopóki nie skończy się wino.
+939|Niczego nie żałuj
+940|Publicznie biorą cię w objęcia. Lampart zjada dwie owce i dywan.
+941|Rozcieńcz wino
+942|Wyjeżdżają czwartego dnia, bardzo trzeźwi.
+943|Ogłoś, że w domu panuje gorączka
+944|Czterdzieści koni, dziewięćdziesięcioro ludzi i lampart omija cię galopem.
+945|Dwie kobiety i jedna krowa
+946|Każda przysięga, że krowa jest jej. Krowa patrzy na ciebie.
+947|Niech zdecyduje krowa
+948|Spryt
+949|Otwierasz wrota, a ona idzie do domu. Będą o tym opowiadać przez dwieście lat.
+950|Idzie nad rzekę i się kładzie.
+951|Oddaj ją tej biedniejszej
+952|Nie była jej. Przysyła ci pierwszy ser i nie może spojrzeć ci w oczy.
+953|Zatrzymaj krowę
+954|To załatwia sprawę. Następnej nikt ci nie przyprowadza.
+955|Komnata, w której nikt nie sypia
+956|Dziadek kazał zamurować drzwi. Przyszli murarze w sprawie wilgoci i pytają.
+957|Otwórz
+958|Łóżko, suchy kubek i skrzynia z cudzymi inicjałami. W środku jest srebro.
+959|Łóżko, suchy kubek i para małych bucików. Każesz zamurować to z powrotem.
+960|Zostaw zamknięte
+961|Wilgoć omija ją bardzo równo, jak pod linijkę.
+962|Nie to imię
+963|Wołasz dziewczynę imieniem swojej siostry. Twoja siostra nie żyje od czterdziestu lat.
+964|Obróć to w żart
+965|Odtąd odzywa się na to imię, kiedy widzi, że jesteś zmęczon{?y|a}.
+966|Zapisuj wszystko
+967|W całym domu leżą karteczki. Na jednej jest tylko: nie ta niebieska.
+968|Opowiedz jej o siostrze
+969|Mówisz, dopóki nie wygaśnie ogień. Teraz pamiętają ją dwie osoby.
+970|Ławka w słońcu
+971|Są na niej cztery miejsca, a od wtorku jedno jest wolne.
+972|Usiądź
+973|Posuwają się. Rozprawiają o koniu, który zdechł przed wojną, i potrzebują czwartej opinii.
+974|Jeszcze nie
+975|Przechodzisz obok bardzo prosto, aż za sam róg.
+976|Ktoś młodszy
+977|Robi to szybciej niż ty, i to bez patrzenia. A przecież ta nauka jest od ciebie.
+978|Powiedz to na głos
+979|Młotek leci na ziemię. Od dwudziestu lat nikt nie słyszał od ciebie czegoś takiego.
+980|Znajdź jakiś błąd
+981|Zajmuje ci to całe popołudnie. Błąd jest bardzo mały.
+982|Pokaż, że jeszcze potrafisz
+983|Umiejętności
+984|Potrafisz. Przez tydzień nie możesz podnieść ręki, ale warto było.
+985|Kiedyś tak.
+986|Jeszcze jeden raz
+987|Jest coś, co chcesz zrobić raz jeszcze, zanim opadną liście.
+988|Popływaj w rzece
+989|Jest dokładnie tak zimna jak wtedy, w dziewiątym roku życia.
+990|Odwiedź miejsce, w którym zaczęło się twoje życie
+991|Drzwi mają inny kolor. W schodku nadal jest wgłębienie, w sam raz na twoją stopę.
+992|Pogódź się z wrogiem
+993|Długo się zastanawiasz, ale nie ma już komu wybaczać.
+994|{0} otwiera drzwi, a potem otwiera je szerzej.
+995|Tańcz
+996|Skrzypek z dobroci zwalnia. Każesz mu natychmiast przestać.

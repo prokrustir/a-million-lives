@@ -1,0 +1,523 @@
+# Small true things about people. Every person has one line from each list, always the same one while their life stays the same.
+# Before the bar stands whom a line fits; no word there means anybody. Words can be put together: "town poor f" is a poor townswoman.
+#   m f, child youth grown old, single married widowed parent childless, reads, poor middling rich, village town city,
+#   coast hills woods dry cold marsh, bound free burgher clergy noble, human dwarf elf orc halfling, sick lame blind scarred, gift, jailed,
+#   +Trait for a trait of character, =trade for a trade. A minus before any of them turns it round.
+# {N} is the name, {s} he or she, {S} the same at the start of a sentence, {o} him or her, {p} his or her, {P} the same at the start.
+
+[home]
+poor village|{N} lives in one room with an earth floor, a hearth in the middle and no chimney.
+poor village|{N} shares a longhouse with two cows, who keep the far end warm.
+poor village woods|{N} lives in a hut of split logs at the edge of the trees. The door does not quite shut.
+poor village hills|{N} lives in a stone hut dug into the hillside. In spring the back wall weeps.
+poor village coast|{N} lives in a hut of driftwood and turf above the tide line.
+poor village marsh|{N} lives on a mound in the marsh and goes to market by punt.
+poor village dry|{N} lives in two mud-brick rooms and sleeps on the roof from May to September.
+poor village cold|{N} lives under a turf roof. In midwinter the family digs its way out.
+poor town|{N} rents half an attic, under slates that let in the rain and the swallows.
+poor town|{N} lives in a cellar by the tannery, and has stopped noticing the smell.
+poor city|{N} sleeps five to a room in the lanes behind the fish market.
+poor city|{N} rents a corner of a room, marked off with a blanket on a string.
+middling village|{N} has a proper timber house with a loft, a bread oven and a gate that locks.
+middling village|{N} lives in a long low house with a beam that everybody hits once.
+middling village hills|{N} lives in a stone farmhouse with walls a yard thick, cool in August and cold in May.
+middling village coast|{N} lives in a whitewashed house with nets drying on the south wall.
+middling village dry|{N} lives round a small courtyard with one fig tree in it.
+middling town|{N} lives above the workshop, in three rooms that smell of the trade.
+middling town|{N} lives in a narrow house, one room wide and four rooms high.
+middling town|{N} rents two good rooms over a baker, and wakes every day to warm floorboards.
+middling city|{N} lives on the third floor of a house that leans on its neighbour.
+middling city|{N} has a house with a glazed window, which visitors are shown.
+rich village|{N} lives in the best house for miles, with a stone chimney and a painted door.
+rich village|{N} lives in a manor with a moat, eleven geese and a draught.
+rich town|{N} lives in a stone house on the market square, with a carved beam over the door.
+rich town|{N} has a house with two staircases, one of them only for show.
+rich city|{N} lives behind a high wall, with a fountain nobody is allowed to drink from.
+rich city|{N} keeps a townhouse with tapestries on the north side against the damp.
+noble|{N} lives in a cold hall with good hangings and sleeps in a bed with curtains.
+noble|{N} has a tower room with a view, a fireplace that smokes and a door that bolts from inside.
+noble rich|{N} moves between three houses with forty carts, and complains about all three.
+clergy|{N} has a cell with a cot, a stool, a hook and a high window.
+clergy|{N} lives beside the bell tower, and has learned to talk in the gaps.
+dwarf|{N} lives in two rooms cut from the rock, with a door {p} grandmother carved.
+dwarf|{N} lives on the ninth level, near the warm pipes, which is thought a good address.
+elf|{N} lives in a house grown rather than built. It has a new room this year.
+elf|{N} lives on a platform in the trees, and hangs {p} belongings from the branches.
+orc|{N} lives in a hide tent that can be struck in the time it takes to boil water.
+orc|{N} lives in a half-buried lodge with a horned skull over the door. The skull has a name.
+halfling|{N} lives in a burrow with a round door, two pantries and a spare pantry.
+halfling|{N} lives in a snug hole with a view of the orchard and too many cushions.
+jailed|{N} has a stone floor, a bucket and a square of sky.
+=adventurer|{N} has not slept two months in the same bed since leaving home.
+=beggar|{N} sleeps in the porch of the temple, on the side the wind does not reach.
+=outlaw|{N} sleeps in a dry cave with two ways out.
+=soldier|{N} sleeps in barracks, with {p} boots under {p} head so that nobody borrows them.
+=monk|{N} sleeps in the common dormitory, fourth from the door.
+=servant|{N} sleeps in the kitchen, which is warm, and is up before the fire.
+
+[day]
+child|On most days {s} minds the geese and forgets about the geese.
+child|On most days {s} carries water, picks stones and disappears whenever anyone says {p} name.
+child|On most days {s} has a smaller child on one hip and a stick in the other hand.
+child|On most days {s} is told to stop that.
+child village|On most days {s} scares crows with a rattle until {p} arm aches.
+child town|On most days {s} runs messages between shops for crusts and gossip.
+child rich|On most days {s} has lessons until noon and is watched until dark.
+child noble|On most days {s} is taught to ride, bow and wait.
+=farmer|{S} is in the field before light and home after it, with the weather to talk about.
+=farmer|{S} spends the day with an ox who knows the work better.
+=herder|{S} walks eleven miles a day at the speed of sheep.
+=herder|{S} spends the summers up on the high grass and comes down in autumn talking to {o}self.
+=fisher|{S} goes out on the ebb, whatever the hour, and mends nets the rest of the time.
+=fisher|{S} spends more of {p} life listening to wind than to people.
+=woodcutter|{S} fells one big tree a day in winter, and hears it for hours afterwards.
+=miner|{S} goes down before dawn and comes up after dusk, and sees the sun on holy days.
+=miner|{S} works on {p} side in a seam two feet high.
+=hunter|{S} is out for days, and comes back quiet, with something over {p} shoulder.
+=miller|{S} works when the wind or the water does, and sleeps when it does not.
+=baker|{S} starts at midnight, and is asleep when the bread is praised.
+=brewer|{S} tastes, frowns, adds something and will not say what.
+=smith|{S} keeps the fire in from before breakfast, and is deaf on the hammer side.
+=carpenter|{S} can tell you which tree a table came from.
+=mason|{S} has spent nine years on one wall and is proud of the part nobody can see.
+=weaver|{S} is at the loom while there is light, and hums in time with it.
+=tailor|{S} sits cross-legged in the window all day and sees everything in the street.
+=tanner|{S} stands to the knee in the pits. People cross the street, kindly.
+=potter|{S} throws forty bowls a day, and breaks two on purpose.
+=butcher|{S} is up at three for the beasts and hoarse by noon.
+=merchant|{S} reads letters all morning, bargains all afternoon and does sums in bed.
+=merchant|{S} knows the price of wool in five towns, and tells you the wrong one.
+=pedlar|{S} walks from door to door with a pack that weighs half as much as {s} does.
+=innkeeper|{S} is the first up and the last to bed, and knows who came with whom.
+=sailor|{S} is ashore four months in twelve, and restless for three of them.
+=servant|{S} hears everything in the house and is asked about none of it.
+=labourer|{S} waits in the square at dawn to be picked, and some days {s} is.
+=soldier|{S} stands guard, polishes, waits, and is shouted at while waiting.
+=soldier|{S} has marched farther than most merchants travel, and seen less of it.
+=knight|{S} trains two hours each morning in forty pounds of iron.
+=guard|{S} walks the same wall every night, and knows each of its stones.
+=priest|{S} buries, marries and blesses, and spends the hours between on other people's troubles.
+=monk|{S} prays seven times a day, and weeds the beans in between.
+=bishop|{S} spends the mornings on souls, and the afternoons on leases.
+=scholar|{S} reads until the candle drowns, and forgets to eat what is put beside {o}.
+=scribe|{S} copies thirty lines an hour, and has opinions about the author.
+=physician|{S} sees twenty people a day, and can help six of them.
+=midwife|{S} is fetched at any hour. Half the town took its first breath in {p} hands.
+=mage|{S} works behind a locked door. The light under it is not always the same colour.
+=hedge witch|{S} gathers before sunrise and sells after sunset, by the back door.
+=minstrel|{S} sleeps until noon and sings until somebody throws something.
+=thief|{S} spends the day watching doors, and the night going through them.
+=beggar|{S} works the temple steps in the morning, and the market gate when the light goes.
+=steward|{S} carries nineteen keys and can tell them apart by weight.
+=lord|{S} hears complaints before breakfast, and rides the bounds after it.
+=ruler|{S} signs, listens, refuses and is never alone in a room.
+=courtier|{S} spends hours standing near a door, so as to be there when it opens.
+=homemaker|{S} spins while cooking, cooks while minding children, and minds children while spinning.
+=homemaker|{S} keeps the fire, the hens, the accounts and the peace.
+=thrall worker|{S} is told each morning what the day will be.
+=jeweller|{S} works with {p} nose an inch from the stone, and sweeps the floor for gold dust.
+=armourer|{S} fits plate to living men, and can guess who will need it mended.
+=banker|{S} is polite to everybody and writes it all down.
+=adventurer|{S} is between journeys, which is what {s} always says.
+=gravedigger|{S} digs one ahead in autumn, before the frost.
+=executioner|{S} works six days in the year. On the others nobody sits next to {o}.
+=shipwright|{S} walks round a hull for an hour before touching it.
+=salt maker|{S} stokes the pans day and night in the season, and {p} hands never heal.
+=apothecary|{S} weighs, grinds and mixes, and tells people it will taste worse than it does.
+=retired|{S} sits where the sun is, and moves {p} stool round with it.
+=retired|{S} no longer has to get up early, and does.
+=outlaw|{S} moves at dusk, and keeps downwind of the road.
+=squire|{S} cleans another man's armour, and tries it on when he is out.
+jailed|{S} counts the days on the wall and has begun to argue with the count.
+
+[habit]
+|{S} whistles without knowing it, always the same four notes.
+|{S} talks to animals in full sentences.
+|{S} counts stairs.
+|{S} never sits with {p} back to a door.
+|{S} salts everything before tasting it.
+|{S} says "well now" before bad news and before good.
+|{S} cannot pass a dog without stopping.
+|{S} hums when {s} is angry. People have learned to leave.
+|{S} wakes at the same hour every night, and listens, and goes back to sleep.
+|{S} eats the crust first.
+|{S} laughs at {p} own jokes slightly before the end.
+|{S} keeps every nail {s} finds.
+|{S} bites {p} thumb when {s} is thinking.
+|{S} gives directions by trees that are no longer there.
+|{S} sleeps with the shutters open in all weathers.
+|{S} asks the same question twice, to see if the answer changes.
+|{S} is always early, and stands about outside until it is time.
+|{S} folds things. Cloth, leaves, letters.
+|{S} remembers birthdays, and what you wore.
+|{S} walks fast even when there is nowhere to go.
+|{S} sings while washing up, and stops if anyone comes in.
+|{S} cannot leave a fire alone.
+|{S} tells the same story about a goose every winter.
+|{S} washes {p} hands more than people think necessary.
+grown|{S} rubs one knee before rain, and is usually right.
+grown|{S} winks at children in the temple.
+old|{S} calls everyone by the name of an older brother.
+old|{S} falls asleep in company, and answers questions without waking.
+old|{S} saves string.
+child|{S} collects snail shells and has ranked them.
+child|{S} asks why until people leave the room.
+child|{S} can hold {p} breath longer than anyone, and offers to prove it.
+reads|{S} moves {p} lips when reading.
+reads|{S} writes lists, and then lists of the lists.
+reads|{S} corrects signboards with a bit of chalk.
+rich|{S} turns coins over to look at both sides before paying.
+poor|{S} puts half of any meal in a pocket for later.
+coast|{S} looks at the sky before answering anything.
+town|{S} knows every short cut, and takes the long way.
++Brave|{S} goes first through any door, including doors that are private.
++Craven|{S} checks under the bed.
++Kind|{S} carries bread for people who might be outside.
++Cruel|{S} remembers every slight, with dates.
++Honest|{S} tells you about your hat.
++Deceitful|{S} gives a different birthday to everyone who asks.
++Hard-working|{S} cannot watch another person work without joining in.
++Idle|{S} has a way of holding a broom that looks like sweeping.
++Hot-headed|{S} has broken the same chair three times.
++Calm|{S} waits a moment before answering, and in quarrels a longer one.
++Ambitious|{S} practises {p} signature, or the mark that will do for one.
++Content|{S} says "this will do", and means it.
++Devout|{S} touches the doorpost and says a word each time {s} goes out.
++Doubting|{S} asks the priest what happened to the donkey in the story.
++Charming|{S} remembers your name, and your mother's.
++Awkward|{S} says goodbye and then walks the same way as you.
++Quick-witted|{S} finishes other people's sentences better than they would.
++Slow|{S} answers yesterday's question today, and it is a good answer.
++Lustful|{S} dresses with care even to fetch water.
++Chaste|{S} blushes at the harvest songs and knows all the words.
++Greedy|{S} counts the spoons after guests.
++Generous|{S} cannot keep a cloak through a winter without giving it away.
++Gregarious|{S} is greeted by name in every street and stops each time.
++Solitary|{S} takes the path behind the houses.
++Gluttonous|{S} knows what everyone is having for supper.
++Temperate|{S} waters the wine, and other people's when they are not looking.
++Vengeful|{S} still will not buy eggs from a woman who laughed at {o} in 994.
++Forgiving|{S} lends things to people who did not return the last ones.
++Curious|{S} opens boxes.
++Lucky|{S} wins at dice, and is asked to leave.
++Ill-starred|{S} is the one the pigeon chooses.
+
+[keepsake]
+child|{S} keeps a bag of good throwing stones, sorted by purpose.
+child|{S} keeps a goose egg that never hatched, and is still waiting.
+child|{S} has a string with eleven knots, one for each secret.
+child|{S} keeps a rat's skull, and brings it out at meals.
+|{S} keeps a smooth grey stone in one pocket and says there is no reason for it.
+|{S} keeps a wooden spoon {p} grandfather carved, and lets nobody use it.
+|{S} keeps a blue bead found in a ploughed field.
+|{S} owns a knife worn so thin that it only cuts cheese.
+|{S} keeps a feather too large for any bird that lives here.
+|{S} keeps half of a broken coin. Someone else has the other half.
+|{S} has a bell without a clapper.
+|{S} keeps a lock of hair in a twist of cloth, and does not say whose.
+|{S} keeps a key that fits nothing in the house.
+|{S} owns a cracked mug from a fair, and drinks from the good side.
+|{S} keeps {p} own first tooth.
+|{S} keeps a pressed flower that has lost its colour and its name.
+|{S} has a carved horse with three legs.
+|{S} wears a ring too small for any finger but the last.
+|{S} keeps a letter {s} was given to deliver, years ago, to a man who had moved.
+|{S} keeps a pot of earth from the place where {s} was born.
+|{S} has a cloak pin shaped like a fish, or a leaf. People disagree.
+|{S} keeps a list of debts, all of them other people's, all of them forgiven.
+|{S} has a good rope, and looks after it.
+|{S} owns a small mirror, and keeps it turned to the wall.
+child|{S} keeps a beetle in a box. It has been the same beetle, officially, since spring.
+child|{S} keeps a doll made of a sock and one of {p} father's buttons.
+child|{S} owns a wooden sword and the scars of several battles with thistles.
+old|{S} keeps a pair of baby shoes on the shelf, and nobody asks.
+old|{S} keeps {p} burial shirt folded in the chest, with lavender.
+widowed|{S} still lays out two cups.
+widowed|{S} wears the other ring on a cord round {p} neck.
+married|{S} keeps the ribbon from {p} wedding day tied round the bedpost.
+parent|{S} keeps a stick with a notch for each child's height, every spring.
+reads|{S} owns one book, about the care of bees, and has never kept bees.
+reads|{S} keeps a page from a burned library, with half a poem on it.
+rich|{S} has a clock that plays a tune, and winds it for visitors.
+rich|{S} keeps {p} first earned penny in a silver box worth forty crowns.
+noble|{S} keeps a rusted helmet from a battle the family lost and calls it a victory.
+clergy|{S} keeps a finger bone that may be holy.
+coast|{S} keeps a shell that has the wrong sound in it.
+hills|{S} keeps a stone with a fern inside it.
+gift|{S} keeps a candle that has never been lit with a flint.
+=soldier|{S} keeps the arrowhead they took out of {o}.
+=sailor|{S} keeps a parrot's feather, and tells people it was a fight.
+=miner|{S} keeps the first stone {s} brought up.
+=thief|{S} keeps one thing {s} stole and could not bring {o}self to sell.
+dwarf|{S} keeps a hammer that was already old when the hall was cut.
+elf|{S} keeps an acorn from a tree that {s} remembers planting.
+orc|{S} wears a tooth from the first thing that tried to eat {o}.
+halfling|{S} keeps a recipe under lock and key, and leaves one thing out when {s} shares it.
+
+[table]
+|{S} would walk a mile for a boiled egg.
+|{S} loves onions raw, and is alone in this.
+|{S} dreams about a pie {s} had once at a fair.
+|{S} cannot stand turnips, and eats them all winter.
+|{S} likes the burnt part.
+|{S} puts honey on everything, including fish.
+|{S} thinks soup is an insult.
+|{S} drinks {p} ale warm, with a hot iron in it.
+|{S} loves plums, and pays for it.
+|{S} makes a good flat bread, and a famous one with seeds.
+|{S} will not eat anything with eyes.
+|{S} loves cheese that other people leave the room for.
+|{S} saves the best bite until last, and has lost it to a brother more than once.
+|{S} picks out the peas.
+|{S} swears by nettle tea.
+|{S} eats apples whole, with the core.
+poor|{S} had white bread once, at a wedding, and still talks about it.
+poor|{S} likes pottage on the third day, when it has thought about itself.
+rich|{S} has pepper on the table and passes it round so that people notice.
+rich|{S} once paid a month of a servant's wages for one orange.
+coast|{S} opens oysters with {p} thumb.
+coast|{S} knows forty ways with herring, and likes three.
+woods|{S} knows where the mushrooms are and will not tell.
+hills|{S} thinks nobody else can make a proper sheep's cheese.
+dry|{S} can judge a melon by knocking on it.
+dry|{S} drinks mint tea so sweet that the spoon stands up.
+cold|{S} likes dried fish the way it should be, which is like wood.
+marsh|{S} can make an eel taste of almost anything else.
+child|{S} has eaten a candle. It was for a bet.
+child|{S} would live on bread and dripping if allowed.
+dwarf|{S} holds that beer is a food and can prove it.
+elf|{S} eats very little, very slowly, and watches you while you eat.
+orc|{S} thinks cooking is for meat you do not trust.
+halfling|{S} is firm about second breakfast.
+=innkeeper|{S} eats standing up, from the pot.
+
+[fear]
+child|{S} is afraid of the thing under the stairs, and leaves it crusts.
+child|{S} is afraid that {p} parents will go to market and not come back.
+|{S} is afraid of deep water.
+|{S} is afraid of geese, and keeps it quiet.
+|{S} is afraid of being buried alive, and has made {p} sister promise.
+|{S} is afraid of thunder.
+|{S} does not like the sound of bells at night.
+|{S} is afraid of forgetting a face.
+|{S} is afraid of dying among strangers.
+|{S} does not like bridges, and crosses them quickly.
+|{S} is afraid of hunger more than of anything with teeth.
+|{S} cannot bear moths.
+|{S} is afraid of {p} own temper.
+|{S} is afraid of fire. {S} was four when the barn went up.
+|{S} is afraid that {s} left the gate open.
+|{S} fears the plague, and holds {p} breath past a marked door.
+|{S} is afraid of the dark between the houses, though not of the dark in the woods.
+child|{S} is afraid of the well, because of what the others said is in it.
+child|{S} is afraid of growing up to be like {p} uncle.
+child|{S} is afraid of the man with one eye, who is in fact very kind.
+youth|{S} is afraid that this is all there is.
+youth|{S} is afraid of being laughed at, and does brave things to avoid it.
+parent|{S} counts the children at night, and then counts them again.
+parent|{S} is afraid of a cough that starts in autumn.
+childless|{S} is afraid that the name will end with {o}.
+old|{S} is afraid of being a trouble to anyone.
+old|{S} is no longer afraid of much, except the stairs.
+married|{S} is afraid of being the one who is left.
+poor|{S} is afraid of the bailiff's knock, and knows it from every other knock.
+rich|{S} is afraid of fire, thieves and nephews.
+noble|{S} is afraid of cups that someone else has filled.
+bound|{S} is afraid of being sold away from the village.
+gift|{S} is afraid that someone saw.
+reads|{S} is afraid of going blind before finishing the book.
+scarred|{S} was not expected to live, and is afraid it was a mistake.
++Brave|{S} is afraid of nothing, and that frightens {p} mother.
++Devout|{S} is afraid of having misunderstood.
++Doubting|{S} is afraid that nobody is listening, and more afraid that somebody is.
+=sailor|{S} has never learned to swim. It only makes it longer.
+=soldier|{S} is afraid of the quiet just before.
+=miner|{S} listens to the props all day, and hears them in bed.
+=mage|{S} once saw what the wrong word does, and still sweeps that corner {o}self.
+
+[hope]
+child|{S} is going to find the end of the river.
+child|{S} wants a baby sister, or else a goat.
+child|{S} means to be old enough to stay up for the stories.
+|{S} would like to see the sea, or, having seen it, to see it again.
+|{S} would like a good winter coat with a hood.
+|{S} would like someone to ask {o} how it was done.
+|{S} would like to be missed.
+|{S} means to mend the roof before anything else.
+|{S} would like to hear a proper choir, once.
+|{S} hopes for a dry harvest and no news.
+|{S} wants to see a city with a thousand lights.
+|{S} would like one day with nothing in it.
+child|{S} means to be a knight, or a dragon.
+child|{S} wants a dog, and mentions it.
+child|{S} is going to live in a tree and never wash.
+child|{S} wants to be as tall as the door by summer.
+youth|{S} is going to leave, and has been going to leave since last spring.
+youth|{S} wants to be looked at the way the miller's eldest is looked at.
+youth|{S} wants a trade, a door of {p} own and nobody shouting through it.
+youth single|{S} has somebody in mind, and has told only the horse.
+grown single|{S} would like someone to come home to, and says that {s} would not.
+grown single|{S} would like to be asked to dance before the last song.
+married|{S} would like to grow old in the same bed as the same person.
+married childless|{S} is still hoping for a cradle, and has stopped saying so.
+parent|{S} wants the children to have it easier, and tells them that they do.
+parent|{S} wants to see the youngest settled.
+parent f|{S} hopes that one of the girls will learn to read.
+widowed|{S} hopes to be put in the same grave.
+old|{S} would like to see one more spring, and says so every spring.
+old|{S} hopes to go in {p} sleep, after a good supper.
+poor|{S} would like to own the ground {s} stands on.
+poor|{S} dreams of a cow. {S} has named it.
+bound|{S} is saving, penny by penny, for the paper that says {s} is free.
+rich|{S} wants the family name carved on something large.
+rich|{S} would like to be liked, and wonders how one goes about it.
+noble|{S} would like {p} father to have seen it.
+noble|{S} means to win back a wood that the family lost a hundred years ago.
+clergy|{S} hopes for a sign. A small one would do.
+reads|{S} is writing something, and will not say what.
+gift|{S} would like to meet one other person who can do it.
+jailed|{S} would like to walk in a straight line for a whole day.
+sick|{S} would like to get up tomorrow and be bored.
++Ambitious|{S} means to be remembered, and is not particular about what for.
++Content|{S} has what {s} wanted, and knows it.
++Curious|{S} wants to know what is on the other side of the hills. The other hills.
++Greedy|{S} wants a little more than {s} has, and has always wanted exactly that.
++Kind|{S} wants nobody to be cold.
++Vengeful|{S} is waiting. {S} can wait a long time.
+=soldier|{S} wants to go home with the same number of fingers.
+=smith|{S} wants to make one thing that will outlast the forge.
+=scholar|{S} hopes to be proved right, if possible while alive.
+=thief|{S} is planning one last job. It has been the last one for years.
+=ruler|{S} would like to be told the truth, once, before noon.
+=weaver|{S} wants to make a red that does not fade.
+=minstrel|{S} wants to hear a stranger sing one of {p} songs.
+dwarf|{S} wants to find the old door that the songs mention.
+elf|{S} hopes to forget one particular thing.
+
+[mark]
+child|{S} has lost two front teeth, and one of them on purpose.
+child|{S} has hair that no comb has come back from.
+child|{S} talks so fast that the end arrives before the middle.
+|{P} voice is lower than people expect.
+|{S} has a gap in {p} front teeth and can spit through it.
+|{S} has very large hands, and carries them as if they were someone else's.
+|{S} squints at far things and frowns at near ones.
+|{S} has a laugh that makes horses look up.
+|{S} walks with {p} feet turned out, like a duck with a purpose.
+|{S} has a burn on one forearm in the shape of a pan.
+|{S} has ears that go red before {p} face does.
+|{S} smells of smoke and thyme.
+|{S} has a scar through one eyebrow, and tells a new story about it each time.
+|{S} stands so straight that people think {s} is annoyed.
+|{S} speaks so quietly that others stop to hear.
+|{S} has one brown eyebrow and one that is nearly white.
+|{S} has freckles in summer and a cold in winter.
+|{S} moves without a sound, and apologises for it.
+|{S} has ink, flour or earth under the nails, whatever the day.
+|{S} has a birthmark on the neck like a small map.
+|{S} yawns like a cat.
+|{S} is missing the tip of one finger, and points with the others.
+|{S} has a face people think they know from somewhere.
+child|{S} has scabs on both knees, at different stages.
+child|{S} has grown out of everything {s} owns.
+old|{S} has a back like a question.
+old|{P} hands shake, except when they are working.
+rich|{S} wears one glove and carries the other.
+poor|{P} coat has been turned twice and is on its third owner.
+lame|{S} walks with a stick, and can hit a rat with it at ten paces.
+blind|{S} turns {p} head to listen, and knows people by their step.
+scarred|{S} has the marks of the pox, and lets {p} hair fall over them.
+=smith|{P} right arm is a size larger than the left.
+=soldier|{S} has a line across the forehead where the helmet sits.
+=sailor|{S} walks on land as if it might tip.
+=tailor|{S} has a row of pins in {p} collar, and forgets them.
+=scholar|{S} has a hollow in one finger from the pen.
+
+[belief]
+child|{S} believes that thunder is somebody moving furniture.
+child|{S} holds that stepping on a worm brings rain, and has proof.
+child|{S} is sure that grown people can see in the dark.
+child|{S} believes that the miller keeps a giant.
+child|{S} says good night to the moon, in case it is listening.
+child|{S} thinks that a king never has to wash.
+|{S} holds that the third day of rain decides the month.
+|{S} will not start anything on the last day of the week.
+|{S} leaves milk out for whatever comes.
+|{S} believes that cats can count.
+|{S} believes that the moon is a shield, and that something is behind it.
+|{S} throws salt over the wrong shoulder, on purpose.
+|{S} never says the name of the mountain aloud.
+|{S} knocks on wood, bread and children.
+|{S} is sure that crows gossip.
+|{S} believes that every house has one bad stair.
+|{S} says that dreams before midnight are about other people.
+|{S} thinks that the dead can hear, but are not interested.
+|{S} does not believe in ghosts, and greets them anyway.
+|{S} will not cut {p} nails after dark.
+|{S} thinks that the king has never been told how things are.
+|{S} believes that bees leave a house where people shout.
+|{S} thinks the old gods are only sulking.
+|{S} holds that a borrowed knife should be paid for with a coin.
+|{S} is certain that the winters used to be colder.
+|{S} thinks that left-handed people make better bread.
+old|{S} holds that nothing has been any good since the old bridge.
+child|{S} knows for certain that there is a wolf in the third barn.
+coast|{S} never whistles on a boat.
+hills|{S} greets the hill before climbing it.
+woods|{S} asks a tree before cutting it, and waits.
+dry|{S} pours the first cup on the ground.
+marsh|{S} does not follow lights.
+reads|{S} believes in books, and in one book above the others.
++Doubting|{S} believes in what {s} can count.
++Devout|{S} gives a tenth, and worries that it was a ninth.
+=sailor|{S} has a woman's name tattooed for luck. It is the boat's.
+=gravedigger|{S} says that the dead are good neighbours.
+=miner|{S} leaves a crust for whoever knocks in the deep level.
+
+[others]
+child|The other children let {o} choose the game.
+child|{P} mother says that {s} was swapped for a goblin, and laughs, and looks again.
+child|People say that {s} is quick. They say it holding on to their hats.
+|Neighbours say that {s} is good in a flood.
+|Neighbours say that {s} means well.
+|Neighbours say that {s} owes nobody anything, and lets it be known.
+|People say that {s} was different before the war. Nobody agrees which war.
+|People ask {o} to hold the ladder.
+|People lower their voices when {s} comes in, and then laugh, and make room.
+|People trust {o} with keys, and not with secrets.
+|People trust {o} with secrets, and not with money.
+|It is said that {s} once carried a calf home through a blizzard.
+|It is said that {s} was seen dancing alone in the threshing barn.
+|Children follow {o} about, and {s} pretends not to notice.
+|Dogs like {o}, and that is held to settle it.
+child|The aunts say that {s} has {p} grandfather's chin, and worse.
+child|The neighbours count their apples after {s} has gone by.
+old|The young ones ask {o} about the old days, and then talk about themselves.
+old|Everyone has heard that {s} was a beauty. {S} tells them.
+rich|People laugh at {p} jokes a little too soon.
+rich|They say {s} started with one cart. They do not say whose.
+poor|The baker lets {o} have the ends, and neither of them mentions it.
+noble|The servants do an impression of {o}, and {s} has seen it, and it is good.
+clergy|People say that {p} sermons are short, and mean it as praise.
+gift|People say that milk keeps longer in {p} house, and do not say it loudly.
+scarred|People stopped seeing the scars years ago. {S} has not.
++Brave|They tell a story about {o} and a bull. The bull gets bigger.
++Craven|They say {s} was the first over the wall. It was the other wall.
++Kind|They say you can knock at {p} door at any hour.
++Cruel|Mothers tell children to come in when {s} walks by.
++Honest|They ask {o} to judge the pies.
++Deceitful|They say to count your fingers after shaking hands.
++Hard-working|They say that {p} candle is the last to go out.
++Idle|They say {s} was born tired, on a holy day.
++Hot-headed|They seat {o} at weddings near the door.
++Calm|They send for {o} when two men are shouting.
++Charming|They forgive {o} things, and then wonder why.
++Awkward|They say that {s} grows on you, like moss.
++Generous|They say that {s} will die poor and have a full church.
++Greedy|They say that {s} would skin a louse for the tallow.
++Gregarious|They say that no news is older than {p} breakfast.
++Solitary|They say good morning, and count it a talk if {s} nods.
++Lucky|They stand close to {o} at dice.
++Ill-starred|They will not get into a boat with {o}.
+=executioner|People buy {p} bread turned upside down, and {s} knows why.
+=hedge witch|They cross the street by day, and knock at the back door by night.

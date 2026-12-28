@@ -1,0 +1,954 @@
+# Happenings that belong to one person: each grows out of a line in details.txt that is true of them.
+# "@ words" names the line by some words in it. Words before a bar say who else it must fit, as in details.txt. The next line is the title, a bar and what happens.
+# Then the answers: "- answer | effects | what comes of it". With a test: "- answer ? ability difficulty | effects | if it goes well | effects | if it does not".
+# Abilities: strong tough quick clever charm brave pious kind honest hard. Other effects: mood health strain fame learn arms skill, coin (in wages of a month),
+# friend (how much closer {F} comes, someone of the same place) and deed (kept in the record of a life, always last).
+
+# ---- fears
+@ keeps it quiet
+The goose | It stands in the lane with its neck out. There is no other way home, and there are people watching.
+- Walk straight at it ? brave 40 | brave 2, mood 8 | It thinks about you for a long moment, and then remembers something it had to do. | health -4, fame -2, mood -4 | It has you by the back of the knee. The people watching will tell this one for years.
+- Go round by the marsh | strain 4 | It takes an hour and both your shoes.
+- Tell them the truth | honest 1, friend 12 | You say that you have always been afraid of geese. {F} says, very quietly, "Me too."
+
+@ afraid of deep water
+A child in the river | The bank gave way. There is a small hand, and then there is not. You have never gone in past the knee.
+- Go in ? brave 42 | brave 4, fame 10, mood 12, deed went into deep water after a child | You do not remember the water at all. You remember the weight, and the coughing. | health -20, brave 3, fame 6 | You find the child, and then you cannot find the bottom. {F} pulls you both out with a rake.
+- Run along the bank with a branch ? quick 46 | fame 6, mood 6 | On the third bend the hand takes hold. | mood -14, strain 8 | You are always one bend behind. A fisherman gets there first, thank heaven.
+- Shout until someone comes | fame -2, mood -8 | Someone does. The child lives. You go home and sit with your back to the river.
+
+@ being buried alive
+The sexton's story | {F} has helped to move an old grave, and says there were scratches on the inside of the lid.
+- Make everyone swear to wait three days | mood 5, fame -1 | They swear. One of them asks if you would like it in writing. You would.
+- Ask to see the lid ? clever 45 | clever 1, mood 10, friend 6 | Roots. You trace them with a finger, one after another, until you are sure. | mood -10, strain 5 | They could be roots.
+- Laugh loudly | mood -5, strain 4 | You laugh for slightly too long.
+
+@ afraid of thunder
+The storm | It comes over the hill at supper with the whole sky in it, and there are guests at the table.
+- Sit still and pass the bread ? brave 44 | brave 2, mood 6 | Nobody notices. You count between the flash and the sound, and the numbers grow. | fame -3, mood -5 | At the fourth clap you are found to be under the table, still holding the bread.
+- Say you must see to the animals | mood 2, friend 8 | You stand in the stable with your arms round a cow. {F} comes to look for you, and stays, and does not say anything.
+- Go outside and look at it | brave 3, mood 9 | You stand in the rain with your mouth open. It is the most beautiful thing you have ever been afraid of.
+
+@ bells at night
+The bells | They begin an hour past midnight. All of them.
+- Dress and run to the square | brave 1, fame 3 | It is a fire in the tannery, and a small one. You pass buckets with people you have only ever nodded to.
+- Lie still and count them | strain 5, mood -4 | You reach two hundred and six. In the morning they say that it was the sexton's boy, for a bet.
+- Go up the tower tomorrow and see how it is done | clever 1, mood 7 | The ringer lets you pull one. It lifts you off the floor. You will hear it differently now.
+
+@ forgetting a face
+The face | You wake, and you cannot see it. The voice is there, and the hands. The face is gone.
+- Ask everyone who knew them | friend 10, mood 6 | They each give you one thing: a crooked tooth, a way of frowning. By evening it has come back, a little better looking.
+- Pay a painter to make it from your telling | coin -2, mood 10 | It is not a good likeness. It is good enough to keep the real one from slipping away.
+- Say nothing, and wait | mood -9 | It comes back in a week, when you are thinking of something else, and you have to sit down.
+
+@ dying among strangers
+A stranger in the barn | An old pedlar has lain down in the straw and will plainly not get up again. Nobody knows a name.
+- Sit there until it is over | kind 3, mood 4, pious 1, deed sat with a dying stranger | It takes until morning. You are asked for a song, and you know one. Afterwards you think: so it can be done like this.
+- Send for the priest | pious 1 | He comes quickly, and does it properly. You wait outside, and hear your own heart.
+- Walk home by another way | kind -2, mood -8 | You hear about it two days later, from someone who also walked by.
+
+@ does not like bridges
+The bridge | Half of it went with the flood. What is left is two beams and a rope, and the market is on the other side.
+- Cross it ? brave 42 | brave 3, mood 9, coin 0.5 | You look at the far bank and at nothing else. Prices are very good, as nobody else has come. | health -9, mood -6 | You look down. The river is cold, but not deep, and you get out on the side you started from.
+- Go round by the ford | strain 6 | It is nine miles. You get there as they are packing up.
+- Help to build it again | hard 1, strong 1, fame 5, mood 7 | You choose the stones for the middle yourself. You cross this one slowly.
+
+@ more than of anything with teeth
+The empty shelf | You have hidden a loaf behind the chimney since you were small. Today {F} is at the door with a child who has not eaten.
+- Give them the loaf | kind 3, friend 35, mood 6 | You listen to them eat. The shelf is empty all night, and in the morning you are still alive.
+- Give them half | kind 1, friend 15 | You cut it exactly, and feel every crumb.
+- Say there is nothing | honest -2, friend -15, mood -8 | You eat it that night, all of it, in the dark, and it tastes of the chimney.
+
+@ cannot bear moths
+The wedding cloth | It has lain in the chest for a year. {F} lifts the lid, and the air is full of wings.
+- Put your bare hands in and save it ? brave 38 | brave 2, mood 5, friend 14 | You shake out every fold with your eyes shut. There is one hole, and it will be under the arm. | mood -7, strain 5 | You are found in the garden, brushing at your sleeves long after there is anything on them.
+- Hold the lantern by the open door | clever 1, mood 6 | They go out to it, all of them, in a long soft rope. {F} says that nobody has ever thought of that.
+- Leave the house for the day | strain 3 | You come back when it is dark, and ask from the gate if they are gone.
+
+@ own temper
+The heavy cup | It was {F}'s fault, and it was said in front of everyone. You see that you have picked up the heavy cup.
+- Put it down ? kind 48 | mood 8, fame 4 | You put it down so gently that it makes no sound. {F} has gone white. So have you. | friend -45, fame -6, mood -10 | It misses, by the width of a hand. Nobody speaks to you on the way out.
+- Walk out into the rain | strain 5, mood 2 | You walk until you are cold and foolish, and then you walk back and say that you are sorry.
+- Throw it at the wall | friend -10, fame -3, mood 3 | It was a good cup. You feel better for as long as it takes to fall.
+
+@ when the barn went up
+Smoke | It is only a chimney, and three doors away, but your hands know nothing about that.
+- Take a bucket all the same ? brave 44 | brave 4, fame 6, mood 8 | You are four years old, and you are grown, and you throw water until it hisses and stops. | mood -8, strain 7 | You get as far as the well, and there you stay, holding the rope, until it is over.
+- Get everyone out of the houses | fame 5, kind 1 | You have thought about this all your life. You know every door and who sleeps behind it.
+- Run for the fields | fame -4, mood -6 | You stop at the far hedge and look back. The roofs are all still there.
+
+@ left the gate open
+The gate | You are an hour down the road, and it comes to you again. This time you can truly see it, swinging.
+- Go back | strain 4, mood -2 | It is shut. It is always shut. You touch it twice and set off again.
+- Walk on ? brave 40 | brave 1, mood 9 | You walk all day with it swinging in your head. In the evening it is shut, and something in you is, too. | coin -1.5, mood -9 | In the evening there are eleven goats in the beans.
+- Fit a spring to it | clever 1, coin -0.3, mood 6 | It closes by itself, with a small click. You open it several times to hear it.
+
+@ past a marked door
+The marked door | There is a red cross on the third house, and a voice behind it, asking for water.
+- Leave a full bucket on the step | kind 2, brave 1, mood 5 | You hold your breath until the corner. In the morning the bucket is out again, empty and washed.
+- Go in and help ? tough 48 | kind 4, brave 3, fame 9, mood 6, deed nursed a house that everybody else walked past | Four days. Three of the five live. You burn your clothes, and wait, and nothing comes. | health -30, fame 9, kind 2 | Three of the five live. On the sixth day you wake with your teeth knocking together.
+- Hold your breath and go by | mood -7 | You are good at it. You can still hear the voice two streets away.
+
+@ dark between the houses
+Between the houses | There are footsteps behind you. They stop when you stop.
+- Turn round ? brave 43 | brave 2, mood 7, friend 12 | It is {F}, who was just as afraid of you. You walk home together, talking loudly. | coin -1, health -5, mood -8 | There are two of them. They want your purse, and they are quite polite once they have it.
+- Sing | mood 4, charm 1 | You sing the whole of a very rude song. The steps do not come closer. At the last verse someone joins in.
+- Run | quick 1, strain 4 | You reach the door with the key already in your hand. You have practised.
+
+@ the thing under the stairs
+Under the stairs | The crusts are gone every morning. Tonight you have a candle.
+- Look | brave 3, mood 10 | It is a hedgehog, very fat. It looks at you as if you were late.
+- Leave a whole slice instead | kind 1, mood 4 | You hear it eating. It sounds grateful.
+- Make {F} look first | friend 10, mood 3 | You look together, holding hands, and scream together, and then fall about laughing.
+
+@ fathered | go to market and not come back
+Market day | It is dark, and they are not home, and they said before dark.
+- Go out to meet them ? brave 38 | brave 3, mood 9 | A lantern, a long way off, swinging. You know whose walk it is before you can see a face. | health -5, mood -4 | You lose the road. They find you, in the end, and you are scolded and held at the same time.
+- Lay the table for everyone | hard 1, mood 6 | You are putting out the last spoon when the door opens. A wheel came off, that is all.
+- Sit behind the door with the stick | brave 1, strain 4 | You very nearly hit your father.
+
+@ afraid of the well
+The dare | They have all looked down the well but you, and they say that it knows your name.
+- Look, and shout into it | brave 3, mood 9 | You shout your name, and it says it back, and not in a bad way. Nobody else had thought of asking.
+- Say that you do not want to | honest 2, mood -3 | They call you things for a week. Then {F} admits that nobody really looked.
+- Say that you did, last night, alone | honest -2, fame 2, charm 1 | You tell them what was there. Two of them cry.
+
+@ the man with one eye
+The man with one eye | He is sitting on your wall, whittling, and he says good morning.
+- Say good morning | brave 2, kind 1, mood 9 | He gives you what he was making. It is a bird, and it is you he was making it for, he says, since you always look as if you could use one.
+- Ask what happened to the other one | brave 2, clever 1, mood 5 | He tells you a different story every day for a month. You never find out, and you do not want it to stop.
+- Run | quick 1 | He lifts his hat to your back.
+
+@ this is all there is
+The road out | A cart is leaving for somewhere, and there is room on it. The driver says that he goes when the bell stops.
+- Climb up | brave 2, mood 12, coin -0.5, learn 2 | You are gone four days. You see a town with a clock, and a woman who eats fire. You come back walking differently.
+- Ask what is there | clever 1, learn 1, mood 5 | "Much the same," he says, "but other people." You think about that for a long time.
+- Let the bell stop | mood -9 | The cart goes. It is very quiet, and there is the washing to bring in.
+
+@ does brave things to avoid it
+On the roof ridge | They say that nobody can walk the whole length of the temple roof. They are looking at you.
+- Walk it ? quick 45 | brave 2, fame 6, mood 9 | You do it twice, the second time backwards. An old priest applauds before he remembers himself. | health -22, fame 3 | You get further than anyone has. The hay cart saves your life, but not your arm.
+- Say that it is a stupid game | honest 1, brave 2, mood 4, friend 14 | There is a silence. Then {F} says, "It is, though," and it is over.
+- Dare them to go first | charm 1, clever 1 | There is a great deal of standing about.
+
+@ little | counts them again
+One short | You count them, and count again, and there is one too few.
+- Wake the whole street ? charm 40 | fame 2, mood 10, friend 12 | Forty people with lanterns. The child is asleep in the bread oven, which was still warm. | fame -4, mood 6 | You wake forty people. The child is under your own bed, and has been watching with interest.
+- Search quietly by yourself | strain 6, mood 6 | You find the smallest one on the roof of the hen house, looking at the moon. You sit down there too, for a bit.
+
+@ little | a cough that starts in autumn
+The cough | It starts at night in the next room, small and dry.
+- Sit up with a kettle and honey | kind 1, strain 7, mood 5 | On the fifth night you wake in the chair, frightened by the silence. It is only sleep.
+- Fetch the physician | coin -1.5, mood 7 | He listens for a long time, and says it is a cold. You could kiss him, and you nearly do.
+- Pray | pious 2, strain 3, mood 3 | You offer several things that you do not have. By the first frost it is gone.
+
+@ the name will end with
+The family book | {F} asks who will have it after you, and means no harm by it.
+- Promise it to {F} | friend 40, mood 7 | You write the name at the bottom, in your best hand. It looks well there.
+- Say that you will think about it | mood -4 | You think about it.
+- Carve your name somewhere it will last | mood 8, hard 1 | You choose the north side of the bridge, under the arch, where only swimmers will read it.
+
+@ a trouble to anyone
+The soup | {F} has brought soup again, and has cleaned the step as well without saying so.
+- Accept it, and say thank you | mood 8, friend 15 | It is harder than you expected. It is very good soup.
+- Give something in return | hard 1, mood 9, friend 20 | You mend the handle of the pot before you send it back. After that there is always something with a broken handle.
+- Say you had eaten | honest -1, mood -6, friend -5 | You smell it all the way down the lane.
+
+@ except the stairs
+The stairs | There are fourteen of them. This morning there seem to be more.
+- Go down as you always have ? quick 38 | mood 5 | Fourteen. You turn round at the bottom and give them a look. | health -18, mood -6 | Thirteen, and then the floor.
+- Go down sitting | mood 4, health 1 | It is quite pleasant. You should have been doing this for years.
+- Move the bed downstairs | mood 3, friend 10 | {F} carries it. You wake to the sound of people going by, and find that you had missed it.
+
+@ the one who is left
+The empty side of the bed | You wake in the night, and there is nobody there.
+- Go and look | mood 12 | In the yard, in a blanket, looking up. "I did not want to wake you," and then room is made in the blanket.
+- Lie and listen | strain 5, mood -3 | A step, a door, cold feet against yours. You say nothing. You hold on rather hard.
+
+@ the bailiff's knock
+The knock | Three, and then one. You would know it anywhere.
+- Open, and look him in the eye ? brave 44 | brave 2, mood 8, honest 1 | It is about the neighbour's pig. He is quite put out by your face. | coin -0.7, mood -8 | He has a paper, and the paper has your name on it. He takes the good pot.
+- Go out by the back | strain 4, fame -1 | You sit in the hedge until dusk with {F}, who also knows the knock.
+- Ask him in, and give him the warm seat | charm 2, mood 4 | Nobody has ever asked him in. He stays an hour, and tells you about his feet, and forgets what he came for.
+
+@ thieves and nephews
+The nephew | He has your nose, and he wonders if you have thought about who will manage it all.
+- Give him work, at the bottom | coin -1, mood 5, clever 1 | He is furious for a month. In the second month he finds a mistake in the accounts, and it is yours.
+- Show him the door | mood 3, fame -2 | He admires it on the way out, and asks what it cost.
+- Tell him that you have left it all to the temple | honest -2, mood 9 | You keep a straight face until he has gone. The priest hears of it, and becomes very attentive.
+
+@ cups that someone else has filled
+The cup | {F} pours for you with a steady hand and waits for you to drink.
+- Drink | brave 2, friend 25, mood 6 | It is wine. It is rather good wine. {F} saw you hesitate, and saw you drink.
+- Change cups, and smile | clever 1, friend -8 | {F} smiles as well, and drinks. You both know what was just said.
+- Spill it | friend -4, strain 3 | The dog licks it up. You watch the dog for the rest of the evening, and it is perfectly happy.
+
+@ sold away from the village
+The steward's list | A man from another estate is walking about with the steward, and looking at people's hands.
+- Hide until he has gone | strain 5, mood -4 | You lie under the hay and hear your own name read out. Someone says that you have a bad back.
+- Work as you have never worked | hard 2, strain 6, mood 3 | "Not that one," says the steward. It is the kindest thing he has ever said.
+- Ask {F} to speak for you ? charm 42 | friend 20, mood 8 | {F} does, and at some length. You had no idea that you were so necessary. | mood -9, strain 6 | It does no good. He goes in the end with two others, and you cannot look at their houses.
+
+@ afraid that someone saw
+Someone saw | {F} stops you by the well and says, "I know what you did with the candle."
+- Say nothing at all | strain 7, mood -4 | "Mine does it as well," says {F}, after a while. "My youngest. What do I do?"
+- Tell the truth | honest 2, friend 35, mood 8 | It takes an hour. You have never said it aloud before. It is quite a short story, once it is told.
+- Laugh it off ? charm 42 | charm 1, mood 3 | "A draught," you say, and {F} would like it to have been a draught. | fame -7, strain 7 | {F} laughs too, and walks away a little faster than usual.
+
+@ blind before finishing the book
+The small letters | They have begun to swim. There are ninety pages left.
+- Buy a reading stone | coin -2, mood 11, learn 2 | It is a lump of clear glass, and it gives you back every letter, one at a time, fat as berries.
+- Ask {F} to read to you | friend 30, mood 8, learn 1 | {F} does all the voices. You had been reading it wrong: it is a comedy.
+- Read faster | learn 3, strain 6, health -3 | You finish at dawn, with your head splitting. The last page is missing. It was always missing.
+
+@ that frightens {p} mother
+The bull | It is out, it is in the square, and everybody else has gone up something.
+- Walk up to it ? brave 50 | fame 9, mood 6, deed led a loose bull out of the square by the ear | You take it by the ear, like a naughty child, and it comes. | health -25, fame 6 | You are not afraid at all, and it turns out that this is no use against a bull.
+- Fetch a cow | clever 2, fame 6, mood 7 | People laugh until they see it work.
+- Climb up something | mood 4 | You sit on the well roof beside {F}, who says, "So you do have some sense."
+
+# ---- hopes
+@ find the end of the river
+The end of the river | You have bread, a stick and the whole day.
+- Follow it down | brave 2, mood 14, strong 1 | It goes into another river. Nobody had told you that. You are home by dark, and in great trouble, and very happy.
+- Follow it up | clever 1, mood 12 | It gets smaller and smaller, until you can stand with one foot on each side. Then it is a wet place under a stone. You put your hand on the beginning.
+- Send a boat | clever 1, mood 7 | You scratch your name on the bark and let it go. Years from now you will still wonder.
+
+@ wants a dog
+The dog | It has one ear, it has followed you since the bridge, and it is sitting on the step.
+- Beg to keep it ? charm 36 | kind 1, mood 18, friend 5 | "It sleeps outside," they say. It sleeps on your feet. | mood -8 | They say no. It goes on sitting there until you have to look away.
+- Hide it in the shed | honest -1, mood 14 | It is a secret for nine days. Then it has puppies.
+- Tell it to go home | mood -9, kind -1 | It thinks about this, and goes a little way, and looks back.
+
+@ live in a tree
+The tree | It has a fork just the right size, and nobody has called you in yet.
+- Stay up there all night ? tough 36 | brave 2, mood 13 | An owl sits down next to you, and does not notice for quite some time. | health -5, mood 4 | It rains at midnight. You come in, and wash, and say nothing about it.
+- Build a floor | hard 1, clever 1, mood 11, friend 15 | {F} brings the nails. It holds both of you, if nobody breathes in.
+
+@ -coast | would like to see the sea
+A cart to the coast | A salt carter has an empty bench going back, and he does not mind company.
+- Go | coin -1.5, mood 18, deed went to see the sea | It is bigger than people say, and it does not stop. You take your shoes off. You stay until the carter has called you three times.
+- Ask him to bring some back | mood 6, kind 1 | He brings a jar of it. You keep it on the shelf, and it is quite flat, and you like it.
+- There is too much to do | hard 1, mood -7 | There is. There always is.
+
+@ winter coat with a hood
+The coat | It hangs outside the tailor's, with a hood, and with the right number of buttons.
+- Buy it | coin -2.5, mood 14, health 4 | It is even better inside. You wear it to bed.
+- Make one | skill 2, hard 1, mood 9 | One sleeve is longer. That is the one you wipe your nose on.
+- Leave it, and look back at the corner | mood -4 | {F} is trying it on.
+
+@ how it was done
+Somebody asks | {F} has been watching you work for a while, and says, "How do you do that?"
+- Show everything | mood 12, friend 25, skill 1 | You had thought it would take ten minutes. The light goes, and you are still explaining about the thumb.
+- Show all but the one trick | clever 1, mood 5 | {F} goes away happy. You feel that you have cheated both of you.
+- Say that it is nothing | mood -5 | "Oh," says {F}. You could bite your tongue off.
+
+@ mend the roof
+The roof | It is dripping on the bed again. It has moved, and is now dripping on the other side.
+- Mend it today ? hard 38 | hard 1, mood 13, health 2 | You lie in bed that night and listen to it rain on somebody else. | health -12, mood -4 | You mend one hole, and make another by going through it.
+- Pay somebody | coin -1.2, mood 9 | He whistles through his teeth, and says that whoever did this last should be ashamed. It was you.
+- Move the bed | mood 1 | There is only one place left where it can stand.
+
+@ hear a proper choir
+The choir | They are only passing through, forty of them, and they will sing once because the horses need rest.
+- Go in and stand at the back | pious 2, mood 16 | It starts so quietly that you think it is the wind. Afterwards you cannot tell anyone what it was like, though you try for years.
+- Sing with them ? charm 46 | mood 18, fame 5, charm 1 | Nobody turns round until the end. Then the old man at the front does, and nods. | fame -3, mood 3 | You are asked, very kindly, to just move your lips.
+
+@ with a thousand lights
+The lights | It is a feast night, and you have climbed the hill behind {T} for no reason at all.
+- Count them | mood 11 | Every window has one. It does not come to a thousand. But you know who lit each of them, and that must count for something.
+- Go back and light one more | kind 1, mood 9 | You put it on the wall, for whoever is up on the hill.
+
+@ one day with nothing in it
+Nothing | You wake, and there is, by some mistake, nothing to do.
+- Do nothing | mood 14, strain -14 | You watch a shadow cross the whole floor. It takes until supper. It is the best day of the year.
+- Find something | hard 1, strain 3, mood -3 | You find it before you have your shoes on.
+
+@ has told only the horse
+The horse | You are telling the horse all about it when you see that {F} is sitting in the hay.
+- Go on, and say all of it ? charm 42 | mood 14, friend 40 | "I know," says {F}. "The horse told me." | mood -8, friend 5 | "Oh," says {F}, kindly. You have never heard a worse word.
+- Say you were practising a poem | clever 1, mood 2, friend 8 | {F} asks to hear the rest of it. You have to make up eleven verses.
+
+@ asked to dance before the last song
+The last song | They have started to put out the lamps, and nobody has asked.
+- Ask {F} yourself | brave 2, charm 1, mood 14, friend 22 | You are both terrible. They play it again, for the two of you.
+- Wait | mood -5 | It ends. You help to carry in the benches.
+- Dance by yourself | mood 10, fame 2 | An old man joins in, and then a child, and then it is everybody.
+
+@ dreams of a cow
+The cow | She is at the market, she is brown, and she is looking at you. She is exactly like the one with the name.
+- Buy her, whatever it takes | coin -4, mood 20, hard 1, deed bought a cow, and called her by the name that had been waiting | You lead her home by the longest way, through the middle of {T}.
+- Ask if you may milk her, just once | mood 8, kind 1 | The man shrugs. She stands quite still for you. You tell her what her name would have been.
+- Go home by another road | mood -8 | You pass the empty shed. It has clean straw in it.
+
+@ own the ground
+A strip by the ditch | It is narrow, it is wet, and it is for sale.
+- Buy it | coin -4, mood 18, deed bought a first strip of ground | You walk it from end to end, which is forty steps, and then you walk back. Nobody can tell you to get off.
+- Offer work for it ? hard 48 | mood 14, hard 2, strain 10 | A year of Sundays, he says. You shake hands before he can count them. | strain 8, mood -8 | You work the whole summer for it, and then he says that he never said that.
+
+@ says {s} is free
+The box under the floor | You count it again. It is more than it was at midsummer.
+- Add this month's to it | coin -0.5, mood 7, hard 1 | You put the board back, and stand on it for a while.
+- Ask the steward for the price ? charm 45 | mood 12, brave 1 | He names a figure. It is a great deal, but it has an end, and now you know where the end is. | mood -9 | He names a figure. Then he asks, with interest, how much you have.
+- Spend a little, for once | coin -0.5, mood 9 | You buy a honey cake, and eat it in the road. It tastes of three weeks.
+
+@ wonders how one goes about it
+The feast | You have asked half of {T} to supper. They stand along the wall, holding their hats.
+- Serve them yourself | kind 2, coin -2, fame 8, mood 9 | You drop a goose. There is a dreadful silence, and then somebody laughs, and it is you.
+- Make a speech ? charm 46 | fame 7, coin -2, mood 6 | You keep it short, and that alone would have done it. | fame -3, coin -2, mood -6 | It is about your grandfather. It has parts.
+- Ask {F} what you are doing wrong | honest 1, friend 24, mood 5 | {F} thinks. "You could start by asking what my name is." You did not know it.
+
+@ hopes for a sign
+The sign | A white bird is sitting on the altar with its head on one side. It looks at you.
+- Kneel | pious 4, mood 14 | It stays as long as you do. You do not tell anybody, and nobody asks why you are smiling.
+- Look for the hole in the roof | clever 1, pious -1, mood 3 | There it is. You mend it, and then you wonder what exactly you have shut out.
+- Give it some bread | kind 2, mood 10, pious 1 | It eats. It comes again tomorrow, and on every day after that. Is that a sign? It is a bird. You think that it may be both.
+
+@ is writing something
+The last page | You write the last word, and look at it, and then there is nothing left to do but breathe.
+- Read it aloud to {F} ? clever 48 | fame 8, mood 16, friend 18, deed finished a book of one's own | {F} says nothing for some time. Then, "Again. From the beginning." | mood -8, honest 1 | {F} falls asleep at the fourth chapter. You look at the fourth chapter. {F} is right.
+- Hide it in the wall | mood 7 | You brick it in with your own hands. Someone will find it when all of this is gone, and will know that you were here.
+- Burn it, and start again | learn 3, hard 1, mood -3 | The second one is shorter, and it is better. You will never tell anybody how much better.
+
+@ one other person who can do it
+The other one | A stranger at the inn passes a hand over a dead candle, and looks straight at you while it lights.
+- Light the next one | brave 2, mood 18, learn 3 | You go round the whole room like that, in turn, saying nothing. In the morning the bed is empty, and there is a candle on it.
+- Leave at once | strain 7, mood -7 | You lie awake. You had one question, and you have had it for years.
+
+@ be remembered
+The new stone | They are laying the first stone of the new hall, and the mason has left the chisel lying there.
+- Cut your name | fame 3, mood 11 | It is on the underside, and nobody will see it for five hundred years. But then they will.
+- Pay for the whole corner | coin -5, fame 10, mood 9, deed gave the corner of a hall, with a name on it | They spell it wrong. You decide that it is better like that.
+- Leave the chisel alone | honest 1, mood -3 | You look back twice.
+
+@ The other hills
+The other hills | You have climbed them at last, and the whole country lies on the far side.
+- Go down and look | brave 1, learn 3, mood 14, strain 5 | They have a different word for bread. They have hills as well, on the other side, and they have always wondered about you.
+- Draw it, from the top | clever 1, learn 2, mood 11 | You get the river wrong, and the rest nearly right. {F} asks to copy it.
+
+@ wants nobody to be cold
+The first frost | You go through the house and find that you own three blankets.
+- Give away two | kind 2, fame 5, mood 12, friend 20 | You are cold until the thaw. {F} knocks at midwinter with half of one of them, sewn double.
+- Ask every house for one ? charm 42 | charm 1, fame 9, kind 1, mood 14, deed found a blanket for everybody in the first frost | You end with more blankets than people. The last one goes to a goat. | mood -4, fame 2 | Doors are cold as well, it seems. You get four, and one of those has a dog in it.
+
+@ can wait a long time
+The one you waited for | They are in {T}, they are old, and they do not know you.
+- Tell them who you are | brave 2, temper 1, mood 6 | You say it all, just as you have practised. They listen. "Yes," they say. "I did that." You had no plan for this part.
+- Say nothing, and buy them a drink | kind 3, mood 9, coin -0.2 | They talk about their knees. You carry it back out into the street, and find that there is nothing left in your hand.
+- Wait longer | mood -6, temper 2 | You are good at it by now. It is most of what you have.
+
+# ---- keepsakes
+@ goose egg that never hatched
+The egg | This morning it moved. You are nearly sure.
+- Keep it warm all night | kind 2, mood 7 | It did not move. But {F} has a real gosling with nowhere to go, and it takes one look at you.
+- Bury it properly | mood 5, pious 1 | You say some words. It is the first time that you have had to choose them yourself.
+
+@ no reason for it
+The stone | It is not in your pocket. It is not in the other one either.
+- Look until you find it | strain 5, mood 10 | It is by the step, where you sat yesterday. You say that there is no reason for it, and you put it back.
+- Choose another | mood -3 | It is smoother, and it is greyer. It is not the same.
+
+@ grandfather carved
+The spoon | {F} has used it for the soup, and it has split from end to end.
+- Mend it with wire | skill 1, hard 1, mood 6 | It will never hold soup again. It was never really about soup.
+- Shout | friend -30, mood -5, temper 1 | You hear your grandfather's voice, and it is coming out of you.
+- Say that it is only a spoon | friend 18, kind 2, mood -3 | {F} knows that it is not. A week later there is a new one on the table, badly carved, with great care.
+
+@ blue bead
+More beads | The plough has turned up another blue one, a hand's breadth from where the first one lay.
+- Dig ? clever 40 | coin 3, mood 10, learn 1 | There is a whole string of them, and a small ring of bone. You sell some. You put one back. | strain 5, mood -2 | There are only stones, and more stones, and a very sore back.
+- Leave it to whoever it belongs to | pious 1, kind 1, mood 6 | You push it down again with your thumb, and smooth the earth.
+
+@ half of a broken coin
+The other half | {F} has emptied a purse on the table to pay. Between the pennies lies half of a coin.
+- Put yours beside it | mood 20, friend 60, deed found the other half of a broken coin | It fits. Neither of you can speak. Then both of you do, and at the same time.
+- Ask where it came from | clever 1, mood 8, friend 15 | It came from a grave, it turns out, a long way from here. You are told where. You ask whether there were flowers, and are told that there were.
+
+@ fits nothing in the house
+The key | You are pulling down the old wall by the garden, and behind the ivy there is a very small door.
+- Try it | mood 15, coin 2 | It turns as if it had been oiled yesterday. Inside are a stool, a jug, eleven silver pennies and a view of the whole valley.
+- Leave the ivy where it is | mood 7 | You like it better so. You have a key, and there is a door.
+
+@ who had moved
+The letter | A man at the inn gives his name, and it is the name on the letter.
+- Give it to him, and say how late it is | honest 3, mood 9 | He reads it standing. He reads it again. "She waited," he says. Then he shakes your hand for a long time.
+- Read it first | honest -3, mood -9 | You wish that you had not. Now you have to decide, and you decide, and he never knows that there was a letter.
+- Say nothing | honest -1, mood -7 | He leaves in the morning. You go on keeping it, and it is heavier.
+
+@ all of them forgiven
+The list | One of the names on it has come to the door, with a purse and a very red face.
+- Take it, and tear up the page | coin 2, mood 8 | You had truly forgotten how much. {F}'s cousin had not, not for one day.
+- Say that it was paid long ago | kind 2, honest -1, fame 5, mood 11 | They know that it was not. They go away standing straighter, and there are eggs on the step every week until spring.
+
+@ has a good rope
+The rope | There is a man down in the old quarry, and every other rope in {T} is too short.
+- Run and fetch it | fame 8, mood 14, friend 20, deed owned the one good rope on the day it was needed | You have oiled it every autumn for years, and been laughed at. It holds.
+- Go down on it yourself ? strong 45 | strong 1, brave 3, fame 13, mood 14, deed went down into a quarry on a rope and came up with a man | You come up with him on your back. He says that he had been admiring the view. | health -16, fame 9 | The rope is good. The ledge is not. They pull up both of you.
+
+@ turned to the wall
+The mirror | Someone has cleaned the room, and has hung it the right way round.
+- Look | mood 9, brave 1 | You had expected somebody else. You look for a good while. It is a perfectly decent face.
+- Turn it back | mood -2 | You do it with your eyes on the floor, and you do it very fast.
+- Give it to {F} | friend 24, mood 6 | {F} has never owned one. You hear singing through the wall.
+
+@ lays out two cups
+Two cups | {F} has come in from the rain and, without asking, has sat down at the second one.
+- Pour | mood 13, friend 32 | It is only a cup. It has been a long time since anybody drank from it, and you both watch the steam.
+- Fetch a third | mood 4, friend 10 | {F} looks at the two, and at the three, and moves over without a word.
+
+@ little | notch for each child
+The stick | It is spring again. They are lined up along the wall with their heels together.
+- Measure them | mood 15 | Someone is standing on tiptoe. You cut the notch where the head is, and not where it ought to be.
+- Put yourself up against it too | mood 12, charm 1 | They cut the notch. You are half a finger shorter than you were. They find this extremely funny.
+
+@ never kept bees
+The swarm | It hangs from your own apple tree, humming, the size of a sheep. You have read the book eleven times.
+- Do what it says on page nine ? clever 40 | learn 2, coin 2, mood 14, deed took a swarm of bees with a book in one hand | Smoke, a white sheet, slow hands. It works. You will have honey, and you will be impossible about it. | health -9, mood 4, learn 1 | Page nine was about wasps.
+- Shut the window and read on | mood 3 | You look it up. There is a whole chapter on why you should have gone out.
+
+@ half a poem
+The missing lines | A travelling scholar hears you say the half that you have, and goes quite still.
+- Ask for the rest | mood 16, learn 2 | It is told to you across the table, in a low voice. It does not end the way that you had thought. It ends better.
+- Say that you prefer it like this | mood 6, clever 1 | The scholar nods slowly. "So do I," is the answer. "I have always been sorry that I know."
+
+@ may be holy
+The finger bone | {F}'s child is burning with fever, and {F} asks whether it is true, what you have.
+- Bring it, and sit with them | pious 2, kind 2, friend 40, mood 7 | The fever breaks before morning. You look at the bone for a long time on the way home, and it tells you nothing.
+- Say that you do not know if it is real | honest 3, friend 12, mood 4 | "Bring it anyway," says {F}. So you do.
+- Ask for something towards the temple | kind -2, coin 1, friend -15, mood -5 | It is given. You count it later, and you wash your hands.
+
+# ================ General happenings: a key that begins with a star belongs to no line of details.txt, so the scene can come to anyone whom the words before the bar fit.
+# Besides the words of details.txt: spring summer autumn winter, war, army (with the banners; nobody there meets a scene without this word), lord, crown.
+# ---- children
+@ child winter | *slide
+The slide | Someone has poured water down the hill behind the wall, and overnight it has turned to glass.
+- Go down it standing ? quick 38 | quick 1, mood 10, friend 10 | You go down it standing, with both arms out. {F} tells everyone until spring. | health -7, mood 3 | You go down it on your chin. It was still worth it.
+- Go down it on a borrowed bread shovel | mood 12, honest -1 | It is the best sledge in the world. The baker wants to know why the bread tastes of hill.
+- Throw ash on it, because old people walk here | kind 2, mood -3, fame 1 | No one your age speaks to you for a week. An old woman gives you a pear.
+@ child | *tooth
+The loose tooth | It has hung by a thread for three days. Everyone has advice, and one of them has a door and a string.
+- Let them use the door ? brave 36 | brave 2, mood 8 | There is a bang and it is over. You are given the tooth, and you show it to everybody twice. | mood -5, strain 3 | At the last moment you run after the door. It has to be done again, with everybody watching.
+- Wait | tough 1, mood 2 | It comes out by itself, in a piece of cheese, and you very nearly swallow it.
+@ child | *club
+The secret band | {F} is starting a band with a password, a flag, and a law against little brothers.
+- Swear the oath | friend 25, mood 9 | You swear on a dead mole. The band has four members and will last for ever, or until harvest.
+- Say that you will only join as captain ? charm 42 | charm 2, fame 2, mood 9 | There is a silence. Then they ask what the captain's orders are. | mood -7, friend -8 | They choose the captain by wrestling. It is not you.
+- Start another band, with little brothers | kind 2, mood 5 | It is bigger, louder, and has no idea what it is for.
+@ child autumn | *apples
+The best apple tree | It stands on the wrong side of a wall, and the wall belongs to a man with a stick.
+- Climb over ? quick 42 | quick 2, mood 9 | Eleven apples, one torn sleeve, and nobody saw you. They are the best that you have ever eaten. | health -6, mood -4 | He is faster than he looks. So is the stick.
+- Knock and ask | honest 1, charm 1, mood 6 | He looks at you for a long time. Nobody has ever knocked. You go home with a full basket.
+@ child | *why
+Why? | You have asked it forty times since breakfast, and somebody has just told you to ask the well instead.
+- Ask the well | clever 1, mood 6 | It says "why?" back. You think about that until supper.
+- Find the oldest person that you know | learn 2, clever 1, mood 5 | They answer all forty, one after another, and seem sorry when you have finished.
+- Stop asking | hard 1, mood -5 | The grown-ups are pleased. It is a pity, really.
+
+# ---- seasons
+@ winter village | *wolves
+Tracks round the fold | Four sets of them, all the way round, and then round again, closer.
+- Sit up with a torch and a pitchfork ? brave 46 | brave 2, arms 1, fame 5, mood 7 | They come at the darkest hour. You shout words that you did not know you had, and they go. | health -14, mood -5, coin -1 | You doze. It is over in a moment, and you have teeth marks in your sleeve and one sheep fewer.
+- Bring everything indoors | strain 5, mood 2 | You sleep with nine sheep, a goat and your whole family. Nobody is eaten, and nobody sleeps.
+- Leave the lame sheep outside for them | clever 1, kind -2, coin -0.5 | In the morning it is gone, and so are they. You keep the bell.
+@ winter | *snowed
+Snowed in | The door opens inwards, thank heaven, and behind it there is another door, made of snow.
+- Dig ? strong 42 | strong 1, tough 1, fame 3, mood 6 | By noon you have a path to your neighbours, and by evening they have a path to you. | strain 9, health -4 | You dig for a day, in what turns out to be the wrong direction.
+- Stay in and tell stories | mood 8, charm 1, strain -6 | By the third day you are making them up, and those are the best ones.
+@ winter -rich | *firewood
+The last of the firewood | It is the coldest week of the year, and there are four logs. There is also your lord's forest, half an hour away.
+- Go at night, with a sledge ? quick 48 | mood 6, strain -4, honest -1 | You are back before moonrise. It is green wood, and it smokes, and it is wonderful. | fame -5, coin -1.5, mood -6 | The forester has been waiting behind the same tree since sunset. You pay the fine.
+- Burn the bench | mood -2, strain 1 | It burns well. You eat standing until spring, and tell people that it is healthier.
+- Ask {F} to share a hearth | friend 18, mood 5 | Two families, one fire. You learn that {F} sings while asleep.
+@ spring | *flood
+The water is coming up | It was in the meadow in the morning. Now it is in the lane, quite calm, with a chair floating on it.
+- Carry sacks until it stops ? strong 45 | strong 2, fame 7, mood 6 | The bank holds, just. In the morning people touch it as they go by, as though it were a horse. | strain 10, coin -1.5, mood -6 | It goes over the top at midnight, without any hurry. You lose what was on the floor.
+- Get the old people out first | kind 2, fame 5, friend 12, coin -1 | You carry four of them, and one who says that she is not old. Your own floor is under water when you get back.
+- Move your own things to the loft | clever 1, mood 1 | You save everything. From the loft window you see what the others are saving, and it is mostly each other.
+@ spring | *swallows
+The swallows | They are back, and they have chosen the beam directly above your table.
+- Move the table | kind 1, mood 9 | You eat in the corner until August. Five of them fly. You had counted on four.
+- Move the nest | mood -4 | They build it again in the same place. You move it again. They are better at this than you are.
+@ summer | *heat
+The heat | It has not rained for forty days. The dogs do not bark, the well is low, and everybody is about to say something that cannot be taken back.
+- Set a rota for the well ? charm 46 | fame 7, charm 1, mood 5 | They grumble, and they keep to it. When the rain comes, somebody says that it was well done. | fame -3, strain 6 | Everybody agrees that there should be a rota, and that they should be first in it.
+- Draw your water at night, and say nothing | honest -2, mood -2 | In the third week you meet {F} there, with two buckets. You nod to each other.
+- Go and lie in the river | mood 11, strain -8 | You lie there until you wrinkle. By noon half of {T} is lying next to you, including the priest.
+@ summer | *fair
+The summer fair | {T} has a fire-eater, a two-headed calf that is mostly glue, and a man who will wrestle anyone for a silver coin.
+- Wrestle him ? strong 55 | strong 2, fame 9, coin 1.5, mood 12, deed threw the wrestler at the fair | You do not know how you did it. Neither does he. You are carried round the square. | health -6, mood -2, coin -0.3 | You see the sky, the crowd, the sky, and then the ground, from very close.
+- Bet on somebody else ? clever 50 | coin 1.5, mood 6, clever 1 | You bet on the small quiet one with the bad ear. You had noticed how he stood. | coin -1, mood -5 | You bet on the big one. So did everybody.
+- Look at the calf | mood 5, honest 1 | You say aloud that you can see the seam. The calf's owner gives you your money back to go away.
+@ autumn | *slaughter
+The pig | You have fed it since March. It knows your step. It is the week when everyone in {T} sharpens a knife.
+- Do it yourself, quickly | tough 1, hard 1, coin 1, mood -3 | It is over before it has understood. There is sausage until February, and you do not have a second helping.
+- Ask {F} to do it, and go for a long walk | friend 6, coin 0.7, mood -1 | You walk as far as the hill and back. Nobody says anything about it.
+- Keep it | kind 2, mood 9, fame -1, coin -0.5 | It is now the only old pig in the district. Children come to see it on feast days.
+@ autumn woods | *mushrooms
+Mushrooms | It rained and then it was warm, and the wood is full. You know most of them. This one you almost know.
+- Cook it ? clever 44 | mood 10, clever 1 | It tastes of butter and smoke. You go back for more, and do not tell anybody where. | health -22, mood -8, strain 6 | You spend two days talking to your grandfather, who is dead, and who also says that it was the wrong mushroom.
+- Throw that one away, and keep the rest | mood 6, coin 0.3 | A full basket. The one that you threw away has been eaten by something, and there is no something to be seen.
+@ autumn | *dead
+The night of the dead | People put a candle in the window and an extra bowl on the table. The wind has got into the chimney, and it sounds almost like talking.
+- Set the bowl, and wait up | pious 2, mood 7 | Nobody comes. All the same, at some point after midnight you notice that you have been telling them about the year.
+- Go to the graves with a lantern ? brave 40 | brave 2, mood 6, friend 10 | There is another lantern there already. It is {F}, who is also pretending not to be afraid. | mood -5, strain 4 | Something white gets up in front of you. It is a goat. You have reached home before you know that it was a goat.
+- Go to bed | strain -3 | In the morning the bowl is empty. It must have been the cat. You do not have a cat.
+@ spring village | *lamb
+The last lamb | It is the third of three, it is as cold as a stone, and the ewe has already turned her back.
+- Take it to bed with you | kind 2, mood 10, strain 3 | At dawn it stands up on your chest and shouts. It will follow you about for the rest of its life.
+- Dress it in the skin of a dead one ? clever 42 | clever 1, coin 0.6, mood 5 | The other ewe sniffs it, and is deceived, or chooses to be. | mood -5 | She is not deceived. You bury it behind the fold.
+- Leave it to nature | mood -5 | Nature does what it generally does.
+
+# ---- neighbours and the street
+@ -child | *rumour
+A story about you | {F} tells you, with some regret, what people are saying. It is a good story. You wish that it were about somebody else.
+- Deny it everywhere ? charm 50 | fame 4, mood 4 | You deny it so well that they begin to look for who started it. | fame -6, mood -6 | You deny it so often that even those who had not heard it now know it by heart.
+- Tell a better one about yourself | charm 2, fame 3, honest -1, mood 7 | In yours there is a bishop, a ladder and a cheese. Within the week nobody remembers the first.
+- Say that it is true | honest 2, friend 10, mood 2, fame -3 | It is not even true. But people stop laughing and start looking at their feet, and it was worth it for that.
+@ -child | *lost purse
+A purse in the mud | It is heavy, it is well made, and there is nobody in the lane but you.
+- Find whose it is | honest 3, fame 5, friend 22, mood 5 | It is {F}'s. It was the rent. You are thanked for a very long time, in the middle of the road.
+- Keep it | coin 2.5, honest -3, mood -2 | You spend it carefully, in small places. For a month you look at everybody's belt.
+- Give it to the temple | pious 1, honest 1, mood 3 | The priest thanks heaven. You think that heaven had very little to do with it.
+@ -child | *wedding
+A wedding at your neighbours' | There are eleven dishes, two fiddlers, and an uncle who has just stood up to say something.
+- Dance until morning | mood 12, strain 3, charm 1, friend 12 | You dance with {F}, with the bride's grandmother, and at the end with a broom. The broom was the best of the three.
+- Speak before the uncle can ? charm 48 | fame 6, charm 1, mood 7 | You say three sentences. Two people cry and one of them is the uncle. | fame -4, mood -6 | You wish the couple happiness and call the bride by her sister's name.
+- Eat all eleven | mood 7, health -2 | You are talked about in the kitchen, with respect.
+@ -child | *two neighbours
+Two neighbours and a hen | Both say that it is theirs. The hen is under your arm, because each trusts you a little more than the other.
+- Put it down half way, and see where it goes ? clever 45 | clever 2, fame 6, mood 6 | It walks home. Even the loser says that it was a fair judgment. | fame -2, mood 2 | It walks to your house. It takes some time to explain.
+- Say that you will cut it in half | clever 1, mood 4 | You had expected one of them to cry out. Both of them ask who gets the front.
+- Buy it from both of them | coin -0.5, fame 3, kind 1 | They have a drink together on the money. You have a hen that nobody likes.
+@ -child | *borrowed
+The borrowed axe | {F} borrowed it in spring. It is now hanging in {F}'s shed with a new handle, and with a mark burnt into it that is not yours.
+- Ask for it back | honest 1, friend -5, mood 2 | It is handed to you, with a long look, as though you had borrowed it yourself.
+- Borrow it | clever 2, mood 8, friend 6 | {F} makes you promise to bring it back. You promise. You both know, and neither of you ever says it.
+- Take it at night, and leave the new handle | honest 1, mood 5, friend -10 | You leave the handle leaning on the door, polished. You think that this is a strong message.
+@ -child | *baby
+A basket on the step | It has a blanket in it, and half a coin on a string, and somebody who is extremely angry.
+- Carry it to {F}, who has just lost one | kind 3, friend 40, fame 3, mood 8 | {F} does not ask anything. You are asked to be there when it is named.
+- Take it to the temple | pious 1, mood -1 | They have a shelf for such baskets. You had not known that there was a shelf.
+- Look for the mother ? clever 50 | clever 1, kind 2, mood 9, fame 4 | You match the other half of the coin at a farm two valleys away. She is sixteen. You talk to her father for a whole evening, and it helps. | mood -5, strain 4 | Nobody knows anything, and they all look away as they say it. In the end the temple takes it.
+@ -child | *debt friend
+{F} asks for a loan | It is asked while looking at the wall, very fast, after an hour of talk about the weather.
+- Lend it | coin -2, friend 25, kind 1 | It comes back in small sums, on odd days, over a year. The last one comes with a cheese.
+- Give it, and say that it is a gift | coin -2, friend 12, kind 2, mood 5 | {F} takes it, and does not come by for a month. Then somebody mends your gate at night.
+- Say that you have none | friend -10, mood -4 | "Of course," says {F}, and you talk a little longer about the weather.
+@ -child | *new neighbour
+New people in the empty house | Their cart has painted wheels, they salt their porridge, and nobody has said good morning to them yet.
+- Go over with bread | kind 1, friend 28, mood 6 | {F} opens the door and does not know what to say, and then says it for three hours.
+- Wait and see what others do | mood -1 | Everybody is waiting to see what others do. It lasts until midsummer.
+- Find out why they left the last place ? clever 47 | clever 1, fame 1, mood 2 | It was a fire, and they were not to blame. You see to it that this is known before the other story arrives. | friend -15, mood -4 | They find out that you have been asking. The painted wheels go by without stopping.
+@ -child | *sleeper
+Someone is asleep in your hay | A boot is sticking out of it. It is a better boot than yours.
+- Bring breakfast | kind 1, mood 5, coin 0.8 | It is a wool merchant who has quarrelled with an innkeeper. You are paid for the hay, the egg and the silence.
+- Take the boots, and wake them | temper 1, honest -1, mood 3 | You bargain in the yard, one of you barefoot. You end with one boot each, which helps nobody.
+- Come back with a pitchfork and {F} ? brave 40 | brave 1, fame 5, friend 8 | It is a man that the bailiff has been looking for since Lent. There is a small reward and a long story. | health -8, mood -3 | The boot kicks. By the time you have got up again, there is only the shape of someone in the hay.
+@ town -child | *pickpocket
+A hand in your pocket | It is very small, and it is attached to a child who has gone quite still.
+- Hold on, and buy it a pie | kind 2, coin -0.2, mood 7 | It eats without taking its eyes off you. The next day your knife, which you had not missed, is on your doorstep.
+- Shout for the watch | honest 1, mood -6 | They come at once, for a change. You did not know that they would do it there in the street.
+- Ask to be shown how it is done ? quick 46 | quick 2, honest -1, mood 6 | You learn it by evening. You try it on {F}, and give it back, and {F} counts the coins twice. | coin -0.6, mood 1 | It shows you. It shows you so well that you do not notice until you are home.
+@ town -child | *players
+Players in the square | They need someone to be the back half of the dragon. The last one has gone home to get married.
+- Be the back half | mood 11, charm 1, fame 2 | It is hot, it is dark, and it smells of the front half. The applause sounds quite different from inside.
+- Ask to be the saint ? charm 55 | charm 2, fame 9, mood 9, deed played the saint before the whole town | You forget the third verse and make up a better one. They want to take you with them. | fame -4, mood -5 | You kill the dragon with the wrong end of the lance. The dragon laughs until it has to be led off, in two parts.
+- Watch from the well | mood 6 | You know how it ends, and you hold your breath all the same.
+@ city -child | *bridge toll
+A new toll on the bridge | Since this morning there has been a bench on it, and on the bench three men with a paper that nobody can read.
+- Ask to see the paper ? charm 46 | charm 1, fame 7, mood 7 | You hold it up to the light, for a long time. "This," you say, "is a recipe for soup." By noon the bench has gone. | mood -4, coin -0.3 | You are holding it upside down, they tell you. There is a separate charge for that.
+- Pay | coin -0.2, mood -3 | You pay in the morning and you pay in the evening. By Friday they have a second bench.
+- Swim ? strong 42 | strong 1, mood 9, fame 2 | You wave to the bench from the middle. On the next day there are eleven of you. | health -6, mood -3 | You get across, a good way downstream, without one shoe.
+@ city reads -child | *bills
+A paper on the wall | It says what everybody thinks about the governor, and it rhymes. A crowd has gathered, and only you can read.
+- Read it out ? brave 48 | brave 2, fame 9, mood 8 | You do the voices. By evening it is being sung. Nobody can say who read it first. | fame 4, coin -1.5, strain 7 | The watch arrives at the second verse. The fine is for the rhyme, they say.
+- Say that it is about a lost dog | clever 1, mood 4 | People go home disappointed. One of them looks for the dog until dark.
+- Take it down and keep it | mood 3, learn 1 | It is on your wall for years, facing inwards.
+@ coast | *whale
+A whale on the sand | It came in with the tide and did not go out with it. It is as long as a barn, and one eye is looking at you.
+- Keep it wet until the tide turns ? tough 46 | kind 2, fame 8, mood 14, deed helped a whale back into the sea | Forty people with buckets, all night. At dawn it moves once, like a hill deciding something, and is gone. | mood -7, strain 9 | Forty people with buckets, all night. At dawn the eye is still open, and it is not looking at anything.
+- Fetch knives and barrels | hard 1, coin 3, mood -4 | There is oil for two winters. The smell stays until the third.
+- Sit with it | pious 1, mood -1, clever 1 | You sit where it can see you. You do not know who that helps.
+@ coast -child | *wreck
+Lights on the rocks | A ship has struck. There are voices in the water, and there are barrels in the water, and the barrels are nearer.
+- Row to the voices ? strong 48 | brave 3, fame 10, mood 10, deed rowed out to a wreck by night | You bring back three. One of them cannot stop saying the same word, and later you learn that it is a name. | health -15, brave 2, fame 5 | The boat goes over. You come ashore holding on to a sailor, and to this day you argue about who saved whom.
+- Row to the barrels | coin 4, kind -3, mood -10, honest -1 | It is good wine. You cannot drink it.
+- Light fires along the beach | clever 1, fame 5, mood 5 | They swim towards the light. Nine reach it. You were not in any danger yourself, and you are thanked just as much.
+@ hills | *echo
+The echo | There is a place above {T} where the hill answers. Today it answered before you had spoken.
+- Ask it something ? brave 38 | brave 1, mood 7, friend 8 | It gives you a very rude answer. It is {F}, on the other side, who has been waiting for you all morning. | mood -4, strain 4 | You ask. It does not answer. You walk home quickly and do not look round.
+- Sing to it | mood 9, charm 1 | It sings the second part. It has a better voice than you have.
+@ hills -child | *landslip
+Part of the hill has moved | Where the path was there is a fresh brown wall, and in it something shines a little.
+- Dig at it ? strong 44 | coin 3.5, mood 9, hard 1 | Silver, a thumb wide and as long as your arm. Then it ends, as though somebody had cut it off. | health -10, mood -4 | Mica. Then the rest of the hill comes down as well.
+- Clear the path with the others | hard 1, fame 4, friend 8 | It takes nine days. Afterwards the new path is better than the old one, and nobody admits it.
+@ woods | *stag
+The white stag | It stands between the trees in the first light, and looks at you as if you were the one who should not be here.
+- Follow it ? quick 48 | mood 12, pious 1, clever 1 | It leads you to a spring that no one has ever told you about. You drink. You never find the place again. | strain 8, mood 2, health -3 | It is always one tree ahead. You come out of the wood at night, on the wrong side.
+- Bow | charm 1, mood 8 | You feel silly. Then it lowers its head as well, quite slowly, and goes.
+- Tell the hunters | coin 1.5, mood -7 | They pay you. They come back a week later without the stag and without one of the hunters.
+@ marsh | *lights
+Lights over the marsh | They are small and blue and they keep their distance. An old man says that they are lost souls, and another old man says that they are gas.
+- Go and see ? quick 46 | clever 2, mood 7, learn 1 | You put a jar over one. It goes out. You smell the jar, and make a face, and feel very learned. | health -9, strain 5, mood -4 | You go in up to the armpits. The second old man pulls you out and says nothing, and neither does the first.
+- Leave some bread at the edge | pious 1, mood 5 | In the morning the bread is gone, and there is a frog on the stone who looks satisfied.
+@ dry | *sand
+The brown wind | It stands on the horizon like a wall. The animals have already lain down.
+- Run for the others in the fields ? quick 46 | brave 2, fame 6, friend 15, mood 5 | You come in last, holding hands in a line, with {F} at the far end. There is sand in the bread until autumn. | health -11, strain 6 | It reaches you half way. You sit under your cloak for five hours and listen to it asking to be let in.
+- Wet the cloths and shut the doors | clever 1, mood 1 | You sit in the dark and breathe through linen. When you open the door, there is a hill where the garden was.
+@ village | *well
+Something is in the well | The bucket comes up with a tooth mark in it.
+- Go down on a rope ? brave 47 | brave 3, fame 8, mood 7 | It is an otter, it is furious, and it lives there now only because it cannot get out. You come up with it in a sack. | health -8, mood -3, fame 2 | You come up faster than you went down, without the lamp. "It has eyes," you say. That does not help anybody.
+- Lower a fish on a string | clever 2, mood 6 | The fish is taken, politely. On the fourth day it climbs into the bucket by itself: an otter, thinner than its bite.
+- Use the other well | strain 3 | It is half a mile further. After a month it is simply the way that one goes.
+@ village -child | *boundary
+The old boundary stone | The plough has turned it up in the middle of your field. If it is right, the lane, the pond and {F}'s kitchen are all yours.
+- Bury it again | kind 2, friend 10, mood 4 | {F} saw you do it. Nothing is said. At harvest there are two more hands than you had asked for.
+- Take it to the court ? clever 52 | coin 4, friend -45, fame -3, mood -1 | You win. You now own a kitchen, with people in it who do not greet you. | coin -2, friend -30, mood -6 | It turns out that the stone was moved by your own great-grandfather. This is now written down.
+- Use it as a doorstep | mood 5, clever 1 | It is a very good doorstep. You step on the truth every morning.
+
+# ---- body and mind
+@ -child | *sleepless
+No sleep | It is the ninth night. You know every sound the house makes, and at which hour.
+- Get up and work | hard 2, strain 4, coin 0.6 | You get a great deal done, and in the morning you undo half of it.
+- Go out and walk | mood 6, strain -5 | {T} is quite different at this hour. Somebody else is walking too. You raise your hands to each other from a distance.
+- Drink the herb woman's mixture ? tough 40 | strain -12, mood 6 | You sleep for two days. People had begun to speak of you in the past tense. | health -8, mood -2 | You sleep for two days and wake with green teeth.
+@ -child | *dream
+The dream | It is the same house again, with one more room than there should be. This time you have your hand on the latch.
+- Open it ? brave 42 | brave 1, mood 9, strain -5 | It is full of afternoon light and someone is singing in it, whom you had forgotten. You do not dream of it again. | mood -7, strain 6 | You wake before you have seen anything. That is worse.
+- Tell it to {F} | friend 14, mood 4 | {F} is silent for a moment. "What colour is the door?" It is the same door.
+- Pay to have it read | coin -0.4, pious 1, mood 3 | It means travel, or money, or a birth. You are told to watch out for all three.
+@ -child | *toothache
+Toothache | It has its own heartbeat. There is a man on the market who pulls them out to the sound of a drum.
+- Go to him ? tough 42 | tough 1, mood 8, coin -0.3 | The drum is so that no one hears you. It is over in a moment, and the world has corners again. | health -8, mood -4, coin -0.3 | He holds it up to the crowd. It is a fine, healthy tooth. The other one still has its heartbeat.
+- Cloves, brandy and prayer | pious 1, strain 6, health -3 | After a week you are not sure which of the three did it. You go on with the brandy.
+@ -child | *drink
+One more | It has been a long table, and {F} has just said that you never stay to the end.
+- Stay to the end ? tough 46 | friend 18, mood 9, fame 2 | You see the sun come up over a landlord. {F} says that you are the last honest drinker in {T}. | health -7, fame -5, mood -5 | You sing, you climb something, and you say what you think of somebody's sister. You are told about it later, in instalments.
+- Go home | hard 1, strain -3, friend -3 | You are asleep by ten. In the morning you are the only one at market who can stand the bell.
+- Carry {F} home | kind 1, friend 15, strain 3 | On the way you are told everything. You promise to forget it, and you do, apart from one thing.
+@ old | *forgotten word
+The word that will not come | You knew it yesterday. It is a common thing, it hangs by the door, and everybody is waiting.
+- Point at it and laugh | mood 5, charm 1 | "The hat," says a child. "The hat!" you say, as though the child had won something.
+- Write down everything, tonight | learn 1, clever 1, mood -3 | The list is long, and goes from "axe" to the names of your children. You put it under the pillow.
+- Say that it does not matter | mood -6, strain 3 | It comes to you at three in the morning. You say it aloud several times, in the dark.
+@ old | *bench
+The bench by the wall | It has the sun until four. The three who used to sit there have become two, and they have moved up a little and left a space.
+- Sit down | friend 15, mood 10, strain -6 | Nobody says anything until the shadow comes. Then {F} says, "Same time tomorrow, then."
+- Say that you still have things to do | hard 2, mood -2 | You do, too. You see to them quickly, and you look towards the bench from time to time.
+@ old | *apprentice
+A pair of hands | {F} asks to be shown how you do it. Nobody has asked for years.
+- Show everything, even the trick | friend 30, mood 11, fame 3, kind 1 | It takes a winter. In spring {F} does it better than you, and you find that you are glad.
+- Show everything but the trick | friend 10, mood 3, honest -1 | "There is something that you are not telling me," says {F}. You say that it comes with age.
+- Say that your hands are no good now | mood -5, friend -4 | They are not so bad. You look at them for some time.
+
+# ---- family
+@ little | *child question
+A question from your youngest | "When you die," it begins, in the middle of supper, "can I have your knife?"
+- Say yes | honest 1, mood 7 | There is a nod, and then a second thought: "But not soon." You agree on not soon.
+- Give the knife now | kind 2, mood 8 | It is worn on a string, and slept with. There are small cuts in every piece of wood that you own.
+- Send the child to bed | temper 1, mood -5 | You lie awake and make a list of what you would be leaving. The knife is the best thing on it.
+@ little | *lost child
+Where is the little one? | You had thought that they were with the others. The others had thought that they were with you.
+- Think: where would you go? ? clever 44 | clever 1, mood 12, strain 2 | You find them asleep in the dog's place, and the dog awake, on guard. | mood -9, strain 10, health -3 | You look in every wrong place until midnight. They were under your own bed, and had heard you calling, and thought that it was a game.
+- Rouse all of {T} | fame 3, friend 10, strain 5, mood 6 | Sixty people with torches. {F} finds them by the mill, throwing stones at the moon in the water.
+@ married | *anniversary
+What day is it today? | It is asked lightly, across the porridge. It is not a light question.
+- Remember ? clever 40 | mood 10, charm 1 | "The day it rained on the cake," you say. You are looked at as you have not been for some time. | mood -7, strain 4 | You say, "Tuesday." It is a long Tuesday.
+- Say that a present is on its way | coin -0.8, honest -1, mood 5 | You run to the market and back. It is exactly right, by pure luck, and you will never admit it.
+@ fathered -child | *father tools
+Your father's tools | He has laid them out on the bench, cleaned, in order of size, and says that he was only tidying.
+- Take the one that you always wanted | mood 8, hard 1 | It has his thumb worn into the handle. Yours fits, almost.
+- Put them back where they were | kind 2, mood 5 | "You will need these tomorrow," you say. He grumbles, and he does need them.
+- Ask what he is not saying | honest 1, brave 1, mood 3, strain 2 | It takes until dark. It is about his chest, and about your mother, and about a field. You are glad that you asked.
+@ widowed | *empty chair
+The other chair | You have laid two places again. It is the second time this week.
+- Leave it laid | mood 3, pious 1 | You talk a little as you eat. It is no madder than eating in silence.
+- Knock at {F}'s door and say that there is too much | friend 25, mood 9 | {F} looks at the pot, which is quite small, and gets a spoon.
+- Give the chair away | mood -6, strain -2 | The room is larger now. You walk round the place where it stood for weeks.
+@ single grown | *matchmaker
+The matchmaker | She has sat down without being asked. She has a list, and you can see your own name on somebody else's.
+- Hear her out | mood 3, friend 14 | Most of the list is nonsense. But she says something about {F} that you go on thinking about.
+- Say what you really want ? honest 40 | honest 1, mood 7, strain -4 | She closes the list. "Nobody ever tells me that," she says, and finishes her soup quite kindly. | mood -5, fame -2 | By evening everyone in {T} knows what you really want.
+- Offer her soup, and then the door | mood 4 | She takes both. She leaves the list on the table, by accident.
+@ youth -child | *leaving
+The road | A caravan leaves at dawn. They have room for one, they are paying, and nobody at home knows that you asked.
+- Go for one season ? tough 42 | tough 2, learn 2, coin 2, mood 11, deed went off with a caravan when young | You see the sea, or at least a very large lake. You come back taller, and everything here has shrunk. | health -9, tough 1, mood -3 | You see a ditch, a fever and the inside of a wagon. You come back thinner, and are forgiven.
+- Stand there and watch it leave | mood -7, strain 3 | Somebody on the last cart waves. You wave as well. It takes a long time to get out of sight.
+- Tell them at home first | honest 2, mood 2 | There is shouting, then soup. "Next year," they say, and it seems that they mean it.
+@ youth -child | *mirror
+Your face | There is a bowl of still water, good light, and nobody about. You have a new nose, and you were not consulted.
+- Practise a look | charm 2, mood 4 | You settle on one with the chin slightly raised. {F} asks whether you have a stiff neck.
+- Splash it | mood 3 | It comes back, of course, but it takes its time.
+
+# ---- work and money
+@ grown =farmer | *plough
+The plough strikes something | It is iron, and older than the field: half a sword, with the hilt still wrapped.
+- Sell it to the smith | coin 1.2 | He gives you a fair price for the weight. In spring it comes back to you, as a very good hoe.
+- Hang it over the door | mood 7, brave 1 | People ask about it. You begin by saying that you do not know, and after a year you know a good deal.
+- Look for the rest ? hard 44 | coin 2.5, hard 1, mood 6 | You find the other half, a buckle and the man. You keep the buckle, and bury the man properly. | strain 8, mood -3 | You dig up half a field and find a boot. It is yours.
+@ grown burgher | *inspector
+The guild inspector | He has a hammer, a scale and a very small smile, and he would like to see everything.
+- Show him everything ? honest 42 | fame 6, honest 1, mood 6 | He weighs it all twice. He leaves without the smile, which is the highest praise that there is. | coin -1.5, fame -3, mood -5 | He finds the one piece that you did on a Friday. The fine is read aloud.
+- Leave a coin on the scale | coin -0.7, honest -2, mood 1 | He weighs it, very exactly, and finds that everything is in order.
+- Ask him to sit down first ? charm 46 | charm 1, friend 12, mood 6 | It seems that nobody ever does. He talks about his feet. He forgets to look in the back room. | mood -3, strain 4 | He would rather stand. He makes a note that you asked.
+@ grown -noble | *false coin
+A bad coin | You bite it, and it bites back: tin. You have been given it by someone, and you could be giving it to someone.
+- Pass it on | honest -2, coin 0.3, mood -1 | It leaves you at noon. In the evening it comes back, in change.
+- Nail it to the counter | honest 2, fame 3, mood 4 | People come to look at it. Two of them go rather pale, and pay with different money.
+- Find out who makes them ? clever 54 | clever 2, coin 3, fame 5, deed uncovered a coiner | It is the bell-founder, at night, with the lid off his own bell. The reward is paid in good silver. You bite it anyway. | health -9, strain 7 | Somebody finds out first that you are asking. You are given some advice behind the stables.
+@ grown bound | *counting
+The count | The steward has counted the sacks and made it one less than you did. He has the pen.
+- Ask him to count again ? charm 48 | fame 4, coin 0.6, mood 6 | He counts again, aloud, with everybody listening. It is astonishing how often one can overlook a sack. | mood -7, strain 6 | He counts again, and now it is two less.
+- Say nothing, and cut a mark in the door | clever 1, mood -2, strain 3 | There are eleven marks by the time you need them. Then there are forty witnesses, too.
+- Take the sack back at night ? quick 47 | coin 0.8, honest -1, mood 8 | You take it from under his own bed, while he is asleep in it. | health -10, fame 2, mood -6 | He sleeps lightly. So does the dog.
+@ -child poor | *stew
+The bone in the soup | It has been in there for nine days, and it has started to look back at you. There is a feast at the big house, and the kitchen door is open.
+- Walk in as though you worked there ? charm 45 | mood 13, charm 1, health 3 | You carry one tray in and four pies out. Somebody thanks you and tells you to be quicker next time. | health -5, mood -5 | You carry one tray in, and drop it. After that they look at your shoes.
+- Ask at the door | honest 1, mood 4, health 1 | The cook gives you a bowl of something with real edges. "Tell nobody," she says, "or I shall have the whole lane here."
+- Add another turnip | hard 1, mood -2 | It is, if anything, more like water. You all say that it is good.
+@ -child rich | *servant
+Silver spoons | There were twelve. The housekeeper has counted eleven, and looks at the new girl, who looks at the floor.
+- Look for it yourself first ? clever 42 | clever 1, kind 1, mood 7 | It is in the jackdaw's nest above the stable, with your seal, two buttons and somebody's tooth. | mood -4 | You do not find it. You say that it was always eleven, and the housekeeper looks at you as well.
+- Send the girl away | kind -3, mood -4 | In spring the spoon falls out of a rolled-up tablecloth. Nobody mentions the girl.
+- Give her the other eleven to polish | clever 1, charm 1, mood 5 | On the next day there are twelve. All of them shine.
+@ -child rich | *architect
+The man with the plans | He has unrolled them over your dinner. There is to be a tower, and in the tower a smaller tower.
+- Build it | coin -12, fame 14, mood 9, deed built a tower for the view | It leans, but only when you are on it. On a clear day you can see your own roof.
+- Build an almshouse for the money instead | coin -12, kind 3, fame 10, pious 1, mood 7, deed built an almshouse | Twenty beds. The man with the plans asks if it might have just a small tower.
+- Ask for your dinner back | mood 3 | He rolls the plans up with some of the sauce in them.
+@ -child middling | *invest
+A share in a ship | {F}'s cousin is fitting out a ship for pepper, and there is an eighth left. There is always an eighth left.
+- Look over the ship first ? clever 48 | coin 5, clever 1, mood 8 | You knock on the hull until you find a man who will not meet your eye. You buy into another ship, and that one comes back. | coin -3, mood -6 | It looks splendid. You learn later that the paint was the only thing holding it together.
+- Say no | friend -5, mood 1 | For a year you do not ask about the ship. When you do, {F} changes the subject.
+@ reads -child | *book
+A book for sale | It has no cover, it has been wet, and you have never heard of anything that is in it.
+- Buy it | coin -1.5, learn 4, clever 1, mood 9 | You read it in four nights, and again in a week. The last page is missing, and you will be thinking about that for the rest of your life.
+- Read it standing up, until you are noticed ? quick 45 | learn 3, mood 7 | You reach the middle. The bookseller coughs, and turns the page for you. | learn 1, mood -3 | You reach the second page. The bookseller has a stick for this.
+- Leave it | mood -2 | You are at home before you know that you wanted it. In the morning it is gone.
+@ -reads -child | *letter
+A letter for you | It is the first that you have ever had. It has a seal. You turn it over several times.
+- Have the priest read it | mood 6, coin 0.8 | He reads it in his sermon voice. It is from a great-aunt, who has died, and has thought of you.
+- Learn to read it yourself ? clever 50 | learn 5, clever 1, mood 12 | It takes you until spring, letter by letter. It is not even for you. You have never been so proud of anything. | learn 1, mood -3 | You get as far as "Dear". You keep it in the chest and tell people that it is from a friend.
+- Burn it | mood -4, strain -2 | Nothing good comes with a seal. You watch the wax run, and wonder.
+
+# ---- faith, wonders and strangers
+@ -child | *pilgrim
+A pilgrim with no feet to speak of | They have walked from the other end of the world, in rags, and ask how far it is. It is another two months.
+- Wash and bind the feet | kind 2, pious 2, mood 8 | You are given a shell with a hole in it. You feel for it in your pocket years later, without thinking.
+- Say that it is a week or so | honest -2, kind 1, mood 3 | The face lights up. You hope that somebody will say "a week or so" in the next village as well.
+- Go along for the first day | pious 2, strain -4, mood 7, tough 1 | You talk about nothing in particular. On the way back you are alone, and it is as though you were not.
+@ -child | *preacher
+A preacher on a barrel | He says that the world will end on Thursday. He is very exact about it, and people have begun to give their pots away.
+- Take the pots | honest -1, coin 1, mood 4 | On Friday you have forty pots and forty visitors.
+- Ask him what he is doing on Friday ? clever 45 | clever 1, fame 6, mood 7 | He opens his mouth, and somebody laughs. You can hear it go through the crowd like rain. | fame -5, mood -5 | "Praying for you," he says, and the crowd turns round.
+- Make your peace with {F}, just in case | friend 25, mood 8, pious 1 | On Thursday evening you sit together on the wall and wait. It is a very fine sunset, and there is another one on Friday.
+@ -child | *fortune
+The fortune-teller | She takes your hand, looks at it, and folds it up again. "I will give you your money back," she says.
+- Insist ? brave 44 | brave 1, mood 8, strain -4 | "You will live," she says at last, "to regret a haircut." You laugh all the way home. | mood -9, strain 6 | She tells you. You wish that you had taken the money.
+- Take the money | coin 0.2, mood -3 | You spend it on beer, and look at your hand from time to time.
+- Read hers | charm 2, mood 7 | You make it up. A tall man, a grey horse. She has gone quite white. "How did you know about the horse?"
+@ -child | *stranger duel
+The other one with your name | A stranger has come to {T} who has your name, your walk, and, so it seems, your debts.
+- Buy them a drink | charm 1, mood 8, coin -0.2 | You compare noses. By evening you have agreed on a common great-grandfather who has much to answer for.
+- Have it cried in the square that it is not you | coin -0.3, fame 2, mood 1 | It is cried twice. Now people ask you which one you are.
+- Send your own creditors to them ? clever 48 | coin 1.5, honest -3, mood 5 | They go. They even come back satisfied. You prefer not to know how. | coin -1, fame -4 | They meet half way, the two sets of creditors, and compare notes.
+@ -child | *bear
+The dancing bear | It has a ring in its nose and grey in its muzzle. While the man collects the money, it leans on you, quite gently, as if to rest.
+- Buy it | coin -4, kind 3, fame 6, mood 11, deed bought a bear its freedom | You take it up to the trees and take out the ring. It goes a little way, and dances, and looks round, and then goes on.
+- Stand still for as long as it likes | kind 1, mood 6 | It is heavy and warm. The man comes back too soon.
+- Cut the rope at night ? brave 50 | brave 2, kind 2, mood 10 | It looks at the rope, and at you. In the morning there are tracks as far as the river. | health -13, mood -5 | The bear is asleep. The man is not.
+@ gift -child | *gift asks
+They have heard what you can do | {F} is standing at the back door with a sick cow, a hat in both hands, and a promise not to tell anybody.
+- Help ? clever 46 | friend 35, kind 1, mood 8 | You put your hand on its side, and it is as though something heavy moved over. The cow gets up. {F} tells nobody, and by Sunday nobody talks of anything else. | friend -10, strain 8, fame -4 | The cow gets up. It then speaks one word, quite clearly, and dies. You both agree that you did not hear it.
+- Say that people talk nonsense | honest -1, mood -4, friend -5 | {F} nods for a long time, and leads the cow away very slowly, in case you change your mind.
+@ clergy -child | *confession
+What you were told | It was said in a whisper, through the wood, and you know the voice. Tomorrow another man is to hang for it.
+- Talk to the whisperer all night ? charm 50 | pious 2, fame 6, mood 8, charm 1 | An hour before dawn they get up from the bench and go to the bailiff on their own two feet. | mood -14, strain 10 | They weep, and agree, and in the morning they are gone. The rope is not.
+- Break the seal | honest 1, pious -4, fame -6, mood 2, strain 5 | He lives. Nobody will ever kneel by your side of the wood again, and you would do it again.
+- Keep silent | pious 2, mood -15, strain 9 | You walk beside him to the end. He thanks you for your company.
+
+# ---- the great
+@ noble -child | *tenant
+A tenant with a gift | He has walked all day to give you a turnip. It is an exceptionally large turnip. He is waiting to see your face.
+- Have it carried in to dinner on the silver dish | charm 1, kind 1, fame 5, mood 8 | You eat it before forty guests, and praise it. On the way out he walks like a duke.
+- Pay him for it, handsomely | coin -1, fame 3 | On the next day there are sixty people at the gate, with vegetables.
+- Ask what he really wants ? clever 40 | clever 1, honest 1, fame 3, mood 4 | It is the bridge. It has been down since his father's time. You have it seen to, and you keep the turnip. | fame -2, mood -3 | He wanted to give you a turnip. You see his face close, like a door.
+@ noble -child | *hunt
+The great hunt | Sixty riders, a hundred dogs, and a boar the size of a cart, which has just come out of the wrong side of the thicket, next to you.
+- Take it on the spear ? strong 55 | strong 1, brave 2, fame 11, mood 11, deed killed the great boar | It runs up the shaft as far as your hands before it understands. Nobody says anything for a moment, and then everybody does. | health -24, fame 3 | It goes through your horse and some of you. You will have a limp when it rains, and a story.
+- Climb a tree | mood 3, fame -4, clever 1 | There is already a baron in it. You agree never to speak of this.
+- Leave it to a guest of higher rank | charm 1, fame 2 | He is very grateful, once they have sewn him up.
+@ noble -child | *ancestor
+The wrong ancestor | A scholar has been through your family papers and asks to see you alone. There is, he says, a small difficulty about the year 40 and a groom.
+- Pay him to have made a mistake | coin -4, honest -2, mood -2 | He finds it at once: a smudge. For the rest of your life you look at the stable boys a little longer than you need to.
+- Have it printed and be proud of it ? charm 52 | fame 8, honest 2, mood 9 | It becomes the fashion. Within the year three great houses have discovered a groom. | fame -9, mood -5 | At the next feast you are seated by the door, nearer to the horses.
+- Burn the papers | mood 1, learn -1 | They burn very well, being dry. He has a copy.
+@ lord | *judge
+A hard case | A starving widow stole a loaf from a baker with six children. The law says a hand. The whole of {T} is watching yours.
+- Fine everyone in the hall, for letting her starve | kind 2, clever 1, fame 12, mood 9, deed fined a whole court for letting a widow starve | You start with yourself. It comes to eleven loaves' worth, and nobody forgets it.
+- The law is the law | hard 1, kind -4, fame -5, mood -9 | It is done in the yard. The baker asks whether he may take the charge back, too late.
+- Put her to work in the bakery ? charm 46 | clever 1, fame 7, mood 6 | He grumbles. She is good at it. By next year the seventh child is called after her. | fame -2, mood -2 | It lasts for nine days, and ends in flour. They are both back before you on Monday.
+@ lord | *taxman gift
+The steward's new idea | A tax on windows. He has already counted them. He has counted your own as well, and made a note that they do not count.
+- Bring it in | coin 9, fame -9, mood -1 | By autumn half of the windows are bricked up. The money comes in all the same, and the streets have their eyes shut.
+- Bring it in, and pay for your own first | coin 4, honest 2, fame 5 | They grumble, but they cannot find the sentence to begin with.
+- Tax the steward | clever 1, mood 9, fame 6 | He turns out to have more windows than you.
+@ crown | *double
+A man who looks like you | They found him selling onions. In a crown nobody could tell, says your chamberlain, and does not say what for.
+- Send the double to the dull ceremonies | mood 10, strain -10, honest -1 | There are complaints only once: that Your Majesty was unusually patient with the bishop.
+- Change places for a day ? charm 50 | mood 12, clever 2, kind 1, deed walked their own city in disguise | You sell nine onions and hear what bread costs, and what they call you. The first you can do something about. | fame -5, mood -3, health -3 | You are recognised by a dog. The rest of the market needs a little longer, and is less friendly.
+- Pay well and send the double far away | coin -3, clever 1 | Two years later you hear of a very fine onion farm in the south, whose owner is bowed to by mistake.
+@ crown | *crown lost
+The crown is not in its box | The feast begins in an hour. The keeper of the box has fainted.
+- Go in without it ? charm 48 | charm 2, fame 7, mood 6 | You say that a head should be known without a label. It is quoted for years, and copied, badly. | fame -6, mood -5 | Everybody sees at once, and everybody talks about the soup.
+- Have one made of gilded pastry | clever 1, mood 9, honest -1 | It holds until the third course. A small prince eats a point off it, and is allowed to.
+- Lock the gates and search everyone | temper 1, fame -4, strain 5, mood -2 | It is found under your own cushion. You have it announced that it was a test.
+
+# ---- war
+@ war -child -army | *widow of war
+A soldier's things | A man has brought them in a sack: a spoon, a shirt, a letter that was never sent. He has the wrong {T}. He is very tired.
+- Take the sack to the right place yourself | kind 3, strain 5, mood 6, fame 2 | It is two days' walk. The mother gives you soup and asks what he looked like at the end. You did not know him. You tell her.
+- Feed the man, and point out the road | kind 1, mood 2 | He sleeps for a whole day with his head on the sack.
+- Read the letter | mood -6, clever 1 | It is about a cow, mostly. You had not expected it to be about a cow.
+@ war -child -army | *deserter
+A deserter in the barn | He is about eighteen and still has the spear, because he does not know where to put it. There are riders on the road.
+- Hide him under the turnips ? brave 46 | brave 2, kind 3, mood 9 | They put a lance through the heap, twice. When they have gone, he comes out with one ear less, and laughs until he cries. | coin -2, health -6, mood -6, fame -2 | They find him. They remember your name as well, and your best horse.
+- Hand him over | coin 0.8, kind -3, mood -10 | He does not even look angry. He asks whether you would write to his sister.
+- Give him bread and an old coat | kind 1, coin -0.2, mood 3 | He leaves by the back, and leaves you the spear. It makes a very good bean pole.
+@ army | *boots
+Boots | Yours have been letting in water since the river. The man next to you has two pairs, and he is dead in one of them.
+- Take the other pair | mood -3, tough 1, health 4 | They fit. You had hoped a little that they would not.
+- Bury him in the good ones | kind 2, pious 1, health -3, mood 4 | Your sergeant calls you an idiot, and helps with the spade.
+- Win a pair at dice ? clever 46 | mood 8, health 3, clever 1 | They belonged to a cook. They are the driest boots in the army and they smell of onions. | coin -0.8, mood -4 | You now have wet boots and no belt.
+@ army | *watch
+The night watch | Something is moving beyond the ditch. It might be a scout. It might be the captain's goat, which is loved.
+- Shoot ? quick 48 | arms 2, fame 6, mood 6 | There is a shout in a foreign language. You are given a coin and a day of sleep. | fame -6, mood -7, strain 5 | There is a bleat. In the morning you dig a grave, a small one, with full honours.
+- Wake everybody | arms 1, fame -1, mood 1 | Four hundred people stand to arms against a goat. They let you live.
+- Bleat | charm 1, clever 1, mood 8 | There is a silence. Then something bleats back, with an accent. You wake the captain, very quietly.
+@ army | *song
+The other camp is singing | It is the same song as yours, with other words. Somebody by your fire has begun to hum the second part.
+- Sing | mood 13, charm 1, strain -8 | For the length of nine verses there is no war. Nobody mentions it in the morning.
+- Count their fires while they sing ? clever 46 | arms 2, fame 6, clever 1, mood -2 | Two hundred and ten. The captain is very pleased. You know the song now, and wish that you did not. | mood -3 | You lose count in the sad verse.
+- Sing louder, with ruder words | temper 1, mood 7 | They answer in kind. It goes on until dawn, and everybody fights very badly the next day.
+
+# ---- dark things
+
+@ autumn | *thirteenth
+The thirteenth chair | Twelve of you sit down to supper. When you count again, there are thirteen, and nobody looks like the one too many.
+- Count aloud | brave 1, strain 6 | You reach twelve. The thirteenth plate is empty, and has been used.
+- Ask each of them something only they would know ? clever 48 | clever 2, fame 5, mood 6 | One of the guests has forgotten the name of the dog. The dog had not forgotten. The chair stands empty after that. | strain 9, mood -5 | They all answer correctly. That is the worst of it.
+- Pass the bread and say nothing | mood -3, strain 4 | It is a pleasant evening. Whoever it was had very good manners.
+
+@ winter | *knock
+Three knocks | Somebody knocks three times, at the wall, on the side of the house where there is no path and the snow is smooth.
+- Knock back | brave 2, strain 7 | There is a pause. Then four.
+- Go out with a lamp ? brave 50 | brave 2, mood 5, fame 3 | It is a frozen branch and the wind. You stay a while to be sure, and wave at the forest, in case. | health -6, strain 10 | There are footprints now. They are yours, and they start in the middle of the field.
+- Move the bed to the other wall | mood -2, strain 3 | You sleep better. In the morning the other wall has a dent in it.
+
+@ lord | *oubliette
+The room below the cellar | The masons have broken through a floor. Under it is a round room with no door, a table, and a chair that is still warm.
+- Wall it up again | coin -1, mood 2 | The masons work very fast, and ask for their money the same day.
+- Sit down in the chair ? brave 52 | learn 3, brave 2, strain 6 | On the underside of the table somebody has written the name of every lord of this house. Yours is there, and there is no date. | strain 14, mood -8 | You wake up at noon. The masons say that you talked all night, and will not say about what.
+- Use it for cheese | clever 1, coin 1, mood 5 | It is the best cheese anyone has tasted. One is missing every week.
+
+@ | *blackmirror
+The mirror at the fair | A pedlar sells a small black mirror. You look into it, and it is slightly late.
+- Buy it | coin -1.5, learn 2, strain 6 | You learn a great deal from it about the back of the room.
+- Smile at it, and wait | brave 1, strain 5, mood -3 | It does not smile. It looks past you, at the pedlar, and shakes its head.
+- Break it ? strong 40 | mood 4, fame 2 | It breaks like any glass. The pedlar thanks you, and cries, and gives you his hat. | health -5, strain 6 | It does not break. Your hand does.
+
+@ village | *scarecrow
+The scarecrow | It stood by the barley yesterday. Today it stands by the well, and it has somebody's gloves on.
+- Carry it back | kind 1, mood 2, strain 3 | It is heavier than straw. On the way it seems to hold on.
+- Burn it | fame 3, strain 5 | It burns blue. For the rest of the summer there is not one bird in the parish, and nobody is pleased.
+- Hide, and see who moves it ? tough 44 | clever 1, mood 9, friend 8 | At midnight come {F} and two others, giggling. They let you carry one leg. | health -6, strain 8 | You fall asleep. When you wake up you are standing by the barley.
+
+@ child | *friendbelow
+A friend in the well | There is a voice in the old well. It knows a great many games, and it is always your turn.
+- Play | clever 1, mood 6, strain 5 | You win nearly every time. It says that it can wait.
+- Tell your family | honest 1, mood -3 | They go white, and put a stone over the well. At night you hear it counting to a hundred.
+- Ask what its name is ? brave 46 | brave 2, learn 2 | It thinks for a long time. It has forgotten, and it is the first time anybody asked. You choose one together. | strain 10 | It says yours.
+
+@ | *deadletter
+A letter from the dead | It is sealed with your grandfather's ring, which is in his grave. The ink is wet.
+- Read it | strain 6, learn 1, mood 3 | He is well. He asks for socks, and says that you must not lend money to the man with the cart.
+- Burn it unread | strain 2, mood -4 | The next one arrives in spring. The handwriting is worse, and it sounds offended.
+- Write an answer, and leave it on the grave | kind 2, pious 1, mood 7 | In the morning the letter is gone, and so are the socks.
+
+@ autumn | *procession
+The late procession | A little after midnight people walk down the road with candles. You know some of them. You were at their funerals.
+- Stand still, and take off your hat | pious 2, strain 5 | They nod as they pass. At the end walks somebody with an unlit candle, and looks at your house for a while.
+- Walk with them ? brave 54 | brave 3, mood 8, strain 8, deed walked a mile with the dead | You go as far as the bridge. Somebody you miss walks beside you, and it does not feel late at all. | health -15, strain 12 | You wake up in the ditch, frozen, with wax on your fingers.
+- Close the shutters | strain 6, mood -3 | You hear every step, and at your door they slow down.
+
+@ | *tongue
+A tongue in the bread | You cut the loaf, and there is something in it that no miller put there. The baker says that he baked it himself.
+- Bury it, and eat turnips | mood -4, health -2, strain 3 | For a week everything you eat seems about to say something.
+- Watch the bakery at night ? clever 48 | fame 6, clever 1, strain 4 | At three in the morning the baker takes a knife out of the oven and speaks to it. By noon the whole street knows. | health -8, strain 7 | Somebody closes the shutter very gently on your fingers.
+- Change bakers | coin -0.3, mood 2 | The other one is dearer, and the bread is silent.
+
+@ army | *crowfeast
+Crows before the battle | They have come early, hundreds of them, and sit in rows on the side where you will stand.
+- Say loudly that they are looking at the enemy | charm 2, fame 4, mood 4 | Everybody laughs, a little too long. It helps.
+- Throw a stone ? quick 42 | arms 1, mood 5 | They rise with a sound like a torn sheet, and settle on the other side. The captain shakes your hand. | strain 7, mood -4 | They do not fly up. They only turn their heads, all of them, to see who it was.
+- Write a letter home | mood 3, strain -3 | You write that the food is good.
+
+@ lord | *hangedman
+The hanged man will not hang | The rope has broken three times. The crowd has gone quiet, and the hangman would like to go home.
+- Set him free | kind 2, pious 1, fame 6 | He bows, and walks out of the gate. A week later three old enemies of yours are found hanging from very good rope.
+- Send for a new rope | hard 2, fame -4, strain 6 | The fourth holds. He laughs until it does.
+- Ask him what he did ? clever 44 | clever 1, honest 1, fame 8 | Nothing, as it turns out. You look at the judge, and the judge looks at the rope. | strain 5, fame -2 | He tells you. You wish that you had not asked in front of the children.
+
+@ winter | *hungerhouse
+The house with smoke | It is the hungry month, and only one chimney in the lane smells of roast meat. Nobody there keeps a pig.
+- Go in ? brave 50 | brave 2, fame 9, strain 8, deed put a stop to the supper in the hungry house | You see the pot, and what is beside it. By evening the house has no door, and the family no longer lives there. | health -14, strain 12 | They ask you to stay for supper. You leave by the window.
+- Count the children in the lane | strain 7, clever 1, mood -5 | They are all there. You count again, and remember the pedlar.
+- Walk faster | mood -6, honest -1 | It smells very good. You do not tell anyone that you thought so.
+
+@ | *names
+Your name on the wall | On the chapel wall somebody has written a list in charcoal. The first four names died this month, in that order. Yours is the sixth.
+- Wash the wall | strain 5, mood 3 | You scrub until your hands bleed. The fifth lives to be ninety, and is rude about it.
+- Wait at night for whoever writes it ? tough 48 | fame 10, brave 2, deed caught the one who wrote the list of the dead | It is the apothecary, who sold all four of them their medicine. | strain 12, health -8 | Nobody comes. In the morning you have charcoal on your fingers.
+- Rub out your name, and write another | honest -3, strain 8, mood -2 | It takes only a moment. You go to that funeral, and stand at the back.
+
+@ | *bargain
+The man at the crossroads | He has good boots, no shadow, and a contract. “It is only the one thing,” he says, “and you never use it.”
+- Sign | coin 12, pious -5, strain 10, mood -4 | The money is real. For some days dogs cross the lane when they see you.
+- Read the small letters ? clever 54 | clever 3, coin 5, fame 4, deed got the better of the man at the crossroads | You find the mistake in the ninth line. He pays you for your silence, and asks who taught you to read. | strain 8, mood -5 | You read until your eyes hurt. When you look up it is evening, and he has gone, and so has the year's best cow.
+- Wish him a good evening | pious 1, mood 4 | “Another time,” he says. He writes something down.
+
+@ youth | *dare
+A night in the tomb | Whoever sleeps until morning in the old count's tomb need never pay for beer again. Nobody has claimed the beer yet.
+- Do it ? brave 48 | brave 3, fame 8, mood 9, deed slept a night in the old count's tomb | You sleep very well. Somebody has put a blanket over you. | health -7, strain 12, brave 1 | Something turns over on the shelf above, and sighs. You are home before the sigh is.
+- Stay outside, and say that you did it | honest -2, charm 1, mood 4 | You drink for free until Friday. On Friday somebody asks what colour the count's shoes are.
+- Leave the beer to the count | mood 2, clever 1 | You pay for your own beer, and sleep at home. It is an underrated pleasure.
+
+@ spring | *thaw
+What the thaw uncovers | The snow draws back from the ditch, and there is a hand, then a sleeve, and then a very good ring.
+- Bury the stranger | kind 2, pious 1, coin -0.5, mood 3 | You do not know what name to say, so you say that somebody waited for them.
+- Take the ring | coin 5, honest -3, strain 7 | It is worth a good deal. It turns up on your own finger every morning, wherever you put it.
+- Find out who it was ? clever 50 | fame 8, friend 8, clever 1 | It was a messenger. You deliver the letter in his boot, five months late, and a wedding takes place after all. | mood -4, strain 4 | Nobody knows. Three different widows come to look, and one of them is relieved.
+
+@ summer | *locusts
+The brown cloud | It comes from the south at noon, and it hums. In an hour there is no green left on that side of the river.
+- Light fires along the bank | fame 6, skill 1, strain 7, health -4 | You breathe smoke for two days. The cloud thinks it over, and goes to eat somebody else.
+- Cut what you can ? strong 46 | coin 2, strain 8, mood 4 | Half ripe is better than nothing. You have never worked so fast, or been so itchy. | coin -2, mood -7 | They land while you are cutting. They eat the handle of the sickle.
+- Ring the bells and pray | pious 2, mood 2, coin -1 | They like the bells. They settle on them.
+
+@ crown | *crownwhisper
+The crown speaks | It does so at night, on its cushion, in the voices of those who wore it. They do not agree about anything, except you.
+- Listen | clever 2, learn 2, strain 9 | They have between them four hundred years of mistakes. It is the best council you have ever had.
+- Put it in a chest | mood 3, strain 3 | It goes on in there, muffled, about a bridge.
+- Tell it to be quiet ? hard 50 | hard 2, brave 1, mood 7 | There is a long silence. “At last,” says somebody. | strain 10, mood -5 | They laugh. It is a very old laugh, and there are many of them.
+
+@ | *ratking
+Rats leaving | They go down the middle of the street in daylight, in a line, with their young in their mouths. They do not even look at the cheese.
+- Pack a bag, and sleep in the hills | strain 5, coin -0.5, health 4 | Nine days later you come back. People ask how you knew, and you say that a friend told you.
+- Follow them ? quick 46 | learn 2, clever 1, fame 5 | They were leaving a cellar where something had died, and something else had not. The street is warned in time. | health -6, strain 5 | They stop. They turn round, all together. You walk home backwards.
+- Be glad | mood 5 | The house is quiet at last. It is very quiet.
+
+@ | *doctorbeak
+The doctor with the beak | He has come to a town where nobody is ill, and paid for a room for three months.
+- Ask him what he knows ? charm 48 | learn 3, health 4, clever 1 | “Boil your water,” he says at last, “and do not kiss anyone from the harbour.” | strain 8 | He looks at your tongue, writes something down, and will not take any money.
+- Buy everything he sells | coin -2, health 5, mood 3 | It smells of vinegar, and so do you. Nobody comes near you, which may be how it works.
+- Help to throw him in the river | hard 2, kind -2, mood -3, fame 1 | He swims well, for a man with a beak. On the far bank he starts to count you.

@@ -1,0 +1,839 @@
+1|zimne wybrzeża północy
+5|leśne rzeki wschodu
+9|środkowe niziny
+11|mokre zachodnie wzgórza
+14|winnice i pola turniejowe w sercu lądu
+17|bankierskie i kupieckie miasta południa
+35|stare cesarstwo południowego morza
+38|suche wyżyny owiec i twierdz
+41|pustynie, oazy i miasta karawan
+44|otwarty step
+48|gorąca kraina rzek dalekiego południa
+52|wysokie górskie sale
+63|górnicze miasta niższych wzgórz
+65|prastare lasy
+68|popielne pustkowia i spękany step
+73|zielone wzgórza nor i sadów
+84|Stare Ognisko
+85|{?strażnik|strażniczka} ogniska
+86|Promienny Tron
+87|Zielony Obrządek
+88|Siedmiokrotna Tajemnica
+89|Ścieżka Latarni
+90|Bezkresne Niebo
+91|Stół Przodków
+92|Głęboka Kuźnia
+93|Czerwona Paszcza
+94|Proste Słowo
+95|Płonąca Garstka
+96|Cicha Dłoń
+97|Ludzie
+98|Krasnoludy
+99|Elfy
+100|Orkowie
+101|Niziołki
+102|Niewolni
+103|Poddani
+104|Wolni chłopi
+105|Mieszczanie
+106|Patrycjusze
+107|Duchowni
+108|Ziemianie
+109|Szlachta
+110|{?znachor|wiedźma}
+111|{?niewolnik|niewolnica}
+112|{?warzelnik|warzelniczka} soli
+113|Zboże
+114|Mięso
+115|Ryby
+116|Sól
+117|Drewno
+118|Wełna
+119|Żelazo
+120|Sukno
+121|Narzędzia
+122|Piwo i wino
+123|Zbytki
+124|Wytrzymałość
+125|Ambicja
+126|krwawa biegunka
+127|gorączka obozowa
+128|poty
+129|gorączka bagienna
+130|ropiejąca rana
+131|starość
+132|słabość niemowlęca
+133|splądrowanie domu
+134|wypadek
+135|bestia
+136|pojedynek
+137|proces o czary
+138|dzika magia
+139|niespokojny umysł
+140|{?Kłamliwy|Kłamliwa}
+141|{?Zadowolony|Zadowolona}
+142|{?Pobożny|Pobożna}
+143|{?Wątpiący|Wątpiąca}
+144|{?Powolny|Powolna}
+145|{?Lubieżny|Lubieżna}
+146|{?Czysty|Czysta}
+147|{?Chciwy|Chciwa}
+148|{?Hojny|Hojna}
+149|{?Towarzyski|Towarzyska}
+150|{?Samotny|Samotna}
+151|{?Łakomy|Łakoma}
+152|{?Umiarkowany|Umiarkowana}
+153|{?Mściwy|Mściwa}
+154|{?Wyrozumiały|Wyrozumiała}
+155|{?Ciekawy|Ciekawa} świata
+156|{?Uparty|Uparta} w nawykach
+157|{?Szczęściarz|Szczęściara}
+158|{?Pechowiec|Pechowa}
+159|głębokie morze
+160|morze przybrzeżne
+161|lód i tundra
+162|północny las
+163|suche zarośla
+164|prastary las
+165|popielne pustkowie
+166|wieża czarodziejów
+167|plac turniejowy
+168|Królestwo
+169|Królestwo Elekcyjne
+170|Republika
+171|Święta Stolica
+172|Związek Klanów
+173|Cesarstwo
+174|najpierw najstarszy syn
+175|najpierw najstarsze dziecko
+176|wybór przez wielkich panów
+177|najstarszy mężczyzna rodu
+178|najpierw najstarsza córka
+179|stado ghuli
+180|straszne wilki
+181|banda rozbójników
+182|ziemia graniczna
+183|odzyskanie utraconych ziem
+184|zjednoczenie jednego ludu
+185|dawny sojusz
+186|sporna korona
+187|ciemnobrązowe
+188|bladoniebieskie
+189|{?bardzo drobny|bardzo drobna}
+190|{?bardzo niski|bardzo niska}
+191|{?bardzo wysoki|bardzo wysoka}
+192|{?poległ|poległa} w bitwie
+193|{?został stracony|została stracona}
+194|{?został zamordowany|została zamordowana}
+195|{?spłonął|spłonęła} na stosie za czary
+196|{?zginął|zginęła} w pojedynku
+197|{?zginął|zginęła}, gdy żołnierze plądrowali dom
+198|{?zginął|zginęła} w paszczy bestii
+199|{?zginął|zginęła} od dzikiej magii
+200|{?umarł|umarła} przy porodzie
+201|{?zginął|zginęła} w wypadku
+2667|Twój wróg, {0}, {1}.
+2668|{0?Twój|Twoja|Twoje} {0} {1} {2}. Lat: {3}.
+2669|Rodzisz
+2670| rodzi ci
+2671|Masz
+2672|{0?Twój|Twoja|Twoje} {0} {1} wyjeżdża. Nowe miejsce: {2}.
+2673|{0?Twój|Twoja|Twoje} {0} {1} bierze ślub z {2:i}.
+2674|Masz teraz tytuł: {0}. Należy do ciebie {1}.
+2675|{0} nie należy już do ciebie.
+2676|Zmiana władzy. {0} to teraz {1}.
+2677|Kończy się rok {0}. Twój majątek jest wart {1}{2}.
+2678|, mniej więcej tyle co przedtem
+2679|, o {0} {1} niż rok temu
+2680|Chorujesz. To {0}.
+2681|Trzęsie tobą gorączka bagienna.
+2682|Zdrowiejesz. {0:C} ustępuje.
+2683|Ospa zostawiła blizny.
+2684|Kaszel siada ci w piersi i nie odchodzi. Medycy mówią, że to suchoty.
+2685|Czujesz pierwsze ruchy dziecka.
+2686|Dziecko urodziło się martwe.
+2687|Po długim porodzie na świat przychodzi {0}: {1}.
+2688|Spodziewasz się dziecka.
+2689|Spodziewasz się dziecka. Ojcem jest {0}.
+2690|Spiżarnia jest pusta i nikt nie chce ci dać na kredyt.
+2691|Twój statek zaginął na morzu z całym ładunkiem.
+2692|Pomór zabrał twoje stado.
+2693|Spłacasz dług: {0}.
+2694|Nie możesz spłacić długu. Wierzyciele zabierają, co się da.
+2695|Trafiasz do więzienia za długi.
+2696|{0} zwraca ci {1}.
+2697|Pożyczki, której udziel{?iłeś|iłaś}, nikt już nie spłaci.
+2698|Wychodzisz z więzienia na wolność.
+2699|Litery na stronie zaczynają do ciebie mówić. Umiesz czytać.
+2700|Na ćwiczeniach dostajesz mocny cios.
+2701|Dowiadujesz się czegoś, za co {0} dużo by {0?dał|dała}, żeby to nie wyszło na jaw.
+2702|Poznajesz tajemnicę, której warto strzec.
+2703|Rodzi się dziecko
+2704|To {0}, zdrowie i donośny głos. Położna czeka na imię.
+2705|Nadaj imię {0}
+2706|Wymyśl własne imię
+2707|Imię dziecka
+2708|bezimienny pretendent
+2709|Wojna: {0} wyrusza na buntowników. Zbuntowana ziemia: {1}.
+2710|Wojna: {0} atakuje. Wróg: {1}. Powód: {2}{3}.
+2711|, cel: {0}
+2712|Pokój. Strony: {0} i {1}{2}. Poległo {3} żołnierzy.
+2713|. {0} zyskuje {1} {2}
+2714|, bez żadnych zdobyczy
+2715|Bitwa ({2}): wygrywa {0}, przegrywa {1}. Polegli: {3}.
+2716|{0} pada pod naporem wojsk. Zdobywca: {1}.
+2717|{0} obejmuje władzę{2}. Kraj: {1}.
+2718| po sporze o tron
+2719|{0} powstaje i ogłasza wolność. Dawna władza: {1}.
+2720|{0} przestaje istnieć. Całość pochłania {1}.
+2721|{0}: szaleje {1}. Chorych: {2}.
+2722|Głód: {0}. Jedzenia starcza dla {1} osób na każdą setkę.
+2723|{0}: okolicę nękają straszne wilki.
+2724|jest w okolicy
+2725|{0} pokonuje bestię. To {2}. Miejsce: {1}.
+2726|{0} bierze ślub z {1:i}.
+2727|{0} i {1} zawierają sojusz.
+2728|Rodzi się nowa nauka: {0}. Jej źródło to {1}. Dawna wiara: {2}.
+2729|{0} przyjmuje nową wiarę: {1}.
+2730|Procesy o czary: {0}. Straconych: {1}.
+2731|{0}: ukończono budowę. Powstaje {1}.
+2732|{0} dostaje we władanie ziemię: {1}.
+2733| (władza nad krajem: {0})
+2734|Wybuchła daleka góra. Popiół przesłania słońce, a lata będą zimne.
+2735|{0} pada ofiarą morderstwa. Zabójca: {1}.
+2736|{0}: żołnierze plądrują miasto. Napastnik: {1}.
+2737|{0} wchodzi do ziemiaństwa.
+2738|{0} i {1} łączą korony. Wspólny tron obejmuje {2}.
+2739|{0}: od wiosny nie przestaje padać. Starzy ludzie pamiętają, co to znaczy.
+2740|{0} ma nową stolicę: {1}.
+2741|Przejmujesz życie. {0}, lat {1}. Pokolenie twojego rodu: {2}.
+2742|To ty: {0}, {1}, {2}. Miejsce: {3}. Kraj: {4}.
+2743|noworodek
+2744| lat
+2745|Wciąż {1} {0}.
+2746| i 
+2747|{0} {1}. Lat: {2}.
+2748|{0} dostaje: {1}.
+2749|{0} traci tytuł.
+2750|{0} bierze ślub z {1:i}.
+2751|{0} się przeprowadza. Nowe miejsce: {1}.
+2752|{0} ma nowe dziecko.
+2753|{0} ma nowe zajęcie: {1}.
+2754|Nie śledzisz już losów tej osoby.
+2755|Śledzisz już losy czterdziestu osób.
+2756|Będziesz wiedzieć, co się dzieje z tą osobą ({0}). Zajrzyj do działu Świat, zakładka Śledzeni.
+2757|1 pens
+2758|{0} {0#pens|pensy|pensów}
+2759|{0} {0#korona|korony|koron}
+2760|ktoś nieznany
+2761|Król
+2762|Królowa
+2763|Doża
+2764|Dożyna
+2765|Arcypatriarcha
+2766|Arcymatriarchini
+2767|Wielki Wódz
+2768|Wielka Wodzini
+2769|Cesarz
+2770|Cesarzowa
+2771|Hrabina
+2772|Hrabia
+2773|Pani
+2774|Pan
+2775|Rycerz
+2776|hrabstwo {0}
+2777|{0} {1}
+2778|{0}, {1} i {2}
+2779|Przeprowadzasz się. Nowe miejsce: {0}, {1}, {2}.
+2780|staruszka, która się tobą opiekuje
+2781|{?Odważny|Odważna}
+2782|{?Tchórzliwy|Tchórzliwa}
+2783|{?Uroczy|Urocza}
+2784|{?Niezręczny|Niezręczna}
+2785|{?Bystry|Bystra}
+2786|{?Uczciwy|Uczciwa}
+2787|{?Pracowity|Pracowita}
+2788|{?Leniwy|Leniwa}
+2789|{?Dobry|Dobra}
+2790|{?Okrutny|Okrutna}
+2791|{?Spokojny|Spokojna}
+2792|{?Porywczy|Porywcza}
+2793|Dziecko dostaje imię {0}.
+2794|To teraz niemożliwe.
+2795|W tym miesiącu nie masz już czasu.
+2796|w wojsku
+2797|{?arcyprałat|arcyprałatka}
+2798|w służbie wiary
+2799|starszy cechu
+2800|{?mistrz|mistrzyni} cechu
+2801|w cechu
+2802|kupiec gildii
+2803|konsul kupców
+2804|w handlu
+2805|kapitan statku
+2806|na morzu
+2807|magister sztuk
+2808|w nauce
+2809|w sztuce magicznej
+2810|{?zarządca|zarządczyni} domu
+2811|w służbie
+2812|{?zaufany człowiek|zaufana ręka}
+2813|{?przywódca|przywódczyni} bandy
+2814|{?książę|księżna} złodziei
+2815|wśród złodziei
+2816|na roli
+2817|{?znany grajek|znana artystka}
+2818|minstrel dworski
+2819|{?poeta|poetka} królestwa
+2820|na scenie
+2821|sztygar
+2822|{?nadzorca|nadzorczyni} kopalń
+2823|w kopalni i przy robotach
+2824|statek handlowy
+2825|kamienica na wynajem
+2826|stado owiec
+2827|kantor
+2828|szczelna kamienna chata
+2829|dobry dom z szybami
+2830|dwór z paleniskiem na obu końcach
+2831|rezydencja z ogrodami
+2832|lepsze zdrowie i nastrój
+2833|krzepki konik
+2834|szybki rumak
+2835|wyszkolony koń bojowy
+2836|bezpieczniejsze drogi, pewniejsza ucieczka
+2837|zwykły miecz
+2838|dobrze wyważony miecz
+2839|miecz, który ma imię
+2840|lepsze szanse w walce
+2841|przeszywanica
+2842|kolczuga
+2843|pełna zbroja płytowa
+2844|lepsze szanse w walce, lżejsze rany
+2845|półka z trzema książkami
+2846|zamykana szafa z książkami
+2847|biblioteka
+2848|szybsza nauka, lepsze szanse w sporach
+2849|ubranie bez łat
+2850|farbowany wełniany płaszcz i dobre buty
+2851|jedwab i futro
+2852|lepsze szanse, gdy liczy się urok
+2853|Ciężka praca
+2854|Zarabiasz więcej i doskonalisz się w zawodzie, ale rośnie zmęczenie.
+2855|Spokojne życie
+2856|Życie w równowadze: trochę pracy, trochę odpoczynku.
+2857|Nauka
+2858|Rosną wiedza i intelekt.
+2859|Ćwiczenia z bronią
+2860|Rosną siła, odwaga i biegłość w walce.
+2861|Towarzystwo
+2862|Umacniasz przyjaźnie i dobre imię w okolicy.
+2863|Modlitwa i służba
+2864|Pogłębiasz pobożność i zyskujesz życzliwość wiernych.
+2865|Troska o rodzinę
+2866|Umacniasz dom i dobrze wychowujesz dzieci.
+2867|Zabawa
+2868|Poprawiasz sobie nastrój, wydajesz bez liczenia, ryzykujesz dobre imię.
+2869|Odpoczynek
+2870|Leczysz ciało i umysł.
+2871|Intrygi
+2872|Zbierasz tajemnice i środki nacisku.
+2873|Oszczędnie
+2874|Zwyczajnie
+2875|Wygodnie
+2876|Z przepychem
+2877|Zgromadzić majątek 200 koron
+2878|Wychować pięcioro żyjących dzieci
+2879|Posiadać własne włości
+2880|Nosić koronę
+2881|Należeć do uczonych (wiedza 80)
+2882|Opanować sztukę walki (walka 85)
+2883|Zasłynąć świętością (pobożność 90, sława 40)
+2884|Zobaczyć dziesięć miast
+2885|Dożyć siedemdziesiątki
+2886|Wziąć ślub z kimś, kto naprawdę cię kocha
+2887|Opanować swój fach (umiejętność 90)
+2888|Zdobyć wolność
+2889|{?Władca|Władczyni}
+2890|Spełnia się ambicja twojego życia: {0}.
+2891|{?spełnił|spełniła} swoją ambicję: {0}
+2892|{0} przychodzi na świat. Miejsce: {1}
+2893|. To {0} dziecko. Rodzice: {1}.
+2894|Rodzi się {1}: {2}.
+2895|Rodzi się {1}: {0}.
+2896|inne miejsce
+2897|Przeprowadzka. Nowe miejsce: {1}.
+2898|Wyrusza w drogę z tym, co da się unieść. Cel: {1}.
+2899|Osiada na stałe. Miejsce: {1}.
+2900|Odkłada narzędzia i pracę zostawia innym.
+2901|Rusza w drogę szukać czegoś większego.
+2902|Pracy nie ma, więc zostaje żebranie.
+2903|Ucieka do lasu, z ceną na głowie.
+2904|Odkrywa, że kradzież popłaca bardziej niż proszenie.
+2905|Nowe zajęcie: {1}.
+2906|Podejmuje nową pracę. Teraz to {1}.
+2907|Bierze ślub z {1:i}. Druga połowa pary to {2}.
+2908|Bierze ślub z {1:i} (lat {2}).
+2909|Bierze ślub. Druga połowa pary to {1}.
+2910|Zostaje {2?wdową|wdowcem}: {2} {3}.
+2911|{1:C} {2} i dom cichnie.
+2912|Traci córkę{1}, która {2:F}.
+2913|Traci syna{1}, który {2:M}.
+2914|Ukochana osoba {1:F}.
+2915|Bliski przyjaciel {0:M}.
+2916|Chowa przyjaciela, który {1:M}.
+2917| Ma wtedy {1} {1#rok|lata|lat}.
+2918|Zostaje sierotą, mając {1} {1#rok|lata|lat}. Trafia do każdego, kto zechce przyjąć pod dach.
+2919|Łapie ospę i przeżywa.
+2920|Wychodzi żywo z choroby. To {1}.
+2921|Przychodzi {0:c}, a potem odpuszcza.
+2922|Zakochuje się w kimś spoza małżeństwa.
+2923|Zakochuje się.
+2924|Jest miłość i wszyscy to widzą.
+2925|Porzucenie. Przez tydzień nic nie je.
+2926|Zrywa romans i nie jest z tego {?dumny|dumna}.
+2927|Znajduje prawdziwego przyjaciela. Miejsce: {1}.
+2928|Zawiera przyjaźń na całe życie. Miejsce: {0}.
+2929|Robi sobie wroga. Miejsce: {1}.
+2930|Kłótnia, która nigdy się do końca nie goi. Miejsce: {0}.
+2931|Zyskuje wolność.
+2932|Awansuje. Nowy stan: {1}.
+2933|Podnosi się w świecie. Nowy stan: {1}.
+2934|Ruina. Oddaje wolność za chleb.
+2935|Spada w świecie. Nowy stan: {1}.
+2936|Idzie na wojnę i wraca do domu. Sztandar: {1}.
+2937|Staje w szeregu i przeżywa. Sztandar: {1}.
+2938|{0}: żołnierze plądrują wszystko. Siedzi w ukryciu, aż odejdą.
+2939|W tym roku nie ma chleba.
+2940|Głoduje, jak wszyscy wokół.
+2941|Wkłada koronę.
+2942|Dostaje hrabstwo.
+2943|Dostaje we władanie wieś.
+2944|Zostaje kaleką na całe życie.
+2945|Traci wzrok.
+2946|Łamie nogę, która źle się zrasta. Odtąd kuleje.
+2947|Coś w umyśle się poddaje.
+2948|Na skórze pojawiają się białe plamy.
+2949|Zaczyna kaszleć krwią.
+2950|Uczy się czytać.
+2951|Litery zaczynają układać się w słowa. Czyta wszystko, co jest.
+2952|Kładzie kres bandzie rozbójników.
+2953|Zabija wilki, do których nikt inny nie chciał podejść.
+2954|Zabija bestię przy świadkach. To {1}.
+2956|Zabija rywala w pojedynku.
+2957|Zabija kogoś i nikt się o tym nie dowiaduje.
+2958|Wpada na kradzieży i traci za to dłoń.
+2959|Wpada na kradzieży i dostaje baty.
+2960|Zmienia wiarę. Nowa wiara: {1}.
+2961|Dziecko rodzi się martwe.
+2962|Traci dziecko, zanim się urodzi.
+2963|Pada ofiarą rabunku. Strata: {1}.
+2964|przed pierwszymi urodzinami
+2965|mając {0} {0#rok|lata|lat}
+2966| {0} wspomina ({1}). {2}
+2967| Dowiadujesz się czegoś nowego. {0}
+2968| Odpowiedź jest krótka: wszystko po staremu.
+2969| W odpowiedzi są wieści ({0}). {1}
+2970| w kołysce
+2971| (lat {0})
+2972|wolni chłopi
+2973|wielkie rody miasta
+2974|{0}
+2975|dawno nieistniejące królestwo
+2976|Hart
+2977|Pobożność
+2978|Uczciwość
+2979|Porywczość
+2987|Coś poszło nie tak. Jeśli grasz dalej, zapisz świat w innym miejscu.
+2988|Najpierw coś czeka na twoją odpowiedź.
+2989|żywych: {0}
+2990|Zapis automatyczny
+2991|Miejsce {0}
+2992|Zapisz ten świat
+2993|Wybierz miejsce. To, co tam było, zostanie zastąpione.
+2994|{0}, {1}. Zapisano {2}.
+2995|Puste
+2996|Zapisano. Miejsce {0}.
+2997|Komputer odmówił zapisania świata: 
+2998|{0}, ludzi: {1}. {2}, {3}.
+2999|Otwórz zapisany świat
+3000|Otwieranie zapisanego świata.
+3001|Stwórz świat
+3002|Zaczyna się historia. Rok {0} z {1}, żyje {2} ludzi.
+3003|Wznoszenie gór, napełnianie mórz, zakładanie miast i sprowadzanie na świat wszystkich ludzi.
+3004|Milion żyć
+3005|Średniowieczny świat z własnymi krainami, koronami, wiarami, targami, wojnami i zarazami. Każda osoba rodzi się w nim, pracuje, kocha, kłóci się i umiera po swojemu. Wybierz kogokolwiek i przeżyj jego życie. Kiedy się skończy, graj dalej jako jedno z jego dzieci.
+3006|Kontynuuj: {0}
+3007|Inne zapisane światy
+3008|Numer świata
+3009|Około 1 000 000
+3010|Około 400 000
+3011|Około 150 000, dla starszych komputerów
+3012|Historia przed twoim przybyciem
+3013|Zacznij od razu
+3014|5 lat
+3015|25 lat
+3016|100 lat i długie czekanie
+3017|Stwórz nowy świat
+3019|Temu komputerowi zabrakło pamięci. Wybierz mniejszą liczbę ludzi.
+3020|Nie udało się: 
+3021|lat {0}, {1}
+3022|{0}–{1}
+3023|Świat bez ciebie
+3024|Wyszukaj kogokolwiek i przeżyj jego życie
+3025|Stop
+3026|Miesiąc
+3027|Kwartał
+3028|Rok
+3029|10 lat
+3030|Menu
+3031|Co pokazują kolory
+3032|Znajdź mnie
+3033|Bliżej
+3034|Dalej
+3035|Kraina
+3036|Zaludnienie
+3037|Cena zboża
+3038|Zaraza
+3039|Nie ma tu z czego wybierać.
+3040|Anuluj
+3041|Gotowe
+3042|Wielkość tekstu
+3043|Mały
+3044|Zwykły
+3045|Duży
+3046|Bardzo duży
+3047|Świat {0}. Żyje {1} ludzi, a od jego początku urodziło się {2}.
+3048|Porzuć to życie i wybierz inne
+3049|Nowy świat
+3050|Jak to działa
+3051|Czas płynie miesiącami. W każdym miesiącu masz czas na dwie czynności, a codzienne zajęcia toczą się obok. Wybieraj czynności w dziale Czyny albo otwórz kogoś w dziale Bliscy, żeby porozmawiać, zalecać się, bić się albo gorzej.
+3052|Liczba przy wyborze to szansa powodzenia. Zależy od twoich zdolności, umiejętności, sławy i zdrowia.
+3053|Wszyscy inni żyją według tych samych zasad. Wybierają zawody, które się opłacają, biorą śluby z tymi, których lubią i na których ich stać, uciekają przed głodem, łapią choroby i dziedziczą. Władcy prowadzą wojny o ziemię, wiarę i dawne roszczenia, a polegli żołnierze to prawdziwi ludzie z twoich wsi.
+3054|Po śmierci grasz dalej jako jedno ze swoich żyjących dzieci, a jeśli ich nie ma, jako ktoś z wnucząt, rodzeństwa albo jego dzieci.
+3055|Klawisze: M lub spacja to miesiąc, S kwartał, Y rok, Escape cofa, plus i minus sterują mapą. W trakcie życia gra zapisuje się sama co kilka minut.
+3056|Opuścić ten świat?
+3057|Przepadnie wszystko od ostatniego zapisu.
+3058|Zacznij od nowa z nowym światem
+3059|Powstaje świat.
+3060|Życie
+3061|Czyny
+3062|Rodzina
+3063|Handel
+3064|Kraj
+3065|Świat
+3066|Szukaj
+3067|Wstecz
+3068|Nie udało się wyświetlić tej strony: 
+3069|lat {0}, {1}, {2}
+3070|nie żyje, {0}–{1}
+3071|Zdrowie
+3072|Nastrój
+3073|Zmęczenie
+3074|Choroba: {0}
+3075|Ciąża, miesiąc {0}
+3076|W wojsku ({0})
+3077|W więzieniu, miesięcy: {0}
+3078|Łaska dworu {0}
+3079|Jedna tajemnica
+3080|Tajemnice: {0}
+3081|Magia {0}
+3082|Burmistrz
+3083|{?Rajca|Rajczyni}
+3084|Kasa miejska {0}
+3085|Poparcie {0}
+3086|Uczysz kogoś ({0})
+3087|Ambicja: 
+3088|Dom:
+3089|·
+3090|Twoje dni wypełnia
+3091|Żyjesz
+3092|Wybierz ambicję
+3093|Jeszcze żadna
+3094|z pracy
+3095|z danin
+3096|z ziemi
+3097|z interesów
+3098|Co miesiąc: {0}, minus {1}{2} na życie.
+3099|{0} podatku i 
+3100|Tracisz
+3101|Zostaje ci
+3102|Twój dziennik
+3103|{0}–{1}. {2}. Miejsce: {3}. Majątek: {4}. Dzieci: {5}.
+3104|{0} nie żyje
+3105|{0}. Lat: {1}.
+3106|Graj dalej jako
+3107|Tu kończy się twój ród
+3108|Lat {0}, {1}, {2}, {3}. {4}.
+3109|Żyj
+3110|Nie żyje już żadne dziecko, brat, siostra, bratanica ani siostrzeniec.
+3111|Wybierz kogokolwiek na świecie
+3112|Losowe życie
+3113|Historia tego życia
+3114|Dziennik
+3115|Co zrobisz?
+3116|Najpierw coś czeka na twoją odpowiedź w dziale Życie.
+3117|W tym miesiącu masz jeszcze czas na: {0}.
+3118|W tym miesiącu masz czas na jeszcze jedną rzecz.
+3119|{0}, {1}
+3120|Do spłaty: {0}, termin: {1}
+3121|{0} jest ci {0?winien|winna} {1}, termin: {2}
+3122|Twój majątek i długi
+3123|Daniny od twoich ludzi
+3124|Lekkie
+3125|Zwyczajowe
+3126|Surowe
+3127|Z kim może cię połączyć ślub
+3128|Osoby stanu wolnego w odpowiednim wieku, z okolicy albo twojego stanu. Liczba to szansa, że dziś usłyszysz „tak”. Najpierw je poznaj, a wzrośnie.
+3129|W tej chwili nie ma nikogo odpowiedniego.
+3130|Zamknij
+3131|około {0} miesięcznie{1}
+3132|przynosi około {0} rocznie{1}
+3133|, ale może przepaść
+3134|Jest w niej {0}.
+3135|Buduj: {0}
+3136|Masz {0} {1}. Ile z tego?
+3137|w ziemi
+3138|w monecie
+3139|Wszystko
+3140|Połowa
+3141|Ćwierć
+3142|Dziesiąta część
+3143|Lat {0}, {1}, {2}. {3}.
+3144|Ludzie w twoim życiu
+3145|Wybierz kogoś, żeby zobaczyć, kim jest i co możesz zrobić. Liczba to uczucia tej osoby do ciebie.
+3146|Nikogo jeszcze nie znasz.
+3147|Twoja rodzina
+3148|ślub z {0:i}
+3149|Twoje poprzednie życia
+3150|Targ: {0}
+3151|Ceny zależą od zbiorów, warsztatów, dróg i wojen. Kupuj tam, gdzie coś jest tanie, i osiedlaj się tam, gdzie jest drogie. Ceny podano w pensach za jeden ładunek.
+3152|Towar
+3153|Cena
+3154|Zwykle
+3155|Masz
+3156|Kup
+3157|Sprzedaj
+3158|Ceny u sąsiadów
+3159|Zielony oznacza, że tam sprzedaje się dużo drożej niż tutaj.
+3160|Masz {0}.
+3161|1 ładunek
+3162|{0} {0#ładunek|ładunki|ładunków}
+3163|bardzo cię kocha i szanuje
+3164|jest ci blisk{?i|a}
+3165|jest ci życzliw{?y|a}
+3166|traktuje cię chłodno
+3167|jest ci niechętn{?y|a}
+3168|nienawidzi cię
+3169|, {0?twój|twoja|twoje} {0}
+3170|, to ty
+3171|{0}. {1}, lat {2}
+3172|We władaniu: {0}
+3173|Przeżyj to życie
+3174|Przestań śledzić
+3175|Śledź to życie
+3176|{0} i {1}. Włosy: {2}, oczy: {3}. Rasa: {4}. Lud: {5}. Wiara: {6}.
+3177|Ma dar
+3178|Umie czytać
+3179|Dziecko nieślubne
+3180|Pod bronią
+3181|Po ślubach zakonnych
+3182|W więzieniu
+3183|{?Poszukiwany|Poszukiwana}
+3184|{?Bohater|Bohaterka}
+3185|{?Wydziedziczony|Wydziedziczona}
+3186|{?Owdowiały|Owdowiała}
+3187|Sierota
+3188|Choroba: 
+3189|{0}: jaka to osoba
+3190|Dotychczasowe losy
+3191|Losy
+3192|Położenie
+3193|Mieszka
+3194|Urodzenie
+3195|Pieniądze
+3196|Charakter i zdolności
+3197|Rodzina i bliscy
+3198|{0}. Ludzi: {1}.
+3199|Nęka: 
+3200|{1} ({0})
+3201|Choroby: 
+3202|Niedawno splądrowane przez żołnierzy.
+3203|Mieszkasz tutaj.
+3204|Przeprowadź się tu (mil: {0})
+3205|Mury {0} z 5
+3206|Prowincja
+3207|Założone
+3208|Praca
+3209|Znane osoby
+3210|Prowincja. Ludzi: {0}.
+3211|W rękach obcych żołnierzy: {0}
+3212|Jedzenia starcza tylko dla {0} ludzi.
+3213|Niepokoje
+3214|Zniszczenia wojenne
+3215|Pogoda w tym roku
+3216|Zwykły zarobek
+3217|{0} {0#pens|pensy|pensów} miesięcznie
+3218|Jedzenie dla jednej osoby
+3219|Podatek
+3220|Miasta i wsie
+3221|Ten kraj już nie istnieje.
+3222|Ludzi: {0}. Prowincji: {1}. Stolica: {3}, od roku {4}.
+3223|w kolejce do tronu
+3224|Stabilność
+3225|Prawowitość
+3226|Dziedziczenie
+3227|Skarbiec
+3228|Zadłużony
+3229|Rządzisz
+3230|Podatek od każdej setki
+3231|Inne wiary
+3232|Prześladuj je
+3233|Znoś je
+3234|Przyjmuj je życzliwie
+3235|Poddaństwo
+3236|Utrzymaj je
+3237|Złagodź je
+3238|Znieś je
+3239|Zwołaj pobór
+3240|Daj do skarbca
+3241|Weź ze skarbca
+3242|Abdykuj
+3243|Złożyć koronę?
+3244|Rządy obejmie twój następca.
+3245|Sąsiedzi i rywale
+3246|wojna, żołnierzy: {0}
+3247|Wojna
+3248|Sojusz
+3249|Dar
+3250|Prowincje
+3251|Wojna: {0}
+3252|Mogą zwołać {0} ludzi, a ty {1}. O jaką ziemię walczysz?
+3253|ludzi: {0}
+3254|Kronika
+3255|Kraje
+3256|Wojny
+3257|Liczby
+3258|Śledzeni
+3259|Ziemie
+3260|W stanie wojny. 
+3261|Brak władcy
+3262|Na świecie panuje pokój. Na razie.
+3263|{0} przeciw: {1}
+3264|Powód: {0}. Początek: {1}. Bitew: {2}. Zabitych: {4}. {5}
+3265|Żadna ze stron nie ma przewagi.
+3266|Przewagę ma {0}.
+3267|Otwórz dowolną osobę i wybierz „Śledź”. Tu przeczytasz o jej ślubach, przeprowadzkach, sukcesach, porażkach i śmierci.
+3268|Wieści o nich
+3269|Pokaż też mniejsze wydarzenia
+3270|Nie stało się jeszcze nic wartego zapisania.
+3271|Wróć za kilka lat.
+3272|Liczba żywych
+3273|Zgony rocznie na tysiąc osób
+3274|Urodzenia rocznie na tysiąc osób
+3275|Cena ładunku zboża w pensach
+3276|Zwykły miesięczny zarobek w pensach
+3277|Przyczyny śmierci w ostatnich dziesięciu latach
+3278|Wiary
+3279|Stany
+3280|Rasy
+3281|W miastach mieszka {0} ludzi. Czytać umie {1} dorosłych. Nierówność majątku (wskaźnik Giniego) to {2}.
+3282|Dowolne
+3283|Przeszukaj świat
+3284|Czyje życie przeżyjesz?
+3285|Można tu znaleźć każdego z {0} żyjących ludzi.
+3286|Imię
+3287|Imię lub nazwisko
+3288|Wiek od
+3289|Płeć
+3290|Kobiety i dziewczęta
+3291|Mężczyźni i chłopcy
+3292|Stan
+3293|Tytuł
+3294|Dowolny lub żaden
+3295|Dowolny tytuł
+3296|Hrabstwo albo korona
+3297|Korona
+3298|Rasa
+3299|Więcej kryteriów
+3300|Ślub
+3301|Żyjące dzieci
+3302|Co najmniej jedno
+3303|Majątek co najmniej, w koronach
+3304|najwyżej
+3305|Cecha szczególna
+3306|Ma dar magii
+3307|Osoba ścigana przez prawo
+3308|Stan zdrowia
+3309|Chorzy teraz
+3310|{?Trędowaty|Trędowata}
+3311|{?Chory|Chora} na suchoty
+3312|{?Niewidomy|Niewidoma}
+3313|{?Okaleczony|Okaleczona}
+3314|Niespokojny umysł
+3315|Charakter
+3316|Wybitna cecha
+3317|Bez wskazania
+3318|Najpierw pokaż
+3319|Najwyższa pozycja
+3320|Najbogatsi
+3321|Najzdolniejsi
+3322|Najsławniejsi
+3323|Najstarsi
+3324|Najmłodsi
+3325|Najwięcej dzieci
+3326|Kilka losowych osób
+3327|Pokaż losową osobę
+3328|Wylosuj życie
+3329|Wyczyść wybór
+3330|Znaleziono: {0}
+3331|Pokazano {0}.
+3332|Nikt nie pasuje
+3333|Złagodź któreś z kryteriów.
+3334|{0} kor.
+3351|najwięcej {0}
+3352|teraz {0}
+2986|świat bez opieki
+3353|{0} przychodzi na świat. Miejsce: {1}{2}.
+3354|. To {0} dziecko. Rodzice: {1}
+3355|Rodzi się {1}: {0}.
+3356|Umiera {1}{2}: {3}.
+3357|Zabija bestię przy świadkach. To {1}.
+3358|stado ghuli
+3359|Wpada na kradzieży. {1:C}.
+3360|traci za to dłoń
+3361|dostaje baty
+3362|Odsyłają twojego herolda bez odpowiedzi.
+3363|Śmieją się.
+3364|styczeń
+3365|luty
+3366|marzec
+3367|kwiecień
+3368|maj
+3369|czerwiec
+3370|lipiec
+3371|sierpień
+3372|wrzesień
+3373|październik
+3374|listopad
+3375|grudzień
+3376|Rycerz {0}
+3377|Wciąż {1} {0}.
+3380|Nowa Droga
+3390|Temu urządzeniu zabrakło pamięci. Wybierz mniejszą liczbę ludzi.
+3419|0 pensów
+3425|rzecz
+3460|Śledź
+3482|zadłużony
+3493|Cena ładunku zboża w pensach
+3494|Zwykły miesięczny zarobek w pensach
+3503|Świat się potknął: 
+3515|Buduj
+3518|Zapisywanie imion wszystkich ludzi. Może to potrwać pół minuty.
+3519|Zapisano w tej przeglądarce: {0}, {1} ({2} MB). Zastępuje wcześniejszy zapis.
+3520|Przeglądarka odmówiła zapisania świata: 
+3523|Nadaj dziecku imię
+3526|Zaczyna się historia. {0}, żyje {1} ludzi.
+3528|Nie udało się uruchomić silnika świata: 
+3529|{0} i {1}. Włosy: {2}, oczy: {3}
+3530|brakuje miejsca na dane

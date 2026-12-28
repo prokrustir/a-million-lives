@@ -1,0 +1,855 @@
+1812|Długa noc
+1813|Łodzie leżą na brzegu, róg krąży z rąk do rąk, a każdy gość musi się pochwalić czymś, czego dokona przed wiosną.
+1814|Palenie zimy
+1815|Przez śnieg niosą nad rzekę słomianą kukłę, a całe miasto jej śpiewa.
+1816|Dożynki
+1817|Jest dziewięć stołów na kozłach, prosię i kapela, która zna tylko jedną melodię.
+1818|Noc otwartych kopców
+1819|Dziś w nocy wzgórza stoją otworem i nikt nie wraca do domu na skróty.
+1820|Majowy turniej
+1821|Na każdej kopii są wstążki. Dzieci piekarza ujeżdżają się nawzajem wokół studni.
+1822|Tydzień masek
+1823|Przez siedem dni nikt nie może pytać maski o imię.
+1824|Wyścigi rydwanów
+1825|Niebiescy albo zieloni: trzeba wybrać i nie wolno zmienić zdania.
+1826|Gonitwa byków
+1827|Bramy otwierają się o świcie. Rozsądni ludzie są na balkonach.
+1828|Noc lamp
+1829|Na każdym dachu pali się światło, a wszystkie drzwi są otwarte do rana.
+1830|Wielka gonitwa
+1831|Czterdzieści koni, trzydzieści mil, a najmłodsi jeźdźcy mają po sześć lat.
+1832|Bębny pierwszego deszczu
+1833|Pierwsze krople spadają w południe. Wieczorem nikt nie ma suchego ubrania i nikt go nie chce.
+1834|Nadawanie imion młotom
+1835|Każde narzędzie zrobione w tym roku niosą przez salę i nadają mu imię.
+1836|Otwarcie głębokiej beczki
+1837|Zapieczętowali ją dziewięćdziesiąt lat temu ludzie, którzy mieli nadzieję, że będzie ci smakować.
+1838|Milczący księżyc
+1839|Przez jedną noc nikt nic nie mówi i wszyscy słyszą.
+1840|Dzień blizn
+1841|Każde z was pokazuje bliznę i mówi o niej prawdę.
+1842|Wielki pasztet
+1843|Potrzeba czterech pieców, jedenastu kucharzy i drzwi zdjętych z zawiasów, żeby go podać.
+1844|Szkoła w każdym mieście hrabstwa
+1845|{?otworzył|otworzyła} szkołę w każdym hrabstwie
+1846|Za dziesięć lat dorośnie pokolenie, które umie czytać twoje pozostałe edykty.
+1847|Szpital w każdym mieście hrabstwa
+1848|{?zbudował|zbudowała} szpital w każdym hrabstwie
+1849|Są łóżka, czysta woda i ludzie, których pracą jest zostać.
+1850|Objedź wszystkie hrabstwa
+1851|Dwa miesiące deszczu, przemówień i małych dzieci z kwiatami. Teraz znają twoją twarz.
+1852|Bij lżejszą monetę
+1853|Skarbiec zyskuje {0}. Piekarze mają wagi i nie dają się nabrać.
+1854|Ułaskaw wszystkich banitów i więźniów
+1855|Z lasów wychodzą ludzie i mrużą oczy. Liczba: {0}. Większość idzie do domu.
+1856|Nie ma kogo ułaskawić. I tak wszystkim się to podoba.
+1857|Ogłoś świętą wojnę
+1858|Żaden z sąsiadów nie wyznaje innej wiary.
+1859|{?ogłosił|ogłosiła} świętą wojnę ({0})
+1860|W każdej wsi biją dzwony. Za wiarę maszeruje {0} ludzi. Wróg: {1}.
+1861|Bądź w samym środku zabawy
+1862|O północy znasz już wszystkich, a najlepiej jedną osobę: {0}.
+1863|O północy znasz już wszystkich.
+1864|Zapamiętają ci to. Choć pewnie nie tak, jak trzeba.
+1865|Świętuj z rodziną
+1866|To święto zapamiętasz, choć nic się nie wydarzyło.
+1867|Pracuj, kiedy innych nie ma
+1868|Jest bardzo cicho. Słychać stąd muzykę.
+1869|Post
+1870|Nadchodzi chudy czas. Tak każe {0}. Do zmiany księżyca jest tylko chleb i woda.
+1871|Pość surowo
+1872|W trzecim tygodniu światło wygląda inaczej.
+1873|Pość tak, żeby ludzie widzieli
+1874|Bardzo lubisz tylną spiżarnię.
+1875|Nakarm kogoś, kto głoduje bardziej
+1876|Po to właśnie jest post, mówi pewna staruszka.
+1877|Słup na targu
+1878|Twój właściciel ma długi. Stawiają cię na skrzyni, a obcy ogląda ci zęby.
+1879|Złap wzrok kogoś, kto wygląda na dobrego
+1880|Nie jest dobra, raczej sprawiedliwa. I jedzenie jest lepsze.
+1881|Człowiek, który cię kupuje, ani razu nie patrzy ci w oczy.
+1882|Patrz w ziemię
+1883|Nikt nie daje dość. Wracasz tą samą drogą.
+1884|{?uciekł|uciekła} z targu niewolników ku wolności
+1885|Nie zatrzymujesz się przez dwa dni. Trzeci nie należy do nikogo.
+1886|Dobiegasz do fontanny.
+1887|Nadzorca
+1888|Podnosi kij na kogoś, kto mógłby być twoim dziadkiem.
+1889|Chwyć go za nadgarstek
+1890|Dostajesz baty zamiast tamtego. Ludzie zaczynają trzymać dla ciebie miejsce przy ogniu.
+1891|Odwróć wzrok
+1892|Liczysz uderzenia. Lepiej byłoby nie liczyć.
+1893|Powiedz, że jedzie pan
+1894|Poprawia kapelusz i nasłuchuje koni. Kiedy się odwraca, staruszka już nie ma.
+1895|To już słyszał.
+1896|Pańszczyzna
+1897|To jedyny suchy tydzień w roku. Rządca chce twoich rąk na pańskim polu, a twoje siano leży skoszone.
+1898|Idź na pańskie pole
+1899|W piątek pada. Na twoje siano.
+1900|Daj znać, że chorujesz
+1901|Zastaje cię na szczycie stogu, w dobrym zdrowiu. Jest grzywna.
+1902|Chorujesz bardzo ciężko, aż zjedzie ostatni wóz.
+1903|Namów wszystkich, żeby odmówili razem
+1904|{?poprowadził|poprowadziła} odmowę pańszczyzny
+1905|Patrzy na sześćdziesiąt osób, które spokojnie siedzą na murze. Odchodzi.
+1906|Na murze siedzi was sześcioro. To za mało.
+1907|Pytanie od pana
+1908|„Mówią mi, że tylko ty znasz się tu na rzeczy. Co byś wybra{?ł|ła}, gdybym mógł dać ci jedną rzecz?”
+1909|„Wolność”.
+1910|Sława
+1911|{?dostał|dostała} wolność z ręki samego pana
+1912|Śmieje się, potem przestaje się śmiać i posyła po pisarza.
+1913|Zamiast tego daje ci płaszcz. To dobry płaszcz.
+1914|„Naukę dla moich dzieci”.
+1915|Kapelan dostaje polecenie, żeby się tym zajął. I się zajmuje.
+1916|„Ziarno na siew”.
+1917|Dostajesz sześć worków i długie spojrzenie.
+1918|Dzwonek i szary płaszcz
+1919|Medyk dwa razy myje ręce. Mówi, że musisz teraz żyć osobno i dzwonić, kiedy idziesz.
+1920|Idź do domu trędowatych
+1921|Jest tam ogród. Jest nawet muzyka. Nikt się nie wzdryga.
+1922|Ukryj to pod rękawiczkami
+1923|Na targu zsuwa ci się rękawiczka. Trudno uwierzyć, że plac może opustoszeć tak szybko.
+1924|Uczysz się nikomu nie podawać ręki.
+1925|Szukaj świętego źródła
+1926|{?został uzdrowiony|została uzdrowiona} z trądu
+1927|Wchodzisz w szarości, a wychodzisz bez śladu choroby. Nikt nie umie tego wyjaśnić, a najmniej ty.
+1928|Choroba zostaje. Lęk jest mniejszy.
+1929|Ciemność
+1930|Minęła już cała pora roku. Znasz dom po jego kątach.
+1931|Naucz się pracować dotykiem
+1932|Twoje ręce znały większość tej pracy.
+1933|Naucz się starych pieśni
+1934|Ludzie przychodzą cię słuchać. Przyprowadzają dzieci.
+1935|Przeklinaj każdego, kto jest blisko
+1936|Dalej kładą rzeczy tam, gdzie możesz je znaleźć.
+1937|Krew na rękawie
+1938|Coraz lepiej ją ukrywasz.
+1939|Jedź w góry, na powietrze
+1940|Całą zimę oddychasz rzadkim, zimnym powietrzem. Wiosną zauważasz, że od tygodnia nie ma kaszlu.
+1941|Pomaga. Nie leczy.
+1942|Powiedz bliskim
+1943|Już wiedzieli.
+1944|Nic nie mów i pracuj
+1945|Jest tyle rzeczy, które chcesz dokończyć.
+1946|Drugi głos
+1947|Jest uprzejmy. Zwraca się do ciebie po imieniu. Nikt inny się nie odwraca.
+1948|Spieraj się z nim
+1949|Pewnego ranka wygrywasz. Cisza jest ogromna.
+1950|Jest w tym lepszy od ciebie.
+1951|Poproś klasztor, żeby cię na jakiś czas przyjął
+1952|Dają ci łóżko, łopatę i grządkę fasoli. To fasola pomaga.
+1953|Zapisuj, co mówi
+1954|Jedni myślą, że to proroctwo. Inni myślą, że to jest to, co jest.
+1955|Uraza w księdze
+1956|Zapisana ręką twojego pradziadka: dziewięć srebrnych gwoździ, nigdy nie zapłacono. Spadkobiercy dłużnika mieszkają dwie sale dalej.
+1957|Idź i poproś o gwoździe
+1958|Czekali, aż ktoś poprosi. Cały czas je polerowali.
+1959|Też mają księgę. Według niej to wy jesteście im winni kozę.
+1960|Wykreśl ten wpis
+1961|Atrament ma sto czterdzieści lat. Potrzeba noża.
+1962|Przepisz go wyraźniej
+1963|Dobrze jest zostawić coś dzieciom.
+1964|Kamień śpiewa
+1965|Słyszysz to przez młot: wysoki dźwięk, bardzo głęboko, tam, gdzie nikt jeszcze nie kopał.
+1966|Kop w jego stronę
+1967|{?otworzył|otworzyła} śpiewającą żyłę
+1968|Otwiera się jak drzwi. Nikt przed tobą nie wniósł tu światła.
+1969|To była woda. Bardzo dużo wody.
+1970|Oznacz ścianę i zostaw
+1971|Starsi kiwają głowami. Niektóre drzwi nie są na ten rok.
+1972|Śmiertelnik się zestarzał
+1973|Poznaliście się, kiedy ten ktoś był dzieckiem i podarował ci drewnianego konika. Teraz przynoszą go w krześle pod twoje drzwi, żeby się pożegnał.
+1974|Przynieś konika
+1975|Konik wciąż tu jest. Trzyma go w dłoniach przez całe popołudnie.
+1976|Powiedz, że nie pamiętasz
+1977|Słyszysz, że nic nie szkodzi. To jest najgorsze.
+1978|Przysięgnij, że to ostatni śmiertelny przyjaciel
+1979|To nie jest pierwsza taka przysięga.
+1980|Chcą prastarych drzew
+1981|Miasto potrzebuje belek i daje cenę, za którą można pokryć dachem każdą waszą salę.
+1982|Za trzydzieści lat poproszą znowu. To będą inni ludzie.
+1983|Wybierz trzy i poproś je o wybaczenie
+1984|Każdemu najpierw śpiewasz. Drwale zdejmują czapki i nie wiedzą dlaczego.
+1985|Poplącz ścieżki
+1986|Intelekt
+1987|Drwale idą cały dzień i wychodzą tam, gdzie weszli.
+1988|Jeden z nich ma kompas.
+1989|Wyzwanie przy ogniu
+1990|Ktoś młodszy chce twojego miejsca w kręgu. Trzeba na to odpowiedzieć, zanim wystygnie mięso.
+1991|Siła i broń
+1992|Powalasz przeciwnika i oddajesz mu pierwszy kawałek mięsa. Tak to się robi.
+1993|Siedzisz teraz dalej od ognia.
+1994|Posuń się i zrób miejsce
+1995|Nikt tu jeszcze czegoś takiego nie widział. Długo o tym mówią.
+1996|Rozśmiesz krąg
+1997|Trudno z kimś walczyć, kiedy brakuje tchu ze śmiechu.
+1998|Nikomu nie jest do śmiechu.
+1999|Zamykają okiennice
+2000|Przychodzisz sprzedać skóry. Ulica pustoszeje przed tobą jak rozlana woda.
+2001|Rozłóż kram i czekaj
+2002|Po południu przychodzi dziecko, bo się założyło. Wieczorem wszystko jest sprzedane.
+2003|Daj im prawdziwy powód do strachu
+2004|To bardzo przyjemne. Cena skór w przyszłym roku już nie.
+2005|Zostaw skóry pod drzwiami świątyni
+2006|W następnym roku jedna okiennica jest otwarta.
+2007|Sprawa nagrodzonej dyni
+2008|Zmierzyli twoją i zmierzyli dynię kuzyna. Różnica wynosi szerokość kciuka, a czyjego, to kwestia sporna.
+2009|Zażądaj drugiego pomiaru
+2010|Powstaje komisja. Obraduje do dziś.
+2011|Oddaj zwycięstwo kuzynowi
+2012|Dostajesz drugą najlepszą rozetę i najlepszy kawałek placka.
+2013|Zamień je nocą
+2014|Wygrywasz i musisz z tym żyć. Żyjesz z tym dobrze.
+2015|W ciemności spotykasz kuzyna, który niesie twoją.
+2016|Z książki kucharskiej wypada mapa
+2017|Leżała za stroną o cieście z makiem. Prowadzi za wzgórza i jeszcze daleko dalej.
+2018|Idź, nawet bez chusteczki do nosa
+2019|{?poszedł|poszła} za wzgórza i {?wrócił|wróciła}
+2020|Wracasz pod koniec sezonu, chudsz{?y|a}, z mieczem, którego używasz do opiekania grzanek.
+2021|Upiecz ciasto
+2022|To wyborne ciasto.
+2023|Obok tronu
+2024|{0} nie śpi od wczoraj. Na łóżku leży traktat, a dwaj panowie kłamią na jego temat.
+2025|Powiedz którzy
+2026|Następnej nocy znowu słyszysz to pytanie, i następnej też.
+2027|Wskazujesz nie tych. Naprawianie trwa rok.
+2028|Zabierz traktat i zgaś świecę
+2029|W tym tygodniu nikt nie robi dla kraju nic lepszego.
+2030|Poproś o urząd dla brata
+2031|Zostaje opiekunem czegoś. Sam nie wie czego.
+2032|Regencja
+2033|{0} ma lat {1} i chce wyjść na dwór. Rada chce decyzji w sprawie podatku od soli.
+2034|Sam{?|a} zasiądź na tronie
+2035|{?rządził|rządziła} jako regent{?|ka} w imieniu dziecka
+2036|Rządzisz obok pustego fotela z poduszką.
+2037|Niech zdecydują wielcy panowie
+2038|Decydują. Dla wielkich panów wychodzi to bardzo dobrze.
+2039|Niech dziecko wysłucha argumentów
+2040|„A czemu nie połowa?” – pyta dziecko. Nikt nie zna odpowiedzi.
+2041|Przy praniu nad rzeką
+2042|Tu zapada decyzja o wszystkim, co stanie się w parafii, na parę dni przedtem, zanim się stanie.
+2043|Słuchaj
+2044|Dowiadujesz się kto, kiedy i co powiedziała, gdy to odkryła.
+2045|Weź w obronę tę, której tu nie ma
+2046|Zapada cisza. Potem ktoś mówi: no, w sumie to prawda.
+2047|Dodaj coś od siebie
+2048|Do kolacji całe miasto mówi tylko o jednym. Na językach jest {0}.
+2049|To nawet nie jest prawda. Idzie znakomicie.
+2050|Poród w śniegu
+2051|Dziecko leży w poprzek, a matka przestała krzyczeć. To zły znak.
+2052|Obróć dziecko
+2053|Nadają jej twoje imię. To już dziewiętnasta.
+2054|Ratujesz jedno z nich. Wracasz do domu brzegiem rzeki.
+2055|Poślij po chirurga
+2056|Przychodzi rano, kiedy jest po wszystkim, i przysyła rachunek.
+2057|Przyjeżdża jarmark
+2058|Masz jednego pensa, a pokazują cielę z dwiema głowami.
+2059|Zobacz cielę
+2060|Jedna z głów jest przyszyta. Nie mówisz nikomu.
+2061|Kup mamie piernik
+2062|W domu okazuje się, że się pokruszył. Ona trzyma okruchy w puszce.
+2063|Wygraj coś w rzutach do celu
+2064|Wygrywasz drewnianego rycerza z odłupanym nosem. Chodzi z tobą wszędzie.
+2065|Trafiasz w człowieka, który to prowadzi.
+2066|Kryjówka w lesie
+2067|Ty i {0} budujecie ją z gałęzi i ukradzionych drzwi. Trzeba złożyć przysięgę.
+2068|Przysięgnij na krew
+2069|Oboje macie bliznę na całe życie. {0} mdleje.
+2070|Obwołaj się władcą
+2071|Jest was dwoje. {0} jeszcze przed podwieczorkiem dostaje księstwo.
+2072|Czytaj tam w samotności
+2073|Przecieka na stronę o smokach.
+2074|Puste miejsce przy stole
+2075|Nikt na nim nie siada. Nikt nie rusza miski.
+2076|Usiądź na nim
+2077|Zapada cisza. Potem ktoś podaje ci chleb.
+2078|Zapytaj, jacy byli
+2079|Słyszysz tę historię o gęsi. Nie myśl{?ałeś|ałaś}, że oni też kiedyś byli młodzi.
+2080|Ucieknij na jeden dzień
+2081|Znajdują cię na cmentarzu. Nikt się nie gniewa.
+2082|Odesłanie do obcego domu
+2083|Taki jest zwyczaj. Aż do dorosłości będziesz nosić kielichy komuś obcemu.
+2084|Naucz się walczyć
+2085|Przez rok co rano lądujesz na ziemi, a potem już nie.
+2086|Naucz się podobać
+2087|Wiesz, kto pije jakie wino, i znasz większość ich kłótni.
+2088|Płacz, aż cię odeślą
+2089|Zajmuje to jedenaście dni.
+2090|Ktoś, kim można było być
+2091|Spotykacie się na drodze: ten sam wiek, ta sama wieś, zupełnie inne życie.
+2092|Zazdrość
+2093|Wracasz do domu szybciej niż w tamtą stronę.
+2094|Postaw kolejkę
+2095|Okazuje się, że ta zazdrość była wzajemna.
+2096|Zmień coś
+2097|Nie umiesz powiedzieć, co jest inne. Inni umieją.
+2098|Kwestia własności
+2099|Prawnik odkrył, że za czasów twojego dziadka twoje najlepsze pole sprzedano dwa razy.
+2100|Walcz o nie
+2101|Na drugim akcie jest data dnia, którego nie było.
+2102|Tracisz pole i płacisz za wosk.
+2103|Zawrzyj ugodę
+2104|Zachowujesz większość pola i wszystkie swoje wieczory.
+2105|Wspomnij, co wiesz o sędzim
+2106|Sprawa okazuje się bezzasadna.
+2107|Niczyje dziecko
+2108|{0}, lat {1}, sypia w twojej drewutni. Rodzice nie żyją.
+2109|Postaw na stole jeszcze jedno nakrycie
+2110|{0?On|Ona} je tak, jakby ktoś mógł zabrać miskę. Po miesiącu to mija.
+2111|Zaprowadź dziecko do klasztoru
+2112|W drzwiach jest małe okienko, dokładnie na tej wysokości.
+2113|Zostawiaj jedzenie i nic nie mów
+2114|Co rano miska jest pusta i umyta.
+2115|Wieści o potworze: {0}
+2116|{0}: dotarło już tam. Ludzie śpią w świątyni.
+2117|Wyślij, co możesz
+2118|Wysyłasz koce, chleb i strzały. To niemało.
+2119|Zarygluj drzwi
+2120|Nie śpisz i powtarzasz sobie, że to wiatr.
+2121|Wytrop jego legowisko
+2122|Wiesz już, gdzie to śpi. To warte dziesięciu włóczni.
+2123|To pierwsze wie, gdzie jesteś ty.
+2124|Załóż nową wiarę
+2125|Zerwij ze starą nauką i zbierz własnych wyznawców. Rządzący to zauważą.
+2126|Przyszli na kazanie, a usłyszeli coś innego. Większość odchodzi przed końcem.
+2127|Świat jest już pełen nowych nauk. Twoją biorą za jedną z tamtych.
+2128|{?założył|założyła} nową wiarę
+2129|Jak będzie się nazywać?
+2130|Siedzą o zmierzchu na zboczu, paręset osób, i czekają, aż to powiesz.
+2131|Nadaj jej nazwę
+2132|Nazwij swoją wiarę
+2133|Powtarzają za tobą, wszyscy razem: {0}.
+2134|Zostaw nazwę, której używają ludzie: {0}
+2135|I tak była już ich.
+2136|Mówisz głośno to, co myślisz od lat.
+2137|Zamknij bramy przed zarazą
+2138|Mniej ludzi zachoruje, handel ustanie, a ty zbierzesz nienawiść.
+2139|Zamknięte bramy, liczba osad: {0}. Jedzenie podają przez mur w koszach.
+2140|miejsce
+2141|miejsc
+2142|{0} przychodzi zapytać
+2143|{0}, lat {1}, {2}, {3}, staje w twoich drzwiach w pożyczonych butach i pyta, czy weźmiecie ślub.
+2144|Powiedz „tak”
+2145|Mówisz to przed końcem pytania. {0} zapomina reszty przemowy.
+2146|Poproś o czas
+2147|„Tyle, ile chcesz” – mówi {0} i ma na myśli tydzień.
+2148|Powiedz „nie”
+2149|{0} parę razy kiwa głową i zostawia kwiaty.
+2150|{0} coś zauważa
+2151|„Nie jesteś sobą” – mówi {0} i bez pytania stawia na stole garnek czegoś gorącego.
+2152|Opowiedz wszystko
+2153|Kończysz, kiedy jest już ciemno. Nic nie jest rozwiązane, a jest lepiej.
+2154|Powiedz, że to tylko zmęczenie
+2155|{0} w to nie wierzy i mimo to zostaje.
+2156|Kroki za tobą
+2157|Jest późno, a uliczka wąska. {0} czeka tu od dawna i ma ze sobą pałkę.
+2158|Odwróć się i walcz
+2159|{0} siedzi w rynsztoku i patrzy na pałkę. Odchodzisz.
+2160|Znajduje cię latarnik.
+2161|Porozmawiaj
+2162|Okazuje się, że żadne z was nie pamięta już, od czego się zaczęło.
+2163|{0} nie przychodzi rozmawiać.
+2164|Lepiej znasz te uliczki.
+2165|Wpadasz na mur na końcu uliczki.
+2166|List. Pisze {0}
+2167|Zajęcie: {1}. Miejsce: {2}{3}{4}. {5}
+2168|, ślub z {0:i}
+2169|, wciąż w pojedynkę
+2170|, a do tego {0}
+2171|jedno dziecko
+2172|Pismo jest niepewne.
+2173|Jedna linijka jest skreślona, ta o pieniądzach.
+2174|To wesoły list i dość krótki.
+2175|Odpisz obszernie
+2176|Piszesz o pogodzie, sąsiadach i kocie. Nie piszesz, jak często patrzysz na drogę.
+2177|Wyślij {0}
+2178|Zaszywasz to w rąbku koszuli.
+2179|Poproś o powrót do domu
+2180|Pod koniec miesiąca na drodze pojawia się {0}, z całym dobytkiem na jednym wozie.
+2181|Następny list o tym nie wspomina.
+2182|{0?Twój|Twoja|Twoje} {0} ma kłopoty
+2183|{0} nie siada. Chodzi o {1}, to pilne i to ostatni raz.
+2184|Daj
+2185|To nie jest ostatni raz. Nikt się tego nie spodziewał, ty też nie.
+2186|Pożycz, na piśmie
+2187|{0} podpisuje bez czytania.
+2188|Drzwi nie trzaskają. To gorzej.
+2189|Ktoś gada
+2190|Sędzia wie coś, co powierz{?yłeś|yłaś} tylko jednej osobie. Tą osobą jest {0}.
+2191|Powiedz to prosto w twarz
+2192|{0} płacze i mówi, że to ze strachu. Może to prawda.
+2193|Nic nie mów i odtąd podsuwaj kłamstwa
+2194|Sędzia spędza zimną noc w niewłaściwej stodole.
+2195|Zapłać sędziemu
+2196|Stwierdza, że się przesłyszał.
+2197|{0} nie ma dzieci
+2198|„Zastanawiam się – mówi {0} – kto tak naprawdę tu przychodził”. W szkatułce na stole leży {1}.
+2199|Przyjmij
+2200|Słyszysz, żeby nie robić z tego ceregieli.
+2201|Poproś, żeby dostali to ubodzy
+2202|Stara twarz jest zachwycona. To była próba, a jeśli nie, to teraz już jest.
+2203|Poproś raczej o historię tej szkatułki
+2204|Trwa do rana i jest w niej księżna.
+2205|{0} czegoś chce
+2206|To tylko drobiazg, mówi rządca: nocą trzeba zanieść list do domu, na którym nie ma nazwiska.
+2207|Zanieś go
+2208|Ręka bierze go przez szparę w drzwiach. Nie widać było pierścienia. Widać było pierścień.
+2209|Najpierw go przeczytaj
+2210|Ciepłym nożem przyklejasz pieczęć z powrotem. Teraz wiesz, kto za rok będzie hrabią.
+2211|Rozrywasz pieczęć. Rządca patrzy na pieczęć, a potem na ciebie.
+2212|Powiedz, że chorujesz
+2213|Rządca wpisuje twoje imię na drugą listę.
+2214|{0} coś ukrywa
+2215|{0?On|Ona} od tygodni wstaje przed świtem. Dziś na twoim krześle leży pakunek.
+2216|To płaszcz, i pasuje. Każdy ścieg powstał po ciemku.
+2217|To nóż twojego ojca, odkupiony od człowieka, który go od ciebie dostał za parę groszy.
+2218|To krzesło na twoje plecy. Nie jest ładne. Siedzisz na nim do końca życia.
+2219|Udawaj, że nic nie widzisz
+2220|Dostajesz go oficjalnie, po kolacji, razem z przemową.
+2221|{0} się pakuje
+2222|Przy drzwiach leżą dwa tobołki. Jeden jest bardzo mały.
+2223|Poproś, żeby nikt nie wyjeżdżał
+2224|Tobołki leżą przy drzwiach przez tydzień, a potem ich nie ma, wróciły do skrzyni.
+2225|{0} jedzie do siostry, wraca na zimę i o tym nie mówi.
+2226|Pomóż je nieść
+2227|Razem dochodzicie do mostu. To wasza najdłuższa rozmowa od lat.
+2228|Kup coś dla siebie
+2229|Lepszy dom, konia, broń, książki albo ubranie. Każda z tych rzeczy zmienia twoje szanse.
+2230|Niczego lepszego nie da się kupić.
+2231|{0}: cena to {1}.
+2232|Twój nowy nabytek: {0}.
+2233|Sprzedaj najlepsze rzeczy
+2234|Dostajesz mniej więcej połowę tego, ile kosztowały.
+2235|Sprzedajesz: {0}. Cena: {1}.
+2236|Nie możesz wstać
+2237|To zwyczajny ranek. Buty stoją przy łóżku. Patrzysz na nie przez godzinę.
+2238|Zostań w łóżku
+2239|Przesypiasz prawie dwa miesiące. Świat toczy się dalej, co jest i smutne, i kojące.
+2240|Wstań
+2241|Udaje ci się. Następnego dnia udaje się znowu. Coś w tobie cichnie.
+2242|Krzycz na każdego, kto wejdzie
+2243|Tobie jest lepiej. Nikomu innemu nie.
+2244|Idź kopać w ogrodzie
+2245|Wieczorem jest grządka fasoli, a od sześciu godzin nie myślisz o niczym.
+2246|Wystarczy jedno słowo
+2247|{0} mówi je z uśmiechem, przy wszystkich. Już dzwoni ci w uszach.
+2248|Uderz
+2249|Jest po wszystkim, zanim pada decyzja. Kostki bolą cię przez tydzień.
+2250|Policz do dziesięciu
+2251|Dochodzisz do dziesięciu. Zapada cisza. Ta osoba jakby zmalała.
+2252|Dochodzisz do czterech.
+2253|Ambicja
+2254|Miejsce nad tobą
+2255|Pierwszy raz od lat jest puste, a należy się uczciwemu, staremu przyjacielowi.
+2256|Poproś o nie pierwsz{?y|a}
+2257|Słyszysz, że biorą cię pod uwagę. Przyjacielowi nic nie mówisz.
+2258|Wstaw się za przyjacielem
+2259|Przyjaciel je dostaje i nigdy nie dowiaduje się dlaczego.
+2260|Dostaje je ktoś trzeci, i to głupiec.
+2261|Wieść się rozeszła
+2262|W twojej kuchni jest dziś rano jedenaście osób. Znasz dwie.
+2263|Nakarm wszystkich
+2264|Następnego dnia jest ich czternaście.
+2265|Daj im wszystkim pracę
+2266|Masz z tego nowy mur, a trójka zostaje na stałe.
+2267|Zarygluj drzwi, tylko na dziś
+2268|Siedzisz po drugiej stronie i słuchasz, jak są cicho.
+2269|Ogłoś edykt
+2270|Szkoły, szpitale, ułaskawienia, lżejsza moneta, objazd kraju albo święta wojna.
+2271|Pisarz czeka z suchym piórem.
+2272|Ani w skarbcu, ani w twojej sakiewce nie znajdzie się {0}.
+2273|Zmień zawód
+2274|Poszukaj miejsca w innym fachu.
+2275|Ten zawód jest tu dla ciebie zamknięty.
+2276|Przyjmują cię. Nowe zajęcie: {0}.
+2277|Nikt nie chce cię przyjąć ({0}). Może później albo gdzie indziej.
+2278|Pracuj po nocach
+2279|Dodatkowa płaca za dodatkowy pot.
+2280|Dorabiasz sobie {0}.
+2281|Przedstaw majstersztyk
+2282|Poproś cech o tytuł majstra. Potrzeba umiejętności 60.
+2283|{?zdobył|zdobyła} tytuł majstra ({0})
+2284|Majstrowie podają sobie twoje dzieło z rąk do rąk i kiwają głowami. Należysz teraz do nich.
+2285|Majstrowie znajdują błędy. Możesz spróbować znowu.
+2286|Kup ziemię
+2287|Włóż pieniądze w pola, które co miesiąc dają czynsz.
+2288|Nie stać cię nawet na skrawek pola.
+2289|Kupujesz ziemię wartą {0}.
+2290|Sprzedaj ziemię
+2291|Zamień pola z powrotem na monety.
+2292|Sprzedajesz ziemię i dostajesz {0}.
+2293|Kup przedsiębiorstwo
+2294|Warsztat, gospoda, młyn, statek albo kantor, który zarabia, kiedy ty robisz co innego.
+2295|Potrzeba {0:g}.
+2296|Masz nową własność: {0}. Miejsce: {1}.
+2297|Pożycz pieniądze
+2298|Dwa lata na spłatę, z jedną piątą na dokładkę.
+2299|Lichwiarz odlicza {0}. Do spłaty jest {1}, termin: {2}.
+2300|Udziel pożyczki
+2301|Pożycz komuś z sąsiadów na procent i miej nadzieję.
+2302|Nikt nie potrzebuje twoich pieniędzy.
+2303|Pożyczasz {0}. Bierze {1}, {2}.
+2304|Proś o jałmużnę
+2305|Schowaj dumę do kieszeni pod drzwiami świątyni.
+2306|Od przechodniów dostajesz {0}.
+2307|Wykup się na wolność
+2308|Zapłać swojemu panu za uwolnienie z poddaństwa.
+2309|Twój pan żąda {0:g}.
+2310|{?wykupił|wykupiła} się z poddaństwa
+2311|Rządca odczytuje dokument. Należysz do siebie.
+2312|Ucieknij swojemu panu
+2313|Rok i dzień w mieście daje wolność, o ile cię nie złapią.
+2314|Wymykasz się przed świtem i giniesz wśród mieszczan.
+2315|Ludzie pana doganiają cię konno i biczują na oczach całej wsi.
+2316|Ucz się u nauczyciela
+2317|Zapłać za lekcje pisania, rachunków i prawa.
+2318|Lekcje kosztują {0}.
+2319|Uczysz się bardzo wiele.
+2320|Ćwicz z bronią
+2321|Trenuj w parze, aż rozbolą cię ręce.
+2322|Uczysz się dużo i kulejąc, wracasz do domu.
+2323|Twoja zasłona jest szybsza niż dawniej.
+2324|Idź na polowanie
+2325|Mięso, świeże powietrze i trochę niebezpieczeństwa. Kłusownictwo, jeśli nie masz rangi.
+2326|Gajowy łapie cię z sidłami w ręku. Płacisz grzywnę.
+2327|Dzik rzuca się na ciebie i rozpruwa ci nogę.
+2328|Przynosisz do domu dziczyznę.
+2329|Widzisz tylko tropy.
+2330|Idź do medyka
+2331|Środki na przeczyszczenie, okłady i dobre rady.
+2332|Medyk chce {0}.
+2333|Leczenie pomaga.
+2334|Dwa razy puszczają ci krew, a wcale nie jest lepiej.
+2335|Ćwicz dar
+2336|Sięgnij po moc, której boją się inni.
+2337|{?opanował|opanowała} podstawy magii
+2338|Ogień odpowiada na wezwanie. Umiesz już pierwsze prawdziwe zaklęcie.
+2339|Uczysz się zwracać dar do wewnątrz i leczyć siebie.
+2340|Dar pewniej leży w twoich dłoniach.
+2341|Zaklęcie się wymyka i pali cię od środka.
+2342|Ktoś zobaczył światło pod twoimi drzwiami. Ludzie szepczą.
+2343|Dziś w nocy nic nie przychodzi.
+2344|Sprzedawaj amulety i leki
+2345|Cichy handel dla kogoś, kto ma dar.
+2346|Zarabiasz {0}, a do tego ponure spojrzenie kapłana.
+2347|Leki przynoszą ci {0}.
+2348|Ludzie
+2349|Poznaj kogoś nowego
+2350|Zagadaj do kogoś przy studni, na targu albo przy piwie.
+2351|Nie ma nikogo nowego.
+2352|Poznajesz kogoś: {0}, lat {1}, {2}. {3}
+2353|Od razu przypadacie sobie do gustu.
+2354|Nie przypadacie sobie do gustu.
+2355|Wydaj ucztę
+2356|Jedzenie i picie dla wszystkich znajomych.
+2357|Goście jedzą i piją na twój koszt. Liczba gości: {0}. Mówi się o tym tygodniami.
+2358|kilkoro
+2359|Rozejrzyj się za partią
+2360|Zobacz, z kim może cię połączyć małżeństwo. Otwiera listę prawdziwych ludzi.
+2361|Staraj się o dzieci
+2362|Staraj się unikać dzieci
+2363|Zmienia szanse na poczęcie.
+2364|Robisz to, co radzą położne.
+2365|Zostawiasz to losowi.
+2366|Wiara
+2367|Szukaj rozgrzeszenia
+2368|Zrzuć to, co ci ciąży.
+2369|Wychodzisz lżejsz{?y|a}, niż przysz{?edłeś|łaś}.
+2370|Daj na świątynię
+2371|Dziesiąta część twoich pieniędzy dla ubogich i na ołtarz.
+2372|Dajesz {0}.
+2373|Idź na pielgrzymkę
+2374|Trzy miesiące w drodze do najświętszego miejsca twojej wiary.
+2375|{?odbył|odbyła} pielgrzymkę
+2376|Rozbójnicy na górskiej drodze zabierają ci płaszcz i prawie życie, ale boso docierasz do świętego miejsca.
+2377|W świętym miejscu z twojego ciała znika coś, co dręczyło cię od lat.
+2378|Po drodze jest {0}. Sypiasz w stodołach i w końcu stajesz przed świętym miejscem. Do domu wraca już ktoś inny.
+2379|Złóż święte śluby
+2380|Wstąp na służbę wiary.
+2381|{?wstąpił|wstąpiła} na służbę wiary ({0})
+2382|Przyjmują cię. Twoje nowe miejsce: {0}.
+2383|klasztor
+2384|Każą ci modlić się o to jeszcze rok.
+2385|Głoś kazania
+2386|Przemów do tłumu i nawróć serca na swoją wiarę.
+2387|Tłum się rozchodzi.
+2388|Twoje słowa zapalają ludzi. {1} ma nowych wyznawców, liczba: {0}.
+2389|Słuchają w ciszy, a niektórzy płaczą.
+2390|Ubiegaj się o wysoki urząd
+2391|Poproś o wyniesienie ponad innych duchownych.
+2392|{?został wyniesiony|została wyniesiona} na wysoki urząd wiary
+2393|Na twój palec wsuwają pierścień. Zasiadasz teraz wśród wielkich wiary.
+2394|Wybierają kogoś z lepszymi znajomościami.
+2395|Zmień wiarę
+2396|Przyjmij naukę, którą wyznaje większość ludzi w okolicy.
+2397|Twoja nowa wiara: {0}. Rodzina nie jest zadowolona.
+2398|Cienie
+2399|Kradnij
+2400|Zwędź sakiewkę komuś, kto może się bez niej obejść.
+2401|Nie ma tu kogo okradać.
+2402|Przemycaj towary
+2403|Dobre pieniądze, nocą, obok poborców cła.
+2404|Beczki przechodzą. Zysk: {0}.
+2405|Użyj tajemnicy
+2406|Ktoś płaci, ktoś cię nienawidzi.
+2407|Osoby, której dotyczyła, już nie ma.
+2408|{0} blednie i płaci {1}.
+2409|Uciekaj do lasu
+2410|Porzuć prawo i żyj przy trakcie.
+2411|Dziś śpisz pod liśćmi, wśród ludzi, którzy nie pytają o imię.
+2412|Napadaj na podróżnych
+2413|Kłoda w poprzek drogi i donośny głos.
+2414|Wóz handlarza daje ci {0}.
+2415|Straż ukryła się w wozie. Uciekasz, krwawiąc.
+2416|Zaciągnij się do wojska
+2417|Stały żołd, a kiedy przyjdzie, to i wojna.
+2418|Sierżant śmieje się i cię odsyła. Może innego dnia, w innym ubraniu.
+2419|Bierzesz monetę i wkładasz płaszcz.
+2420|Wyrusz na wojnę
+2421|Dołącz do armii w polu.
+2422|Maszerujesz z wojskiem ({0}).
+2423|Porzuć wojsko
+2424|Wróć do domu. Za to się wiesza.
+2425|W deszczu wymijasz czujki i idziesz do domu.
+2426|Weź udział w turnieju
+2427|Chwała, okup i połamane kości.
+2428|Wpisowe i zbroja kosztują {0}.
+2429|{?wygrał|wygrała} turniej
+2430|Wysadzasz z siodła czterech ludzi z rzędu. Nagroda i okupy dają razem {0}.
+2431|Kopia rozpryskuje się i wpada pod twoją przyłbicę.
+2432|W drugim starciu spadasz z konia i znoszą cię na płocie.
+2433|Zapoluj na potwora: {0}
+2434|Ludzie dają nagrodę temu, kto jest dość odważny albo szalony.
+2435|{?zabił|zabiła} potwora: {0} ({1})
+2436|Udało się. {0} ogląda dowód, a ty dostajesz {1}.
+2437|Potwór jest silniejszy.
+2438|Ledwo uchodzisz z życiem.
+2439|Szukaj przygód
+2440|Stare kurhany, zatopione wieże, ukryte doliny. Dwa miesiące w drodze.
+2441|Pod zwaloną wieżą znajdujesz skrzynię starych monet. Jest w niej {0}.
+2442|Odprowadzasz do domu zabłąkaną karawanę. Zapłata: {0}.
+2443|W kurhanie leży złoty naszyjnik. Dostajesz za niego {0}.
+2444|Odnajdujesz porwane dziecko możnego pana. W podzięce dostajesz {0}.
+2445|Nie wracasz.
+2446|Znajdujesz tylko zimne obozowiska, puste grobowce i coś, co ma za dużo zębów.
+2447|Służ na dworze
+2448|Zdobądź łaskę swojego władcy.
+2449|Nie ma komu służyć.
+2450|{0} zwraca na ciebie uwagę.
+2451|Czekasz w zimnych korytarzach i nikt cię nie wzywa.
+2452|Poproś o herb
+2453|Poproś o przyjęcie do ziemiaństwa. Potrzeba majątku albo sławy.
+2454|Nikt nie wierzy w biednego szlachcica. Ziemia i pieniądze muszą być warte około {0:g}.
+2455|{?został przyjęty|została przyjęta} do ziemiaństwa
+2456|Herold rysuje twój herb. Twoje dzieci urodzą się z nazwiskiem, które otwiera drzwi.
+2457|Twoja prośba ginie w skrzyni jakiegoś pisarza.
+2458|Poproś o włości
+2459|Władca może nadać ci wieś.
+2460|Nie ma ziemi do nadania.
+2461|{?otrzymał|otrzymała} włości ({0})
+2462|Klękasz, a wstajesz jako {?pan|pani} włości. Miejsce: {0}.
+2463|Władca uśmiecha się i mówi o czymś innym.
+2464|Poproś o hrabstwo
+2465|Sięgnij po całą prowincję.
+2466|Władca zostawia to hrabstwo dla korony.
+2467|{?został panem|została panią} hrabstwa ({0})
+2468|Dawny pan zostaje odsunięty. {0} należy do ciebie.
+2469|Obecny pan się o tym dowiaduje i nie zapomni.
+2470|Podnieś sztandar buntu
+2471|Oderwij się od królestwa i weź koronę własnego hrabstwa. To oznacza wojnę.
+2472|Chwila mija. Nikt nie powstaje.
+2473|{?wzniecił|wznieciła} bunt i {?włożył|włożyła} koronę
+2474|Dzwony biją od wieży do wieży. Wkładasz koronę. {0} ma nową władzę, a wojsko dawnego władcy już maszeruje.
+2475|Zdradzają cię w pierwszej karczmie, sądzą za zdradę i ścinają.
+2476|Kapitanowie tracą ducha. Odbierają ci hrabstwo i uciekasz.
+2477|Włości
+2478|Sprawuj sądy
+2479|Wysłuchaj sporów i wydaj wyroki.
+2480|Twoje wyroki uchodzą za sprawiedliwe, nawet wśród tych, którzy przegrywają.
+2481|Źle rozstrzygasz spór o granicę i obie strony odchodzą rozgniewane.
+2482|Buduj dla swoich ludzi
+2483|Świątynia, młyn, szkoła, szpital albo mury twojej siedziby.
+2484|Murarze chcą {0}.
+2485|{?zbudował|zbudowała} {0:a} ({1})
+2486|nowe mury
+2487|Zaczyna się budowa. {1}: {0}.
+2488|mury
+2489|Otwórz spichlerze
+2490|Nakarm głodnych z własnych zapasów.
+2491|Kosztowałoby to {0}.
+2492|Wozy ze zbożem jadą do wsi. Ludzie błogosławią twoje imię.
+2493|Uwolnij poddanych
+2494|Daj wolność każdej poddanej rodzinie na twojej ziemi.
+2495|{?uwolnił|uwolniła} poddanych, liczba: {0}
+2496|Odczytują im dokumenty. Liczba uwolnionych: {0}. Sąsiedzi, wielcy panowie, są wściekli.
+2497|potrzeba pieniędzy na handel
+2498|zawód cechowy
+2499|rzadko otwarty dla kobiet
+2500|zawód twojej rodziny
+2501|Zabierasz {0} i znikasz. Bez sakiewki zostaje {1}.
+2502|Łapią cię. Zarzut: {0}.
+2503|Przed sądem
+2504|Sędzia odczytuje zarzut: {0}. {1}
+2505|Twoja ranga będzie się liczyć.
+2506|Mieszczanie tłoczą się, żeby popatrzeć.
+2507|Upieraj się przy niewinności
+2508|Spryt i urok
+2509|Świadkowie plączą się w zeznaniach. Wychodzisz wolno.
+2510|Przyznaj się i błagaj o litość
+2511|Daj sędziemu łapówkę ({0})
+2512|Papiery gdzieś giną. Wracasz do domu.
+2513|Wyrwij się i uciekaj
+2514|Przeskakujesz mur i zatrzymujesz się dopiero, gdy zamkną się za tobą drzewa. Żyjesz teraz poza prawem.
+2515|Łapią cię.
+2516|{0} pada na ziemię i już nie wstaje.
+2517|Mocniejsze mury
+2518|Świątynia
+2519|Młyn
+2520|Targ
+2521|Szkoła
+2522|Szpital
+2523|Opactwo
+2524|Plac turniejowy
+2525|Wieża czarodziejów
+2526|Katedra
+2527|Jesteś dzieckiem, więc są rózgi, na oczach wszystkich, a potem do domu.
+2528|Skazują cię na szubienicę.
+2529|Wyrok to utrata dłoni. Nigdy już nie będzie jak dawniej.
+2530|Wyrok: więzienie, liczba miesięcy: {0}.
+2531|Płacisz grzywnę, {0}, i stoisz ku hańbie pod pręgierzem.
+2532|Wyślij list
+2533|Podtrzymaj więź
+2534|Musisz zapłacić pisarzowi
+2535|Odwiedź
+2536|Parę tygodni w drodze
+2537|Spędźcie razem czas
+2538|Zbliżcie się do siebie
+2539|Daj podarunek ({0})
+2540|Zyskaj sympatię
+2541|Obraź
+2542|Przy innych
+2543|Zalecaj się
+2544|Mów o miłości
+2545|Oświadcz się
+2546|Rodzina rozważy rangę, majątek i uczucia
+2547|Spokojny wieczór we dwoje
+2548|Zadbaj o małżeństwo
+2549|Poproś o unieważnienie małżeństwa
+2550|Wiara tego nie lubi
+2551|Zakończ romans
+2552|Życzliwie, jeśli się da
+2553|Ucz swoje dziecko
+2554|Przekaż to, co umiesz
+2555|Zapłać za szkołę ({0})
+2556|Umiejętność czytania otwiera drzwi
+2557|Zaaranżuj małżeństwo
+2558|Znajdź dobrą partię
+2559|Podaruj {0}
+2560|Coś na początek życia
+2561|Wydziedzicz
+2562|Wyklucz ze swojego domu
+2563|Pogódź się
+2564|Wyciągnij rękę
+2565|Okradnij
+2566|Po cichu
+2567|Wyzwij na pojedynek
+2568|Wszcznij bójkę
+2569|Załatw to stalą albo pięściami
+2570|Zamorduj
+2571|Po ciemku. Tego nie da się cofnąć
+2572|Poproś o pieniądze
+2573|Przyjaciele pomagają przyjaciołom
+2574|Przysięgnij przyjaźń
+2575|Na dobre i na złe
+2576|Przygarnij sierotę
+2577|Wychowaj jak własne dziecko
+2578|To już niemożliwe.
+2579|Ty i {0} rozmawiacie, aż świeca zacznie gasnąć.
+2580|{0} mówi ci rzeczy, o których nie wie nikt inny.
+2581|{0} śmieje się dzięki tobie.
+2582|Ty i {0} idziecie za ostatnie domy i z powrotem.
+2583|{0} i ty: tym razem rozmowa się nie klei.
+2584|{0} cieszy się z podarunku.
+2585|{0} uderza cię w twarz.
+2586|{0} to zapamięta.
+2587|{0} cię kocha. To musi zostać tajemnicą.
+2588|{0} cię kocha i mówi to głośno.
+2589|{0} rumieni się i nie odchodzi.
+2590|{0} daje ci kosza.
+2591|ślub z {0:i}
+2592|Bierzesz ślub z {0:i}.{1}{2}
+2593| To małżeństwo wnosi do domu {0}.
+2594|{0} odmawia, łagodnie.
+2595|{0} ma rodzinę, która nie chce o tym słyszeć.
+2596|{0} prosi o czas, co znaczy „nie”.
+2597|Przez jeden wieczór świat obywa się bez was. {0} i ty macie spokój.
+2598|Wasze małżeństwo zostaje unieważnione. {0} odchodzi.
+2599|Duchowni odmawiają, a teraz cała parafia wie o twojej prośbie.
+2600|Zrywasz. {0} zostaje z tyłu.
+2601|walka kijem
+2602|uczciwa praca
+2603|szacunek dla innych
+2604|{0} uczy się od ciebie. Lekcja: {1}.
+2605|{0} zaczyna lekcje.
+2606|Żadna odpowiednia rodzina nie szuka teraz partii.
+2607|{0} bierze ślub. Druga połowa pary: {1}, {2}, {3}. Od ciebie dostają {4}.
+2608|{0}: rozmowy z tą rodziną spełzają na niczym.
+2609|{0} dziękuje ci z mokrymi oczami.
+2610|{0} odchodzi z tobołkiem i się nie ogląda. Twoje tytuły odziedziczy ktoś inny.
+2611|{0} podaje ci rękę.
+2612|{0} spluwa na ziemię.
+2613|zabójstwo w walce: {0}
+2614|Zadajesz pchnięcie. {0} pada. Honorowi stało się zadość.
+2615|Wygrywasz. {0} zostaje w błocie.
+2616|{0} trafia cię ostrzem.
+2617|{0} cię pokonuje.
+2618|Rano znajdują ciało. To {0}. Nikt na ciebie nie patrzy.
+2619|próba zabójstwa
+2620|{0} daje ci {1}.
+2621|{0} znajduje powód, żeby odmówić.
+2622|Ty i {0} przysięgacie sobie przyjaźń.
+2623|{?przygarnął|przygarnęła} sierotę ({0})
+2624|{0} ma teraz miejsce przy twoim ogniu.
+2625|Wysyłasz wiadomość. Odbiera ją {0} ({1}).
+2626|Jedziesz w odwiedziny ({0}). Przez parę dni towarzyszy ci {1}.
+2627|Nie sprawujesz władzy.
+2628|Podatek wynosi teraz {0} od każdej setki.
+2629|Wszystkie wiary mogą się modlić otwarcie.
+2630|Inne wiary są znoszone, nie mile widziane.
+2631|Ci, którzy nie wyznają wiary królestwa, odczują to.
+2632|Nowe prawo dziedziczenia: {0}. Wielcy panowie szemrają.
+2633|Poddaństwo w twoim królestwie wygaśnie.
+2634|Więź pana i poddanego zostaje utrzymana.
+2635|Nie ma z kim walczyć.
+2636|Obowiązuje cię rozejm. Koniec rozejmu: {0}.
+2637|Już jesteście w stanie wojny.
+2638|Skarbiec nie wyżywi armii.
+2639|Wasze ziemie się nie stykają.
+2640|Heroldowie niosą twoje wyzwanie. Wróg: {0}. Ogłoszono pobór.
+2641|Przyjmują twoje warunki.
+2642|Przyjmujesz ich warunki, a są twarde.
+2643|Obie strony wracają do domu z niczym.
+2644|Jeszcze nie chcą z tobą rozmawiać.
+2645|Nie prowadzisz z nimi wojny.
+2646|Już jesteście sojusznikami.
+2647|{0} przysięga stać u twego boku.
+2648|Posłowie wracają z pięknymi słowami i bez traktatu.
+2649|{0}: twoje dary zostały dobrze przyjęte.
+2650|Pod twoimi sztandarami stoi {0} ludzi.
+2651|Bierzesz ze skarbca do własnej szkatuły {0}.
+2652|Wkładasz do skarbca z własnych pieniędzy {0}.
+2653|Nie ma kto wziąć korony.
+2654|Składasz koronę. Rządzi teraz {0}.
+2655|Nie możesz nic kupić.
+2656|Kupujesz {1:a}. Ładunków: {0}. Cena: {2}.
+2657|Nie masz nic do sprzedania.
+2658|Sprzedajesz {1:a}. Ładunków: {0}. Dostajesz {2}.
+2659|Nie teraz.
+2660|Siedzisz w więzieniu.
+2661|Nie masz jeszcze tylu lat, żeby wyruszyć w pojedynkę.
+2662|Twoja siedziba jest tam, gdzie twoja ziemia.
+2663|Wiąże cię ziemia twojego pana. Wykup się na wolność albo uciekaj.
+2664|Po drodze zatrzymują cię rozbójnicy i zabierają {0}.
+2665|Nie ma tu pracy w twoim zawodzie ({0}). Najmujesz się na dniówki.
+2666|Twój nowy dom: {0}.

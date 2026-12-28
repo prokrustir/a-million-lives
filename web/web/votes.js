@@ -1,0 +1,82 @@
+// Crowns that are given by vote: standing for them, winning over the great lords, and the day of the count.
+const polls = () => !!X.race;
+const votes = r => polls() && X.elective(r) === 1;
+/** The race in realm r as it stands: who may be chosen, and how each elector leans and by how much. */
+function raceIn(r) { const a = Array.from(io(X.race(r))), n = a[0] || 0, l = []; for (let k = 1 + n; k < a.length; k += 3) l.push({ who: a[k], to: a[k + 1], by: a[k + 2] }); return { c: a.slice(1, 1 + n), l }; }
+const campaignState = () => { const r = realmOf(me()); if (!G.vote || G.vote.r !== r) G.vote = { r, back: NONE, sway: {}, seats: {}, count: -1 }; return G.vote; };
+const lordOfRealm = (p, r) => p.title === 2 && V(p.tid).realm === r;
+/** Whom the player works for in the race: themselves, somebody else, or nobody. A great lord stands unless they say otherwise. */
+const mySide = () => { const v = campaignState(); return v.back !== NONE ? v.back : lordOfRealm(me(), v.r) ? G.id : NONE; };
+/** Tell the world what the player has done to win votes. */
+function pushVotes() {
+  if (!polls()) return; const v = campaignState(); if (!votes(v.r) || !ok(me()) || me().title === 3 || v.back !== NONE && v.back !== G.id && !alive(v.back)) v.back = NONE; X.campaign(v.back); if (!votes(v.r)) return; const s = mySide(); if (s === NONE) return;
+  for (const e of raceIn(v.r).l) if (e.who !== G.id) X.sway(e.who, s, (v.sway[e.who] || 0) + (s === G.id ? relOf(e.who).v * 0.35 : 0));
+}
+const mayBeChosen = p => { const r = realmOf(p); return polls() && ok(p) && votes(r) && p.title < 3 && bodyAge(p) >= 18 && (R(r).gov === 3 ? p.class === 5 || p.title === 2 : p.title > 0 || p.class >= 6 || p.class === 4 || myOffice() >= 0 || rank() >= 4); };
+const swayBy = (i, n) => { const v = campaignState(); v.sway[i] = lim((v.sway[i] || 0) + n, -60, 90); pushVotes(); };
+const swayAll = (n, not = NONE) => { const v = campaignState(); for (const e of raceIn(v.r).l) if (e.who !== G.id && e.who !== not) v.sway[e.who] = lim((v.sway[e.who] || 0) + n, -60, 90); pushVotes(); };
+const chestFor = () => scale() * 45, freeSeat = i => { const v = campaignState(); if (Object.values(v.seats).includes(i)) return -1; let best = -1, top = -1; for (let k = 0; k < 6; k++) if (v.seats[k] == null && (k !== 5 || [27, 28, 29].includes(P(i).occ))) { const a = X.ability(i, k); if (a > top) { top = a; best = k; } } return best; };
+const wooOdds = i => odds(attr(4) * 0.7 + relOf(i).v * 0.35 + me().rep * 0.15, 44), dareOdds = i => odds(attr(3) * 0.7 + G.secrets * 3, 46);
+const back = i => { const v = campaignState(); if (v.back !== i) { v.back = i; v.sway = {}; v.seats = {}; } pushVotes(); };
+/** What the player may do about the crown with one great lord, however far away. */
+function voteDeeds(i, add) {
+  if (!polls()) return; const p = me(), v = campaignState(), r = v.r; if (!votes(r) || !ok(p) || p.title === 3 || bodyAge(p) < 16) return; const { c, l } = raceIn(r), s = mySide(), e = l.find(x => x.who === i);
+  if (e && s !== NONE && s !== i) {
+    add('vt-talk', $t('Speak to them about the crown'), $t('They have a vote'), wooOdds(i)); if (money() >= chestFor()) add('vt-gift', $t`Send a heavy chest (${coin(chestFor())})`, $t('A vote has its price, like everything else')); if (s === G.id && freeSeat(i) >= 0) add('vt-seat', $t`Promise them the seat of the ${SEAT[freeSeat(i)].n}`, $t('It falls due on the day you are crowned')); if (G.secrets > 0) add('vt-dare', $t('Remind them of a secret'), $t('They will not forget who said it'), dareOdds(i));
+  }
+  if (c.includes(i) && v.back !== i && (lordOfRealm(p, r) || mayBeChosen(p))) add('vt-back', $t('Support them for the crown'), $t('You tell everyone whom you want')); if (v.back === i) add('vt-drop', $t('Withdraw your support'), $t('Quietly, if that is possible'));
+}
+const VOTED = {
+  'vt-talk': (i, n) => { if (tryIt(attr(4) * 0.7 + relOf(i).v * 0.35 + me().rep * 0.15, 44)) { swayBy(i, ri(14, 24)); rel(i, 4); return pick([$t`${n} listens to the end, and pours you a second cup.`, $t`${n} says nothing, and nods at the right places.`, $t`${n} asks what will happen to the salt tax. You have an answer.`]); } swayBy(i, -6); return pick([$t`${n} talks about horses until you leave.`, $t`${n} has heard all this before, from better speakers.`]); },
+  'vt-gift': (i, n) => { gain(-chestFor()); if (P(i).attr.get(8) > 72) { swayBy(i, -14); fame(-3); return $t`${n} sends the chest back, unopened, by daylight.`; } swayBy(i, 30); return $t`${n} is touched by your kindness, and has the lid tested by a smith.`; },
+  'vt-seat': (i, n) => { const v = campaignState(), k = freeSeat(i); v.seats[k] = i; swayBy(i, 38); return $t`${n} looks at the wall, and tries out a title under the breath. You have promised the seat of the ${SEAT[k].n}.`; },
+  'vt-dare': (i, n) => { if (tryIt(attr(3) * 0.7 + G.secrets * 3, 46)) { G.secrets--; swayBy(i, 45); rel(i, -20); return $t`${n} goes white, and then becomes very polite.`; } swayBy(i, -30); rel(i, -30); fame(-3); return $t`${n} laughs. Everyone knew that already.`; },
+  'vt-back': (i, n) => { back(i); rel(i, 25); return $t`You drink to ${n} in front of everybody. Now you had better be right.`; },
+  'vt-drop': (i, n) => { back(NONE); rel(i, -25); return $t`${n} hears of it before you have finished the letter.`; },
+};
+act('stand', 'Standing', $t('Stand for the crown'), $t('This crown is given by vote. When the throne falls empty, the lords may choose you.'), p => mayBeChosen(p) && mySide() !== G.id, () => { back(G.id); fame(3); return $t`You let it be known that you would not say no. Look under Realm to see who would vote for you in ${realmShort(G.vote.r)}.`; }, { freeAct: true });
+act('standdown', 'Standing', $t('Give up your claim to the crown'), $t('Some people sleep better without one.'), p => polls() && ok(p) && campaignState().back === G.id, () => { back(NONE); strain(-6); return $t('You take your name out of it. Several people are nicer to you at once.'); }, { freeAct: true });
+
+// ---- the throne stands empty for a month
+const tally = q => q.c.map(i => [i, q.l.filter(e => e.to === i).length]).sort((a, b) => b[1] - a[1]);
+const tallyText = q => tally(q).map(([i, n]) => i === G.id ? $t`you ${n}` : $t`${fullName(i)} ${n}`).join(', ');
+function voteScene() {
+  if (!polls() || !G.vote) return null; const v = G.vote, r = X.vacant(); if (r === v.r && r === realmOf(me()) && ok(me()) && v.asked !== month()) { v.asked = month(); return mySide() === NONE ? null : v.back === NONE ? chooseSide() : lastWords(); }
+  const b = Array.from(io(X.ballot())); if (b[0] !== v.r || b[5] < month() - 1 || b[5] === v.count) return null; v.count = b[5]; return theCount(b);
+}
+function chooseSide() {
+  const q = raceIn(G.vote.r), others = tally(q).filter(x => x[0] !== G.id).slice(0, 2);
+  return ev($t('The throne is empty'), $t`The old ruler of ${realmShort(G.vote.r)} is dead, and the lords ride in to choose a new one. If they voted today: ${tallyText(q)}. You have a vote, and people are asking for whom.`, o($t('For yourself'), () => { back(G.id); G.pending = lastWords(); return $t('You say it aloud. The room does not laugh, which is a beginning.'); }), ...others.map(([i]) => o($t`For ${fullName(i)}`, () => { back(i); rel(i, 20); G.pending = lastWords(); return $t`${nameOf(i)} takes your hand in both of theirs.`; })), o($t('For nobody, yet'), () => $t('You keep your counsel. Everyone thinks that you are hiding something.')));
+}
+function lastWords() {
+  const q = raceIn(G.vote.r), s = mySide(), mine = s === G.id, weak = q.l.filter(e => e.to !== s && e.who !== G.id).sort((a, b) => a.by - b.by), w = weak[0], c = chestFor() * 2;
+  return ev($t('The night before the vote'), $t`The lords of ${realmShort(G.vote.r)} are all under one roof, and nobody is asleep. If they voted now: ${tallyText(q)}.` + (mine ? '' : ' ' + $t`You are for ${nameOf(s)}.`),
+    choice($t('Speak to them all at supper'), 'Charm', attr(4), 50, () => { swayAll(16); return $t('You keep it short. The silence afterwards is the good kind.'); }, () => { swayAll(-8); return $t('You lose your thread somewhere around the founding of the realm.'); }),
+    w && money() >= c ? o($t`Go from door to door with a purse (${coin(c)})`, () => { gain(-c); for (const e of weak.slice(0, 3)) swayBy(e.who, P(e.who).attr.get(8) > 72 ? -10 : 28); return $t('Three doors open, and three doors close again. Your purse is lighter each time.'); }) : null,
+    w && mine && freeSeat(w.who) >= 0 ? o($t`Promise ${nameOf(w.who)} the seat of the ${SEAT[freeSeat(w.who)].n}`, () => VOTED['vt-seat'](w.who, nameOf(w.who))) : null,
+    tally(q).find(x => x[0] !== s) ? choice($t('Spread a story about the strongest rival'), 'Wits', attr(3), 52, () => { swayAll(13); attr(8, -1); return $t('By midnight it has a goat in it. You did not put the goat in.'); }, () => { swayAll(-12); fame(-5); return $t('It comes back to you by breakfast, with your name on it.'); }) : null,
+    o($t('Go to bed'), () => { mood(4); return $t('You sleep. It is noticed, and rather admired.'); }));
+}
+function theCount(b) {
+  const [r, win, n, mine, all] = b, v = G.vote, was = v.back, seats = Object.entries(v.seats).filter(([, i]) => alive(i)), clear = () => { v.back = NONE; v.sway = {}; v.seats = {}; pushVotes(); }, how = $t`${n} of ${all} votes`;
+  if (win === G.id) {
+    deed($t`was chosen to rule ${realmShort(r)} by ${how}`); const t = $t`They count twice, and it stays the same: ${how}, for you. Somebody is already looking for the crown.`; clear();
+    if (seats.length) return ev($t('You are chosen'), t + ' ' + $t`${seats.map(([, i]) => nameOf(i)).join(', ')}: they stand nearest to you, and they are smiling. You promised them something.`,
+      o($t('Keep every promise'), () => { for (const [k, i] of seats) { X.seat(r, +k, i); rel(i, 20); } G.lastEv = X.len(17); fame(8); R(r).stability = Math.min(1, R(r).stability + 0.05); return $t('The seats at your table are filled before the feast is cold.'); }),
+      o($t('Forget the promises'), () => { for (const [, i] of seats) { rel(i, -55); const q = P(i); if (q.title === 2) V(q.tid).unrest += 0.18; } fame(-8); return $t('They go on smiling. That is what worries you.'); }), choice($t('Say that it was all a misunderstanding'), 'Charm', attr(4), 58, () => { for (const [, i] of seats) rel(i, -8); return $t('They go home believing that they had asked for land. You did not promise land either.'); }, () => { for (const [, i] of seats) rel(i, -40); fame(-4); return $t('Nobody has misunderstood anything, and they say so, one after another.'); }));
+    return ev($t('You are chosen'), t, o($t('Thank every one of them by name'), () => { for (const e of raceIn(r).l) rel(e.who, 8); return $t('It takes until evening. They will tell their grandchildren that you knew the name of the horse.'); }), o($t('Thank heaven'), () => { R(r).legit = Math.min(1, R(r).legit + 0.08); return $t('Heaven, as usual, lets it stand.'); }), o($t('Say that they have chosen well'), () => { fame(5); mood(8); return $t('There is a short pause, and then a long cheer.'); }));
+  }
+  const nw = nameOf(win), head = $t`${fullName(win)} is chosen with ${how}.`; clear();
+  if (was === win) return ev($t('Your side has won'), head + ' ' + $t('You were for them from the beginning, or near enough.'), o($t('Ask for nothing'), () => { G.favour += 18; rel(win, 25); return $t`${nw} remembers people who ask for nothing. There are so few.`; }), myOffice() < 0 && ok(me()) && me().title < 3 ? o($t`Ask for the seat of the ${SEAT[wantOffice()[0]].n}`, () => { rel(win, 5); takeOffice(wantOffice()[0]); return $t('It is yours before the candles are out.'); }) : null, o($t('Ask for your costs'), () => { const c = scale() * 70; gain(c); R(r).treasury -= c; return $t`${coin(c)}, counted out by a clerk who does not look up.`; }));
+  const lost = was === G.id || was === NONE; const p = me(), can = lost && p.title === 2 && R(r).provs >= 3 && R(r).capital !== p.tid;
+  return ev($t('Somebody else is chosen'), head + ' ' + (lost ? $t`You had ${mine}.` : $t`Your side had ${mine}.`), o($t('Kneel before the others do'), () => { rel(win, 22); G.favour += 8; return $t`${nw} lifts you up, and says something kind that everybody hears.`; }), o($t('Ride home without a word'), () => { mood(-6); rel(win, -8); return $t('It rains all the way. That seems right.'); }),
+    choice($t('Demand that they count again'), 'Wits', attr(3), 60, () => { const c = scale() * 50; gain(c); R(r).legit = Math.max(0, R(r).legit - 0.1); return $t`Two votes turn out to be the same man in two hats. The crown stays where it is, but ${coin(c)} finds its way to you.`; }, () => { fame(-6); rel(win, -20); return $t('They count again, slowly, looking at you all the while. It comes out worse.'); }),
+    can ? o($t('Refuse to kneel, and raise your own banner'), () => { const q = p.tid, k = X.revolt(q, G.id); if (k === NONE) return $t('Nobody follows you out of the hall.'); X.set_player(G.id); deed($t('lost a vote, and took a crown anyway')); return $t`You walk out, and half the hall walks out with you. By the time you reach ${VNAME[q]} you are a ruler, and at war.`; }, $t('This means war.')) : null);
+}
+
+// ---- on the way there
+const ruler = () => R(realmOf(me())).ruler, votesHere = () => polls() && ok(me()) && me().title < 3 && votes(realmOf(me())) && ruler() !== NONE;
+evt('el-cough', () => votesHere() && bodyAge(P(ruler())) > 55 && mySide() === (me().title === 2 ? G.id : NONE) && (me().title === 2 || mayBeChosen(me())) && campaignState().back === NONE ? 4 : 0, () => { const i = ruler(), r = realmOf(me()); return ev($t('The ruler coughs'), $t`${titled(i)} coughed all through the council, and everyone counted. In ${realmShort(r)} a crown does not go from parent to child by itself. The lords vote.`, o($t('Begin to visit people'), () => { back(G.id); swayAll(5); return $t('You have never been so interested in other people\u2019s children. Look under Realm to see who would vote for you.'); }), o($t('Send the ruler a warm cloak'), () => { rel(i, 12); G.favour += 5; return $t('It is worn at once. The cough stays.'); }), o($t('Think of other things'), () => { mood(3); return $t('Crowns are heavy, and cold in winter.'); })); }, 40);
+evt('el-asks', () => votesHere() && lordOfRealm(me(), realmOf(me())) && mySide() === G.id && raceIn(realmOf(me())).c.length > 1 ? 3 : 0, () => { const c = raceIn(realmOf(me())).c.filter(i => i !== G.id); if (!c.length) return null; const i = c[0], n = nameOf(i), k = scale() * 40; return ev($t('A guest who wants something'), $t`${fullName(i)} praises your walls, your soup and your judgement, in that order. It is about your vote, when the day comes.`, o($t`Take ${coin(k)} and give your word`, () => { gain(k); back(i); rel(i, 20); return $t`You are now for ${n}. It is a comfortable feeling, and it jingles.`; }), o($t`Take ${coin(k)} and mean nothing by it`, () => { gain(k); attr(8, -2); rel(i, 10); return $t('You nod in a way that could mean anything. It will be remembered as a yes.'); }), o($t('Say that you may stand yourself'), () => { back(G.id); rel(i, -15); fame(3); return $t`${n} puts down the spoon.`; })); }, 48);
+evt('el-story', () => votesHere() && campaignState().back === G.id ? 6 : 0, () => ev($t('A story about you'), $t('In every inn on the north road they are telling how you once sold the same horse to three brothers. It was two brothers.'), choice($t('Tell it yourself, and better'), 'Charm', attr(4), 46, () => { swayAll(9); fame(4); return $t('By spring it is the story of how clever you are.'); }, () => { swayAll(-6); return $t('You leave out the second brother. Somebody puts him back in.'); }), o($t('Give the brothers a horse each'), () => { gain(-Math.min(money(), scale() * 12)); swayAll(6); return $t('They ride about on them, being grateful.'); }), o($t('Find out who began it'), () => { G.secrets++; return $t('It was a rival\u2019s cook. Cooks know things, and this one now tells them to you.'); })), 14);
+VIEW.race = r => { if (!votes(r)) return null; const q = raceIn(r), live = G && !G.dead, here = live && realmOf(me()) === r && me().title < 3, s = here ? mySide() : NONE; return { r, empty: X.vacant() === r, c: tally(q).map(([i, n]) => ({ ...brief(i), votes: n, me: live && i === G.id, mine: i === s })), all: q.l.length, l: q.l.map(e => ({ ...brief(e.who), me: live && e.who === G.id, to: e.to === (live ? G.id : -1) ? '' : fullName(e.to), forme: here && e.to === s, sure: e.by > 25 ? 2 : e.by > 9 ? 1 : 0 })), stand: here && mayBeChosen(me()) && s !== G.id, here }; };

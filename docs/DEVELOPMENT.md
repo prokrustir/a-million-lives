@@ -1,0 +1,83 @@
+# Working on it
+
+## In the container (`box/`)
+
+`./box/start.sh` on the host opens a shell in Debian 12 as the user `node`, without root, with the project at `/workspace`. Then:
+
+```bash
+tools/setup.sh            # .NET SDK 8, into ~/.dotnet
+. ~/.million-lives-env
+tools/test.sh
+```
+
+Your home is a volume, so this is needed once. The image as it stands is enough to build and test. `tools/setup.sh --godot` adds Godot; with it `godot --headless` works.
+
+**Pictures of the running game** need a display that nobody sees and a software renderer. Those are system packages, so they belong in `box/Dockerfile`, in the first `apt-get install` list, followed by `./box/start.sh --rebuild` on the host:
+
+```
+xvfb xauth libgl1 libgl1-mesa-dri libglx-mesa0 libx11-6 libxcursor1 libxext6 libxi6 libxinerama1 libxkbcommon0 libxrandr2 libxrender1 libfontconfig1 libasound2 libicu72 python3-pil zip unzip
+```
+
+`zip` and `unzip` are also what `tools/sign-mac.sh` needs. This list was put together from what Godot loads, and has not yet been tried in this image. The scripts themselves were tried on Ubuntu 24.04, x86-64; on a Mac with Apple silicon the container is arm64, and `setup.sh` then takes the arm64 builds.
+
+**Playing** is easiest on the Mac itself: install Godot 4.7.2 (.NET) and the .NET SDK 8, open `project.godot`, press play. Not a newer Godot: 4.8 wants .NET 10, and the project is not moved to it yet. Not the standard one either: it cannot run C#. `.godot/`, `bin/` and `obj/` are shared between the Mac and the container through the folder, and each side writes its own paths into them. If a build complains about files or packages that cannot be found, delete these three (also under `tests/*/`) and build again.
+
+A program in the container cannot reach the game on the Mac: the game listens on the Mac's own `127.0.0.1` and refuses other host names. To let Claude Code play, run it on the Mac, or run the game in the container with a `door` tour.
+
+## Tests
+
+`tools/test.sh` builds the game and runs these. Each prints what happened and ends with `0 kinds of faults`.
+
+| Test | What it does | Arguments |
+| --- | --- | --- |
+| `lives` | Lives many lives with random answers and deeds, then the heirs. | seed, lives, people, seconds |
+| `folk` | Reads life stories, puts every happening before somebody, saves and loads. | seed, people |
+| `court` | Rulers, councillors, commanders, elections, battles. | seed, people, `wise`, `pl` |
+| `estate` | Founding, hired soldiers, cults, acts of god, the record of wars. | seed, people |
+| `table` | Several random players in one world. | seed, people, years |
+| `world` | Not a check but a table of the world over the years. | seed, years, people, every |
+
+They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
+
+## Tours: the real game, unseen
+
+`tools/dev/tour.sh` says at its top which tours there are. For the interface for models:
+
+```bash
+LIMIT=400 tools/dev/tour.sh door 7 9000 en &        # wait until /tmp/run.txt says "door open"
+python3 tools/dev/bot.py 1 90                        # presses anything for 90 seconds, and counts refusals
+python3 tools/dev/king.py 1 90                       # a ruler who starts wars; war.py: one battle; life.py: a life and its heir
+python3 tools/dev/mcp-client.py                      # the official client: pip install mcp
+touch /tmp/shots/stop
+```
+
+For several players: start `python3 tools/dev/fake-model.py &` (a stand-in for a model, on port 7799), then the `table` tour, and `touch /tmp/shots/month`, `shot`, `hurry`, `save`…
+
+`tools/dev/sheet.py out.jpg a b c d` puts four pictures of `/tmp/shots` on one sheet. It needs Pillow.
+
+## Texts and Polish
+
+1. Write the English in the code inside `T(...)`, or `T($"…{gap}…")`.
+2. `python3 translate/gaps.py` lists what is missing. The list always holds some names, tool descriptions and addresses that stay English on purpose.
+3. Add `English => Polish` lines to `translate/extra.txt`. Gaps are `{0}`, with cases and genders as described at the top of `game/Speech.cs`.
+4. `python3 translate/build.py` writes `data/polish.txt` and the copies for the browser version.
+
+`data/scenes.txt` and `data/details.txt` have their Polish in `translate/scenes.pl` and `translate/details.pl`, **line for line**: add a line in both, at the same place. (`t1`–`t4`, `ids.json`, `nouns.txt` and `web.txt` are earlier parts of the dictionary; what stands in `extra.txt` wins over them.)
+
+## The Mac app
+
+```bash
+tools/setup.sh --export
+RCODESIGN=/path/to/rcodesign tools/export-mac.sh     # build/A Million Lives.zip
+```
+
+Godot's own signer, on Linux, writes a signature that new versions of macOS refuse, so the app is signed again with `rcodesign`. It is still not notarised: players must allow it once in System Settings.
+
+## The browser version
+
+```bash
+tools/setup.sh --web && web/build.sh       # web/dist/index.html
+node web/test/lives.js 3 5 20000 30        # like the test of the same name; other tests in web/test drive a browser
+```
+
+The browser tests need `npm install playwright` and its browser, or `CHROME=/path/to/chrome`. Some save pictures to `/tmp/s`.

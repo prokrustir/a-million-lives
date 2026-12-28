@@ -1,0 +1,18 @@
+[package]
+name = "realm"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["cdylib","rlib"]
+[[bin]]
+name = "sim"
+path = "src/bin/sim.rs"
+[[bin]]
+name = "prof"
+path = "src/bin/prof.rs"
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 1
