@@ -15,7 +15,8 @@ public static class Saves
     /// <summary>Everything a saved game holds, taken at once. Squeezing and writing it can go on while the world moves.</summary>
     public static MemoryStream Copy()
     {
-        var all = new MemoryStream(Sim.peopleCount * 120 + 4000000); using var w = new BinaryWriter(all, System.Text.Encoding.UTF8, true);
+        // room for the people, the lists of the living, the map and the rest: a buffer that is too small doubles, and a big world then needs far more memory
+        var all = new MemoryStream(Sim.peopleCount * System.Runtime.CompilerServices.Unsafe.SizeOf<Person>() + Sim.live.Count * 20 + Geo.N * 20 + 8000000); using var w = new BinaryWriter(all, System.Text.Encoding.UTF8, true);
         w.Write(JsonSerializer.Serialize(new Heading(Game.DateOf(Sim.month), Game.G != null ? Game.FullName(Game.G.id) : T("the world, unattended"), Sim.live.Count, DateTime.Now), json));
         w.Write(JsonSerializer.Serialize(new Player { life = Game.G, followed = Game.followed, news = Game.news, faiths = Game.newFaiths, clans = Game.clans, styles = Game.styles, inks = Game.inks, setts = Game.SNAME, provs = Game.VNAME, others = Sim.hands.Skip(1).Select(Game.At).ToList() }, json));
         Sim.Save(w); w.Flush(); return all;
