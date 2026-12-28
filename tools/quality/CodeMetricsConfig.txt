@@ -1,0 +1,8 @@
+# What a method may be before anybody asks. These are the usual limits of the .NET SDK.
+# Whole types are left out on purpose: Sim, Game and Main are spread over many files and would always be too big.
+CA1502(Method): 25
+CA1502(Type): 1000000
+CA1505(Method): 10
+CA1505(Type): 0
+CA1506(Method): 40
+CA1506(Type): 1000000

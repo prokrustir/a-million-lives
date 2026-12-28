@@ -40,6 +40,11 @@ A program in the container cannot reach the game on the Mac: the game listens on
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
 
 GitHub runs them after every push, on Linux, Windows and macOS, and a `look` tour in both languages on Linux (`.github/workflows/test.yml`). The pictures are kept with the run, under Artifacts. The tour paints the land as the Mac does (`LIVES_SLATE=1`), but a Mac's own graphics are not tried there.
+## Code quality
+
+`python3 tools/quality.py` builds the game and measures every method with the analyzers of the .NET SDK: complexity, maintainability and coupling. GitHub does the same for every pull request and for `main`. It needs the .NET SDK 10, as `MillionLives.csproj` does now.
+
+The limits are in `tools/quality/CodeMetricsConfig.txt`. Methods that were already beyond them are in `tools/quality/baseline.json`, and the check fails only when one of them gets worse or a new one joins them. The long `Register…` methods grow with every happening or deed written in code, so they will ask too. If the change is worth it, run `python3 tools/quality.py --update` and commit the baseline with it, where everybody can see what grew.
 
 ## Tours: the real game, unseen
 

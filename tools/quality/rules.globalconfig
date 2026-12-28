@@ -1,0 +1,5 @@
+is_global = true
+# complexity, maintainability and coupling; the limits are in CodeMetricsConfig.txt
+dotnet_diagnostic.CA1502.severity = warning
+dotnet_diagnostic.CA1505.severity = warning
+dotnet_diagnostic.CA1506.severity = warning
