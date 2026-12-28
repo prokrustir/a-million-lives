@@ -1,6 +1,6 @@
 # A Million Lives
 
-A medieval fantasy world of about a million simulated people. The player picks any one of them and lives their life, month by month, then goes on as an heir. Godot 4.7.2 (.NET) and C# 12 on .NET 8. The game speaks English and Polish. No network, no packages beyond the Godot SDK.
+A medieval fantasy world of about a million simulated people. The player picks any one of them and lives their life, month by month, then goes on as an heir. Godot 4.8 (.NET) and C# 12 on .NET 10. The game speaks English and Polish. No network, no packages beyond the Godot SDK.
 
 `README.md` is written for players. For the code read `docs/ARCHITECTURE.md`; for tools, the container, tests and release `docs/DEVELOPMENT.md`; for what exists, what is untested and what could come next `docs/STATUS.md`.
 
