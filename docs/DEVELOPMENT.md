@@ -39,6 +39,8 @@ A program in the container cannot reach the game on the Mac: the game listens on
 
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
 
+GitHub runs them after every push, on Linux, Windows and macOS, and a `look` tour in both languages on Linux (`.github/workflows/test.yml`). The pictures are kept with the run, under Artifacts. The tour paints the land as the Mac does (`LIVES_SLATE=1`), but a Mac's own graphics are not tried there.
+
 ## Tours: the real game, unseen
 
 `tools/dev/tour.sh` says at its top which tours there are. For the interface for models:
