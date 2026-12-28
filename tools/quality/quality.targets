@@ -1,0 +1,7 @@
+<Project>
+  <!-- tools/quality.py hands this file to the build, so that an ordinary build knows nothing of these rules. -->
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)CodeMetricsConfig.txt" />
+    <EditorConfigFiles Include="$(MSBuildThisFileDirectory)rules.globalconfig" />
+  </ItemGroup>
+</Project>

@@ -39,6 +39,12 @@ A program in the container cannot reach the game on the Mac: the game listens on
 
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
 
+## Code quality
+
+`python3 tools/quality.py` builds the game and measures every method with the analyzers of the .NET SDK: complexity, maintainability and coupling. GitHub does the same for every pull request and for `main`. It needs the .NET SDK 10, as `MillionLives.csproj` does now.
+
+The limits are in `tools/quality/CodeMetricsConfig.txt`. Methods that were already beyond them are in `tools/quality/baseline.json`, and the check fails only when one of them gets worse or a new one joins them. The long `Register…` methods grow with every happening or deed written in code, so they will ask too. If the change is worth it, run `python3 tools/quality.py --update` and commit the baseline with it, where everybody can see what grew.
+
 ## Tours: the real game, unseen
 
 `tools/dev/tour.sh` says at its top which tours there are. For the interface for models:
