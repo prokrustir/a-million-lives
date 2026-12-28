@@ -40,6 +40,15 @@ A program in the container cannot reach the game on the Mac: the game listens on
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
 
 GitHub runs them after every push, on Linux, Windows and macOS, and a `look` tour in both languages on Linux (`.github/workflows/test.yml`). The pictures are kept with the run, under Artifacts. The tour paints the land as the Mac does (`LIVES_SLATE=1`), but a Mac's own graphics are not tried there.
+
+**Before a merge into `main`** the branch is also tried by hand on a real Mac and a real Windows machine, because the repository is public and GitHub must not run strangers' code on ours:
+
+```bash
+gh pr checkout 15 && tools/approve.sh      # in Git Bash on Windows; --dry tries it without posting
+```
+
+It runs the tests, plays the game in a window in both languages (on the Mac the exported app itself), shows you the pictures and asks whether they look right. The answer goes to the pull request as the status `by hand: macOS` or `by hand: Windows`, for that one commit: after another push, run it again. It refuses when something is not committed or pushed, when `main` has moved on, and for a pull request from a fork, unless you have read its code and say `--fork`. Whoever may write to the repository could also post such a status without running anything: it guards against forgetting, not against bad will.
+
 ## Code quality
 
 `python3 tools/quality.py` builds the game and measures every method with the analyzers of the .NET SDK: complexity, maintainability and coupling. GitHub does the same for every pull request and for `main`. It needs the .NET SDK 10, as `MillionLives.csproj` does now.

@@ -15,6 +15,7 @@ python3 translate/build.py        # after any change to texts: writes data/polis
 python3 translate/gaps.py         # which texts have no Polish yet
 python3 tools/quality.py          # has any method become more complex? --update accepts what has (needs the .NET SDK 10)
 tools/export-mac.sh               # the Mac app
+tools/approve.sh                  # only a person, on a Mac or Windows: tries the branch and posts the answer to its pull request
 ```
 
 ## Rules of the code
