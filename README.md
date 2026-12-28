@@ -65,8 +65,8 @@ All of it is by Kevin MacLeod (incompetech.com), licensed under [Creative Common
 
 You need two free programs:
 
-- **Godot 4.7.2, .NET version** (also called mono), from https://github.com/godotengine/godot/releases/tag/4.7.2-stable. The standard version cannot run C#: it says that `ui/Main.cs` is a missing dependency, and it changes `project.godot` for its own version.
-- **.NET SDK 8** or newer, from https://dotnet.microsoft.com/download
+- **Godot 4.8, .NET version** (also called mono), from https://github.com/godotengine/godot/releases/tag/4.8-stable. The standard version cannot run C#: it says that `ui/Main.cs` is a missing dependency, and it changes `project.godot` for its own version.
+- **.NET SDK 10** or newer, from https://dotnet.microsoft.com/download
 
 Open Godot, choose Import, pick `project.godot`, and press the play button. To make a new app, use Project > Export > macOS.
 

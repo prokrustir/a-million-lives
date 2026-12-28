@@ -5,7 +5,7 @@
 `./box/start.sh` on the host opens a shell in Debian 12 as the user `node`, without root, with the project at `/workspace`. Then:
 
 ```bash
-tools/setup.sh            # .NET SDK 8, into ~/.dotnet
+tools/setup.sh            # .NET SDK 10, into ~/.dotnet
 . ~/.million-lives-env
 tools/test.sh
 ```
@@ -20,7 +20,7 @@ xvfb xauth libgl1 libgl1-mesa-dri libglx-mesa0 libx11-6 libxcursor1 libxext6 lib
 
 `zip` and `unzip` are also what `tools/sign-mac.sh` needs. This list was put together from what Godot loads, and has not yet been tried in this image. The scripts themselves were tried on Ubuntu 24.04, x86-64; on a Mac with Apple silicon the container is arm64, and `setup.sh` then takes the arm64 builds.
 
-**Playing** is easiest on the Mac itself: install Godot 4.7.2 (.NET) and the .NET SDK 8, open `project.godot`, press play. Not a newer Godot: 4.8 wants .NET 10, and the project is not moved to it yet. Not the standard one either: it cannot run C#. `.godot/`, `bin/` and `obj/` are shared between the Mac and the container through the folder, and each side writes its own paths into them. If a build complains about files or packages that cannot be found, delete these three (also under `tests/*/`) and build again.
+**Playing** is easiest on the Mac itself: install Godot 4.8 (.NET) and the .NET SDK 10, open `project.godot`, press play. Not the standard Godot: it cannot run C#. `.godot/`, `bin/` and `obj/` are shared between the Mac and the container through the folder, and each side writes its own paths into them. If a build complains about files or packages that cannot be found, delete these three (also under `tests/*/`) and build again.
 
 A program in the container cannot reach the game on the Mac: the game listens on the Mac's own `127.0.0.1` and refuses other host names. To let Claude Code play, run it on the Mac, or run the game in the container with a `door` tour.
 
@@ -39,6 +39,7 @@ A program in the container cannot reach the game on the Mac: the game listens on
 
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
 
+GitHub runs them after every push, on Linux, Windows and macOS, and a `look` tour in both languages on Linux (`.github/workflows/test.yml`). The pictures are kept with the run, under Artifacts. The tour paints the land as the Mac does (`LIVES_SLATE=1`), but a Mac's own graphics are not tried there.
 ## Code quality
 
 `python3 tools/quality.py` builds the game and measures every method with the analyzers of the .NET SDK: complexity, maintainability and coupling. GitHub does the same for every pull request and for `main`. It needs the .NET SDK 10, as `MillionLives.csproj` does now.
