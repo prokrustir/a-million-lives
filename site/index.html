@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Million Lives</title>
+  <meta name="description" content="A medieval world of about a million people, for Mac and Windows. Pick any one of them and live their life.">
+  <link rel="canonical" href="https://million-lives.eu/">
+  <link rel="alternate" hreflang="en" href="https://million-lives.eu/">
+  <link rel="alternate" hreflang="pl" href="https://million-lives.eu/pl/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Million Lives">
+  <meta property="og:description" content="A medieval world of about a million people, for Mac and Windows. Pick any one of them and live their life.">
+  <meta property="og:url" content="https://million-lives.eu/">
+  <meta property="og:image" content="https://million-lives.eu/pictures/card-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1c3a8c">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+
+<header class="container-fluid p-0">
+  <div class="row g-0 flex-row-reverse">
+
+    <div class="col-lg-6 intro d-flex flex-column">
+      <a class="align-self-end fw-bold py-2" href="pl/" hreflang="pl" lang="pl">Polski</a>
+      <div class="my-auto">
+        <h1>A Million Lives</h1>
+        <p class="lead">A medieval world of about a million people. Each of them is born, works, loves, quarrels and dies on their own account. Pick any one and live their life.</p>
+        <!-- these addresses always lead to the newest release -->
+        <div class="gets d-flex flex-wrap gap-2 mb-3">
+          <a class="btn btn-primary btn-lg" data-system="mac" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-mac.zip">Download for Mac <small>~150 MB</small></a>
+          <a class="btn btn-primary btn-lg" data-system="windows" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-windows.zip">Download for Windows <small>~100 MB</small></a>
+        </div>
+        <p class="phone fw-bold mb-1">The game runs on a computer, not on a phone.</p>
+        <p class="text-secondary mb-1">Free, in English and Polish, and it needs no internet.</p>
+        <p><a href="#open">How to open it the first time</a></p>
+      </div>
+    </div>
+
+    <div class="col-lg-6 wall">
+      <div class="faces" role="group" aria-label="Pick a face">
+        <button type="button" aria-pressed="true" data-name="Rusana Staritsa" data-about="48, midwife" data-says="She is fetched at any hour. Half the town took its first breath in her hands. She has a laugh that makes horses look up. She counts the children at night, and then counts them again."><img src="faces/rusana.svg" width="80" height="80" alt="Rusana Staritsa, 48, midwife"></button>
+        <button type="button" aria-pressed="false" data-name="Mieszko of Karadala" data-about="44, shepherd" data-says="He walks eleven miles a day at the speed of sheep. He thinks nobody else can make a proper sheep's cheese. He eats apples whole, with the core."><img src="faces/mieszko.svg" width="80" height="80" alt="Mieszko of Karadala, 44, shepherd"></button>
+        <button type="button" aria-pressed="false" data-name="Fernan de Albamora" data-about="33, king" data-says="He signs, listens, refuses and is never alone in a room. He once paid a month of a servant's wages for one orange. He is afraid of cups that someone else has filled."><img src="faces/fernan.svg" width="80" height="80" alt="Fernan de Albamora, 33, king"></button>
+        <button type="button" aria-pressed="false" data-name="Ghorza" data-about="29, tanner" data-says="She stands to the knee in the pits. People cross the street, kindly. People ask her to hold the ladder. She would like to be missed."><img src="faces/ghorza.svg" width="80" height="80" alt="Ghorza, 29, tanner"></button>
+        <button type="button" aria-pressed="false" data-name="Layla bint Rahim" data-about="23, thief" data-says="She spends the day watching doors, and the night going through them. She never sits with her back to a door. They say to count your fingers after shaking hands."><img src="faces/layla.svg" width="80" height="80" alt="Layla bint Rahim, 23, thief"></button>
+        <button type="button" aria-pressed="false" data-name="Lorthas" data-about="38, hunter" data-says="Lorthas lives on a platform in the trees, and hangs his belongings from the branches. He keeps an acorn from a tree that he remembers planting. He eats very little, very slowly, and watches you while you eat."><img src="faces/lorthas.svg" width="80" height="80" alt="Lorthas, 38, hunter"></button>
+        <button type="button" aria-pressed="false" data-name="Hanar of Silbergate" data-about="57, carpenter" data-says="He can tell you which tree a table came from. He keeps every nail he finds. He has broken the same chair three times."><img src="faces/hanar.svg" width="80" height="80" alt="Hanar of Silbergate, 57, carpenter"></button>
+        <button type="button" aria-pressed="false" data-name="Isolde Holzmeier" data-about="30, knight" data-says="She trains two hours each morning in forty pounds of iron. She goes first through any door, including doors that are private. She is afraid of hunger more than of anything with teeth."><img src="faces/isolde.svg" width="80" height="80" alt="Isolde Holzmeier, 30, knight"></button>
+        <button type="button" aria-pressed="false" data-name="Tomko" data-about="8, child" data-says="He has scabs on both knees, at different stages. He is going to live in a tree and never wash. He believes that thunder is somebody moving furniture."><img src="faces/tomko.svg" width="80" height="80" alt="Tomko, 8, child"></button>
+        <button type="button" aria-pressed="false" data-name="Xene of Hierokastron" data-about="46, wool merchant" data-says="She knows the price of wool in five towns, and tells you the wrong one. She turns coins over to look at both sides before paying. She wears one glove and carries the other."><img src="faces/xene.svg" width="80" height="80" alt="Xene of Hierokastron, 46, wool merchant"></button>
+        <button type="button" aria-pressed="false" data-name="Rudolf Holzmeier" data-about="61, bishop" data-says="Rudolf lives beside the bell tower, and has learned to talk in the gaps. He spends the mornings on souls, and the afternoons on leases. People say that his sermons are short, and mean it as praise."><img src="faces/rudolf.svg" width="80" height="80" alt="Rudolf Holzmeier, 61, bishop"></button>
+        <button type="button" aria-pressed="false" data-name="Poppy Thistlekettle" data-about="36, baker" data-says="Poppy lives in a snug hole with a view of the orchard and too many cushions. She knows what everyone is having for supper. She opens boxes."><img src="faces/poppy.svg" width="80" height="80" alt="Poppy Thistlekettle, 36, baker"></button>
+        <button type="button" aria-pressed="false" data-name="Yusuf al-Bahri" data-about="35, sailor" data-says="He has never learned to swim. It only makes it longer. He has a woman's name tattooed for luck. It is the boat's. He keeps a parrot's feather, and tells people it was a fight."><img src="faces/yusuf.svg" width="80" height="80" alt="Yusuf al-Bahri, 35, sailor"></button>
+        <button type="button" aria-pressed="false" data-name="Dobrawa" data-about="74, retired weaver" data-says="She falls asleep in company, and answers questions without waking. She keeps a pair of baby shoes on the shelf, and nobody asks. She is no longer afraid of much, except the stairs."><img src="faces/dobrawa.svg" width="80" height="80" alt="Dobrawa, 74, retired weaver"></button>
+        <button type="button" aria-pressed="false" data-name="Krull" data-about="41, soldier" data-says="His voice is lower than people expect. He hums when he is angry. People have learned to leave. He owns a small mirror, and keeps it turned to the wall."><img src="faces/krull.svg" width="80" height="80" alt="Krull, 41, soldier"></button>
+        <button type="button" aria-pressed="false" data-name="Brannoch" data-about="40, woodcutter" data-says="He fells one big tree a day in winter, and hears it for hours afterwards. He leaves milk out for whatever comes. He is certain that the winters used to be colder."><img src="faces/brannoch.svg" width="80" height="80" alt="Brannoch, 40, woodcutter"></button>
+        <button type="button" aria-pressed="false" data-name="Kassia of Theoarion" data-about="57, scholar" data-says="She hopes to be proved right, if possible while alive. She asks the same question twice, to see if the answer changes. She washes her hands more than people think necessary."><img src="faces/kassia.svg" width="80" height="80" alt="Kassia of Theoarion, 57, scholar"></button>
+        <button type="button" aria-pressed="false" data-name="Perrin" data-about="26, minstrel" data-says="He wants to hear a stranger sing one of his songs. He loves cheese that other people leave the room for. He hums when he is angry. People have learned to leave."><img src="faces/perrin.svg" width="80" height="80" alt="Perrin, 26, minstrel"></button>
+        <button type="button" aria-pressed="false" data-name="Agnes" data-about="19, servant" data-says="She hears everything in the house and is asked about none of it. She wants a trade, a door of her own and nobody shouting through it. She would like to be missed."><img src="faces/agnes.svg" width="80" height="80" alt="Agnes, 19, servant"></button>
+        <button type="button" aria-pressed="false" data-name="Goran" data-about="31, outlaw" data-says="Goran sleeps in a dry cave with two ways out. He moves at dusk, and keeps downwind of the road. He never sits with his back to a door."><img src="faces/goran.svg" width="80" height="80" alt="Goran, 31, outlaw"></button>
+      </div>
+      <div class="who" aria-live="polite">
+        <p class="mb-1"><b id="name">Rusana Staritsa</b> <span id="about">48, midwife</span></p>
+        <p class="mb-0" id="says">She is fetched at any hour. Half the town took its first breath in her hands. She has a laugh that makes horses look up. She counts the children at night, and then counts them again.</p>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main>
+  <div class="container-xxl parts">
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>It goes on without you</h2>
+        <p>Kings die of illness, rebels win, a realm is swallowed by its neighbour. Nobody arranged it for your sake. The chronicle writes it down whether you had a hand in it or were mending a net.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="pictures/world-en.webp"><img class="img-fluid rounded border" src="pictures/world-en.webp" width="1360" height="860" loading="lazy" alt="The map with its realms, and beside it the chronicle of the world: wars, sieges and new kings."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Start with a hut, or with a county</h2>
+        <p>Work, marry, borrow, steal, pray. Every trade has its own way up, and the army and the church have five steps each. Those who hold land can found villages, raise castles and hire soldiers. Some join a cult and tell nobody.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="pictures/lands-en.webp"><img class="img-fluid rounded border" src="pictures/lands-en.webp" width="1360" height="860" loading="lazy" alt="A count’s towns on a wooded coast, and the page of his life with his lands and his secret cult."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Wear the crown, if you can keep it</h2>
+        <p>Set the taxes, choose a council, change the law of succession, declare a war and lead it yourself. The treasury runs out sooner than the enemies do.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="pictures/crown-en.webp"><img class="img-fluid rounded border" src="pictures/crown-en.webp" width="1360" height="860" loading="lazy" alt="The Empire of Neophalia on the map, and the page from which its ruler governs it."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Every battle is written down</h2>
+        <p>Who stood in the field, who led them, who fell. Years later you can still look up the day it went wrong.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="pictures/battle-en.webp"><img class="img-fluid rounded border" src="pictures/battle-en.webp" width="1360" height="860" loading="lazy" alt="The account of a battle: two small armies, their losses and their commanders."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Then somebody goes on</h2>
+        <p>When you die, you go on as a child, a niece or a brother, with whatever you left them. A life is short. A family can be long.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="pictures/family-en.webp"><img class="img-fluid rounded border" src="pictures/family-en.webp" width="1360" height="860" loading="lazy" alt="A family tree: a dead emperor in grey, his widow, and the daughter who is now played."></a>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="open" id="open">
+    <div class="container-lg">
+      <h2>Opening it the first time</h2>
+      <p>The game has no paid certificate from Apple or Microsoft, so your computer will ask whether you mean it.</p>
+      <div class="row g-5 my-1">
+        <div class="col-md-6 d-flex flex-column align-items-start">
+          <h3>Mac</h3>
+          <p class="text-secondary">macOS 13, or 12 on an Intel Mac</p>
+          <ol>
+            <li>Unpack the file and drag the app to Applications.</li>
+            <li>Open it once. macOS refuses.</li>
+            <li>Go to <b>System Settings &gt; Privacy &amp; Security</b>, scroll down, and press <b>Open Anyway</b> beside its name.</li>
+          </ol>
+          <a class="btn btn-primary btn-lg mt-auto" data-system="mac" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-mac.zip">Download for Mac <small>~150 MB</small></a>
+        </div>
+        <div class="col-md-6 d-flex flex-column align-items-start">
+          <h3>Windows</h3>
+          <p class="text-secondary">64-bit Windows</p>
+          <ol>
+            <li>Unpack the whole file. What is in it must stay together.</li>
+            <li>Start <b>A Million Lives.exe</b>.</li>
+            <li>If Windows warns you, press <b>More info</b>, then <b>Run anyway</b>.</li>
+          </ol>
+          <a class="btn btn-primary btn-lg mt-auto" data-system="windows" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-windows.zip">Download for Windows <small>~100 MB</small></a>
+        </div>
+      </div>
+      <p class="text-secondary mt-4 mb-0">A world of a million people takes about 2 GB of memory. If that is slow, choose 400,000 or 150,000 people.</p>
+    </div>
+  </section>
+
+  <section class="container ai">
+    <h2>Language models can move in</h2>
+    <p>Up to six AI players can live in the same world while you live yours. They read the same pages in words and may do what you may. You can write to them, marry them, or go to war with them. The game works just as well without any.</p>
+    <p><a href="https://github.com/prokrustir/a-million-lives#playing-together-with-ai">How to let them in</a></p>
+  </section>
+</main>
+
+<footer>
+  <nav class="d-flex flex-wrap column-gap-4 mb-2">
+    <a class="py-1" href="https://github.com/prokrustir/a-million-lives/releases">All versions</a>
+    <a class="py-1" href="https://github.com/prokrustir/a-million-lives">The code</a>
+    <a class="py-1" href="https://github.com/prokrustir/a-million-lives/issues">Report a fault</a>
+  </nav>
+  <p class="mb-0">Music by Kevin MacLeod (incompetech.com), CC BY 4.0. Typefaces: Alegreya Sans and Grenze Gotisch, SIL Open Font License.</p>
+</footer>
+
+</body>
+</html>

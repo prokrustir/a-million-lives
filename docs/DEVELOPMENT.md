@@ -102,14 +102,11 @@ A pull request that touches the build runs everything but the publishing; its ap
 
 ## The website
 
-`site/` is million-lives.eu, in English at `/` and Polish at `/pl/`. The words are in `texts.mjs`, the people on the wall in `people.mjs`: their faces come from `web/web/portrait.js`, and what is said of them from `data/details.txt` and its Polish.
+`site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. It is hosted outside GitHub: copy the folder to the web server when it changes.
 
-```bash
-node site/build.mjs                        # site/dist; needs Node 20.11 or newer, and no packages
-python3 -m http.server -d site/dist        # http://localhost:8000
-```
+The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip` and `-windows.zip`, which GitHub sends on to the newest release. So a release needs no new page, but its files must keep these names; `release.yml` checks both links after publishing.
 
-It is hosted outside GitHub: copy what is in `site/dist` to the web server, or take it from the newest `site` run on `main`, under Artifacts. That is needed only when the site itself changes. The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip` and `-windows.zip`, which GitHub sends on to the newest release; so the files must keep these names, and `release.yml` checks both links after publishing. The pictures in `site/pictures` are from the tours `all` and `lands`, with seed 7 and 150,000 people; take them again when the game looks different. The typefaces in `site/fonts` are those of the game, cut to Latin letters with `pyftsubset`.
+`faces/` was drawn once by `web/web/portrait.js`, and what is said of the people is from `data/details.txt` and its Polish. The pictures are from the tours `all` and `lands`, with seed 7 and 150,000 people; take them again when the game looks different. The typefaces are those of the game, cut to Latin letters with `pyftsubset`.
 
 ## The browser version
 

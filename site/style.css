@@ -1,66 +1,47 @@
-/* The colours and typefaces of the game (ui/Look.cs). */
+/* What Bootstrap does not know: the colours and typefaces of the game (ui/Look.cs), and the wall of faces. */
 @font-face { font-family: "Grenze Gotisch"; src: url(fonts/GrenzeGotisch.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
 @font-face { font-family: "Alegreya Sans"; src: url(fonts/AlegreyaSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap }
 @font-face { font-family: "Alegreya Sans"; src: url(fonts/AlegreyaSans-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap }
-:root { --paper: #fff; --soft: #e9eef9; --ink: #17142b; --mute: #575370; --line: #cbd3e8; --lapis: #2347a6; --deep: #1c3a8c; --hover: #2c50b0; --gold: #f0bf3a; --edge: clamp(20px, 4.5vw, 72px) }
-* { box-sizing: border-box }
-html { scroll-behavior: smooth }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 20px/1.45 "Alegreya Sans", system-ui, sans-serif }
-h1, h2, h3 { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; line-height: 1.05; margin: 0; text-wrap: balance }
-h1 { font-size: clamp(56px, 7vw, 108px); color: var(--deep); letter-spacing: -.01em }
-h2 { font-size: clamp(34px, 3.4vw, 50px) }
-h3 { font-size: 30px }
-p { margin: .7em 0; text-wrap: pretty }
-a { color: var(--lapis); text-underline-offset: 3px }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
-.small { font-size: 17px; color: var(--mute); margin: .5em 0 }
-
-.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
-.wall { display: flex; flex-direction: column; background: var(--deep) }
-.faces { display: grid; grid-template-columns: repeat(5, 1fr) }
-.faces button { all: unset; display: block; aspect-ratio: 1; cursor: pointer; position: relative; overflow: hidden }
-.faces svg { display: block; width: 100%; height: 100% }
-.faces button:hover { filter: brightness(1.1) }
-.faces button[aria-pressed=true]::after, .faces button:focus-visible::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 5px var(--gold) }
-.faces button:focus-visible::after { box-shadow: inset 0 0 0 5px #fff }
-.who { flex: 1; color: #fff; padding: 20px clamp(20px, 2.4vw, 36px) 24px; min-height: 9.4em }
-.who p { margin: 0 } .who .name { margin-bottom: 6px } .who b { font-size: 25px } .who span { color: #c9d6f7; margin-left: 6px }
-.says { max-width: 34em }
-
-.intro { align-self: center; padding: 72px var(--edge); position: relative; max-width: 780px }
-.lang { position: absolute; top: 20px; right: var(--edge); font-weight: 700; padding: 8px 0 }
-.top > .intro { position: static } .top { position: relative }
-.lead { font-size: clamp(21px, 1.7vw, 25px); margin: .8em 0 1.2em; max-width: 27em }
-.gets { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px }
-.get { display: inline-flex; align-items: baseline; gap: 12px; padding: 15px 24px; border-radius: 8px; background: var(--deep); color: #fff; text-decoration: none; font-size: 22px; line-height: 1.2 }
-.get:hover { background: var(--hover) } .get span { font-size: 17px; color: #c9d6f7; white-space: nowrap }
-/* the visitor's own system stands first and stands out */
-[data-on=mac] .gets .get[data-system=windows], [data-on=windows] .gets .get[data-system=mac] { order: 2; background: var(--soft); color: var(--ink) }
-[data-on=mac] .gets .get[data-system=windows]:hover, [data-on=windows] .gets .get[data-system=mac]:hover { background: #d8e2f7 }
-[data-on=mac] .gets .get[data-system=windows] span, [data-on=windows] .gets .get[data-system=mac] span { color: var(--mute) }
-[data-on=windows] .ways > [data-system=mac] { order: 2 }
-.phone { display: none } [data-on=phone] .phone { display: block; color: var(--ink); font-weight: 700 }
-
-.part { display: grid; grid-template-columns: minmax(260px, 4fr) minmax(0, 9fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(36px, 5vw, 72px) var(--edge); max-width: 1560px; margin: 0 auto }
-.part:first-child { padding-top: clamp(56px, 8vw, 120px) }
-.part img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line) }
-
-.open { background: var(--soft); margin-top: clamp(36px, 5vw, 72px) }
-.in { max-width: 1100px; margin: 0 auto; padding: clamp(56px, 7vw, 100px) var(--edge) }
-.in > p { max-width: 36em }
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin: 36px 0 }
-.ways > div { display: flex; flex-direction: column; align-items: flex-start }
-ol { padding-left: 1.2em; margin: .6em 0 1.4em } li { margin: .5em 0; padding-left: .2em } li::marker { font-weight: 700; color: var(--lapis) }
-.ways .get { margin-top: auto }
-.ai { max-width: 780px; margin: 0 auto; padding: clamp(56px, 7vw, 100px) var(--edge) }
-footer { background: var(--ink); color: #c5c3d8; padding: 36px var(--edge); font-size: 17px }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 28px } footer a { color: #fff; padding: 6px 0 }
-
-@media (max-width: 900px) {
-  .top { display: flex; flex-direction: column-reverse; min-height: 0 }
-  .intro { padding: 64px var(--edge) 32px; align-self: stretch }
-  .get { flex: 1 1 auto; justify-content: center }
-  .part { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .ways { grid-template-columns: minmax(0, 1fr) }
+:root {
+  --deep: #1c3a8c; --soft: #e9eef9; --gold: #f0bf3a; --edge: clamp(20px, 4.5vw, 72px);
+  --bs-body-font-family: "Alegreya Sans", system-ui, sans-serif; --bs-body-font-size: 1.25rem; --bs-body-line-height: 1.45;
+  --bs-body-color: #17142b; --bs-body-color-rgb: 23, 20, 43; --bs-secondary-rgb: 87, 83, 112; --bs-border-color: #cbd3e8;
+  --bs-link-color-rgb: 35, 71, 166; --bs-link-hover-color-rgb: 28, 58, 140;
 }
+h1, h2, h3 { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; line-height: 1.05; text-wrap: balance }
+h1 { font-size: clamp(56px, 7vw, 108px); color: var(--deep) }
+h2 { font-size: clamp(34px, 3.4vw, 50px); margin-bottom: .4em }
+h3 { font-size: 30px }
+.text-secondary { font-size: 1.06rem }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+
+.btn-primary { --bs-btn-bg: var(--deep); --bs-btn-border-color: var(--deep); --bs-btn-hover-bg: #2c50b0; --bs-btn-hover-border-color: #2c50b0; --bs-btn-active-bg: #2c50b0; --bs-btn-active-border-color: #2c50b0; --bs-btn-font-weight: 700; --bs-btn-font-size: 1.375rem; --bs-btn-padding-y: .8rem; --bs-btn-padding-x: 1.4rem }
+.btn small { font-size: 1.06rem; font-weight: 400; margin-left: .4rem; opacity: .8; white-space: nowrap }
+[data-on=mac] .gets [data-system=windows], [data-on=windows] .gets [data-system=mac] { order: 2; --bs-btn-bg: var(--soft); --bs-btn-border-color: var(--soft); --bs-btn-color: #17142b; --bs-btn-hover-bg: #d8e2f7; --bs-btn-hover-border-color: #d8e2f7; --bs-btn-hover-color: #17142b }
+@media (max-width: 991px) { .gets .btn { flex: 1 1 auto } }
+.phone { display: none }
+[data-on=phone] .phone { display: block }
+
+.intro { padding: 20px var(--edge) 32px }
+.lead { font-size: clamp(21px, 1.7vw, 25px); margin: .8em 0 1.2em; max-width: 27em }
+.wall { background: var(--deep); color: #fff }
+.faces { display: grid; grid-template-columns: repeat(5, 1fr) }
+.faces button { position: relative; padding: 0; border: 0; background: none }
+.faces img { display: block; width: 100%; height: auto }
+.faces button:hover img { filter: brightness(1.1) }
+.faces button[aria-pressed=true]::after, .faces button:focus-visible::after { content: ""; position: absolute; inset: 0; border: 5px solid var(--gold) }
+.faces button:focus-visible { outline: 0 }
+.faces button:focus-visible::after { border-color: #fff }
+.who { padding: 20px clamp(20px, 2.4vw, 36px) 24px; min-height: 9.4em }
+.who b { font-size: 1.55rem }
+#about { color: #c9d6f7; margin-left: .3em }
+#says { max-width: 34em }
+
+.parts { padding: clamp(56px, 8vw, 120px) var(--edge) clamp(36px, 5vw, 72px) }
+.parts section + section { margin-top: clamp(56px, 8vw, 120px) }
+.open { background: var(--soft); padding: clamp(56px, 7vw, 100px) var(--edge) }
+.open li { margin: .5em 0 }
+.open li::marker { font-weight: 700; color: var(--deep) }
+.ai { max-width: 780px; padding: clamp(56px, 7vw, 100px) var(--edge) }
+footer { background: #17142b; color: #c5c3d8; padding: 36px var(--edge); font-size: 1.06rem }
+footer a, footer a:hover { color: #fff }

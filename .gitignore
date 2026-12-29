@@ -4,6 +4,5 @@ obj/
 build/
 web/target/
 web/dist/
-site/dist/
 __pycache__/
 .DS_Store
