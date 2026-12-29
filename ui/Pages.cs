@@ -15,19 +15,20 @@ public partial class Main
     string sub = "chronicle"; bool lesser, moreAsked; Query query = new() { sort = Order.Highest, max = 80 }; int mostOf = -1; (int Total, List<int> Ids) found = (0, new());
 
     void Open(string kind, int id) { stack.Add((kind, id)); if (stack.Count > 40) stack.RemoveAt(0); Paint(); }
-    void Back() { stack.RemoveAt(stack.Count - 1); Paint(); }
-    void Turn(string t) { tab = t; stack.Clear(); map.Marked = -1; Paint(); }
+    void Back() { stack.RemoveAt(stack.Count - 1); if (L.Phone && stack.Count == 0 && view == View.Both) view = View.Map; Paint(); }
+    void Turn(string t) { view = View.Page; tab = t; stack.Clear(); map.Marked = -1; Paint(); }
 
     void Paint(bool keep = false)
     {
         int at = keep ? scroll.ScrollVertical : 0; Portrait.Plain = hand != null && !pictures; drawn = (Sim.month, G?.pending != null, G?.dead != null, Polish, G?.id ?? NONE); Head();
         var shown = TABS.Where(t => G != null || t.Id is "world" or "find").ToList(); if (shown.All(t => t.Id != tab)) tab = shown[0].Id;
         foreach (var c in tabs.GetChildren()) { tabs.RemoveChild(c); c.QueueFree(); }
+        if (L.Phone) { PhoneView(); tabs.AddChild(MapTab()); }
         foreach (var (id, name) in shown)
         {
-            var b = L.Button(name, () => Turn(id)); b.CustomMinimumSize = new Vector2(0, 38); bool here = stack.Count == 0 && tab == id;
+            var b = L.Button(name, () => Turn(id)); b.CustomMinimumSize = new Vector2(0, 38); bool here = stack.Count == 0 && tab == id && view == View.Page;
             L.Tint(b, here ? L.Deep : L.Paper, here ? L.DeepHover : L.Soft, here ? L.Paper : L.Ink); foreach (var s in new[] { "normal", "hover", "pressed" }) { var box = (StyleBoxFlat)b.GetThemeStylebox(s).Duplicate(); box.ContentMarginLeft = box.ContentMarginRight = 9; b.AddThemeStyleboxOverride(s, box); }
-            tabs.AddChild(b);
+            tabs.AddChild(b); if (L.Phone && here) ShowTab(b);
         }
         foreach (var c in page.GetChildren()) { page.RemoveChild(c); c.QueueFree(); }
         var body = L.Column(8); page.AddChild(body); void add(params Control?[] l) { foreach (var c in l) if (c != null) body.AddChild(c); }
@@ -36,7 +37,7 @@ public partial class Main
         {
             if (stack.Count > 0)
             {
-                var (kind, id) = stack[^1]; var back = L.Button(T("Back"), Back); back.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; add(back);
+                var (kind, id) = stack[^1]; var back = L.Button(T("Back"), Back); back.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; add(L.Phone ? PhoneBack(back, kind, id) : back);
                 if (kind == "model") ModelPage(add); else if (kind == "music") MusicCredits(add); else if (kind == "person") PersonPage(id, add); else if (kind == "sett") SettlementPage(id, add); else if (kind == "prov") ProvincePage(id, add); else if (kind == "faith") FaithPage(id, add); else if (kind == "make") MakePage(add); else if (kind == "office") OfficePage(id, add); else if (kind == "mirror") MirrorPage(add); else if (kind == "capital") CapitalPage(add); else if (kind == "crest") CrestPage(add); else if (kind == "works") WorksPage(id, add); else if (kind == "troops") TroopsPage(add); else if (kind == "battle") BattlePage(id, add); else if (kind == "war") WarPage(id, add); else RealmPage(id, add);
             }
             else if (G?.dead != null && tab is "life" or "deeds" && G?.dead != null) EndingPage(add);
@@ -48,7 +49,7 @@ public partial class Main
         }
         catch (Exception x) { GD.PushError(x.ToString()); add(L.Text(T("This page could not be written: ") + x.Message, L.Red)); }
         Portrait.Plain = false; if (hand != null && !pictures) return;
-        Fit(); map.Marked = stack.Count > 0 && stack[^1].Kind == "sett" ? stack[^1].Id : god.Visible && !godOne ? godAt : -1; map.Spots = SpotsShown(); map.QueueRedraw();
+        if (L.Phone) Overflow(body); Fit(); map.Marked = stack.Count > 0 && stack[^1].Kind == "sett" ? stack[^1].Id : god.Visible && !godOne ? godAt : -1; map.Spots = SpotsShown(); map.QueueRedraw();
         scroll.ScrollVertical = at; if (at > 0) Callable.From(() => scroll.ScrollVertical = at).CallDeferred();
     }
     delegate void Adder(params Control?[] c);
@@ -113,7 +114,7 @@ public partial class Main
             add(L.Panel(L.Deep, box, 14, 18), L.Gap(4));
         }
         OthersCard(add);
-        add(L.Grid(2, L.Bar(T("Health"), p.health, p.health < 35 ? L.Red : L.Good), L.Bar(T("Spirits"), p.mood), L.Bar(T("Strain"), G.strain, G.strain > 65 ? L.Red : null), L.Bar(T("Renown"), (p.rep + 100) / 2)));
+        add(L.Grid(L.Two, L.Bar(T("Health"), p.health, p.health < 35 ? L.Red : L.Good), L.Bar(T("Spirits"), p.mood), L.Bar(T("Strain"), G.strain, G.strain > 65 ? L.Red : null), L.Bar(T("Renown"), (p.rep + 100) / 2)));
         var tags = L.Flow(); void tag(bool on, Func<string> t, bool warn = false) { if (on) tags.AddChild(L.Tag(t(), warn)); }
         tag(p.ill != 0, () => T($"Sick with {ILL[p.ill]}"), true); tag(G.preg != null, () => T($"With child, month {G.preg!.m}")); tag(p.army > 0, () => T($"With the army of {RealmShort(p.army - 1)}"), true); tag(G.jail > 0, () => T($"In gaol, {G.jail} months left"), true);
         tag(G.favour >= 1, () => T($"Favour at court {Math.Round(G.favour)}")); tag(G.secrets > 0, () => G.secrets == 1 ? T("One secret") : T($"{G.secrets} secrets")); tag(G.spells > 0, () => T($"Magic {Math.Round(G.spells)}")); tag(RankName() != "", () => Cap(RankName()));
@@ -122,7 +123,7 @@ public partial class Main
         add(L.Flow(Fit(L.Faint(T("Home:"), 17)), Place(p.sett), Fit(L.Faint(Polish ? "·" : "in", 17)), Land(S(p.sett).prov), Fit(L.Faint(T("under the"), 17)), Crown(RealmOf(p))));
         var mirror = L.Button(T("Hair, clothes and headwear"), () => Open("mirror", 0)); mirror.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; add(mirror);
         add(BondageCard(), AgeOf(p) >= 5 ? CareerCard() : null, CourtCard(), EstateCard(), CultCard());
-        if (AgeOf(p) >= 5) add(L.Grid(2,
+        if (AgeOf(p) >= 5) add(L.Grid(L.Two,
             L.Labelled(T("Your days are spent on"), With(L.Choice(ROUTINES.Select(r => (r.Id, r.Name)), G.routine, v => { G.routine = v; Paint(true); }), ROUTINES.First(r => r.Id == G.routine).Why)),
             L.Labelled(T("You live"), L.Choice(LIVING.Select((l, k) => (k, l.Name)), G.living, v => { G.living = v; Paint(true); }))));
         if (G.ambition == null && body >= 12) add(L.Labelled(T("Choose an ambition"), L.Choice(AMBITIONS.Select(a => (a.Key, a.Value.Text)).Prepend(("", T("None yet"))), "", v => { G.ambition = v == "" ? null : v; Paint(true); })));
@@ -213,13 +214,13 @@ public partial class Main
     {
         int here = S(Me().sett).prov; var v = V(here); static Label cell(string t, Color? c = null, Font? f = null) { var l = L.Text(t, c, 17, f, false); l.HorizontalAlignment = HorizontalAlignment.Right; return l; } static Label head(string t) => cell(t, L.Mute);
         add(L.Title(T($"The market of {VNAME[here]}")), L.Faint(T("Prices follow harvests, workshops, roads and war. Buy where a thing is cheap and settle where it is dear. Prices are in pence for one load.")));
-        var g = L.Grid(6, L.Faint(T("Goods")), head(T("Price")), head(T("Usual")), head(T("Yours")), null); g.AddChild(new Control()); g.AddChild(new Control());
+        var g = L.Phone ? L.Grid(5, L.Faint(T("Goods")), head(T("Price")), head(T("Yours"))) : L.Grid(6, L.Faint(T("Goods")), head(T("Price")), head(T("Usual")), head(T("Yours"))); if (L.Phone) g.AddThemeConstantOverride("h_separation", 6); g.AddChild(new Control()); g.AddChild(new Control());
         for (int k = 0; k < 12; k++)
         {
-            int i = k; double pr = v.price[k], usual = BASE[k]; g.AddChild(L.Text(GOODS[k], null, 17, L.Medium, false)); g.AddChild(cell(pr < 20 ? Tenth(pr) : Number(pr), pr > usual * 1.5 ? L.Red : pr < usual * 0.75 ? L.Good : null, L.Bold)); g.AddChild(cell(Number(usual))); g.AddChild(cell(G.goods[k] > 0 ? Number(G.goods[k]) : ""));
+            int i = k; double pr = v.price[k], usual = BASE[k]; g.AddChild(L.Text(GOODS[k], null, 17, L.Medium, false)); g.AddChild(cell(pr < 20 ? Tenth(pr) : Number(pr), pr > usual * 1.5 ? L.Red : pr < usual * 0.75 ? L.Good : null, L.Bold)); if (!L.Phone) g.AddChild(cell(Number(usual))); g.AddChild(cell(G.goods[k] > 0 ? Number(G.goods[k]) : ""));
             g.AddChild(L.Button(T("Buy"), () => Haggle(i, true))); g.AddChild(L.Button(T("Sell"), () => Haggle(i, false), G.goods[k] > 0));
         }
-        var near = Sim.adj[here].Select(e => e.To).Distinct().Take(6).ToList(); var t = L.Grid(near.Count + 1, L.Faint(T("Goods"))); foreach (int q in near) { var b = L.Link(VNAME[q], () => Open("sett", V(q).town)); b.ClipText = true; b.Alignment = HorizontalAlignment.Right; b.TooltipText = VNAME[q]; t.AddChild(b); b.SizeFlagsHorizontal = SizeFlags.ExpandFill; }
+        var near = Sim.adj[here].Select(e => e.To).Distinct().Take(L.Phone ? 3 : 6).ToList(); var t = L.Grid(near.Count + 1, L.Faint(T("Goods"))); foreach (int q in near) { var b = L.Link(VNAME[q], () => Open("sett", V(q).town)); b.ClipText = true; b.Alignment = HorizontalAlignment.Right; b.TooltipText = VNAME[q]; t.AddChild(b); b.SizeFlagsHorizontal = SizeFlags.ExpandFill; }
         for (int k = 0; k < 12; k++) { t.AddChild(L.Text(GOODS[k], null, 17, null, false)); foreach (int q in near) t.AddChild(cell(Number(V(q).price[k]), V(q).price[k] > v.price[k] * 1.35 ? L.Good : null)); }
         add(g, L.Section(T("Prices next door")), t, L.Faint(T("Green means it sells there for much more than here.")));
     }
@@ -239,7 +240,7 @@ public partial class Main
         if (Holds(p) != "" && alive) head.AddChild(L.Text(T($"Holds {Holds(p)}"), null, 17, L.Medium)); if (known) head.AddChild(L.Text($"{NameOf(i)} {Feeling(G!.rel[i].v)} ({Math.Round(G.rel[i].v)})", G.rel[i].v < -10 ? L.Red : G.rel[i].v > 15 ? L.Good : L.Mute));
         add(L.Row(16, Portrait.Of(i, 108), head));
         var other = me ? null : Other(i); if (other != null) add(L.Tag(other == Sim.hands[0] ? T("A human plays this person") : T("An AI plays this person")), playing && alive ? SpeakLine(other) : null);
-        else if (alive && !me && hand == null && made && BodyAge(p) >= 6) add(Keep(Small(T("Let an AI play this person"), () => { picked = i; Open("model", 0); }), "never"));
+        else if (alive && !me && hand == null && !L.Phone && made && BodyAge(p) >= 6) add(Keep(Small(T("Let an AI play this person"), () => { picked = i; Open("model", 0); }), "never"));
         if (!playing && alive && other == null) { var b = L.Strong(T("Live this life"), () => { if (G != null) Leave(); Live(i); }); b.CustomMinimumSize = new Vector2(0, 48); add(b); }
         if (playing && !me) foreach (var a in PersonActions(i)) add(Line(a.t, a.d, Odd(a.o), () => Do(() => { var t = DoPerson(a.id, i); if (t != "" && G != null) Say(t, "act"); return t; }), G!.acts > 0 && G.pending == null));
         if (!me && alive) { bool on = followed.Any(f => f.id == i); var b = L.Button(on ? T("Stop following") : T("Follow this life"), () => { Tell(Follow(i)); Paint(true); }); b.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; add(b); }
@@ -252,7 +253,7 @@ public partial class Main
         var about = PortraitOf(i); if (about.Count > 0) add(L.Section(T($"Who {NameOf(i)} is")), Paragraphs(about));
         add(L.Section(alive ? T("The story so far") : T("The story")), Journal(StoryOf(i).Select(m => new Line { m = m.Month, t = m.Text }), false));
         add(L.Section(T("Circumstances")), Facts((T("Lives in"), Place(p.sett)), (T("Realm"), Crown(RealmOf(p))), (T("Faith"), Creed(p.faith)), (T("Born"), $"{DateOf(p.birth)}, {SNAME[p.home]}"), (T("Coin"), Coin(p.wealth)), (T("Soldiers in their pay"), (me ? HostMen() : Sim.Followers(i)?.men ?? 0) is > 0 and var pay ? Number(pay) : null), ("Land|fields", p.land >= 1 ? Coin(p.land) : null)));
-        add(L.Section(T("Character and abilities")), L.Grid(2, [.. Enumerable.Range(0, 12).Select(k => L.Bar(ATTR[k], p.Attr(k), nameWidth: 106)), L.Bar(T("Skill"), p.skill, L.Good, nameWidth: 106), L.Bar(T("Arms"), p.arms, L.Good, nameWidth: 106), L.Bar(T("Learning"), p.learn, L.Good, nameWidth: 106), L.Bar(T("Renown"), (p.rep + 100) / 2, L.Good, nameWidth: 106), L.Bar(T("Health"), p.health, L.Good, nameWidth: 106), L.Bar(T("Spirits"), p.mood, L.Good, nameWidth: 106)]));
+        add(L.Section(T("Character and abilities")), L.Grid(L.Two, [.. Enumerable.Range(0, 12).Select(k => L.Bar(ATTR[k], p.Attr(k), nameWidth: 106)), L.Bar(T("Skill"), p.skill, L.Good, nameWidth: 106), L.Bar(T("Arms"), p.arms, L.Good, nameWidth: 106), L.Bar(T("Learning"), p.learn, L.Good, nameWidth: 106), L.Bar(T("Renown"), (p.rep + 100) / 2, L.Good, nameWidth: 106), L.Bar(T("Health"), p.health, L.Good, nameWidth: 106), L.Bar(T("Spirits"), p.mood, L.Good, nameWidth: 106)]));
         add(L.Section(T("Family and ties")), Row(p.mother, "mother"), Row(p.father, "father"), Row(p.spouse, p.Has(FEMALE) ? "husband" : "wife"));
         foreach (int c in Children(i).Take(20)) add(Row(c, P(c).Has(FEMALE) ? "daughter" : "son")); foreach (int c in Siblings(i).Take(16)) add(Row(c, P(c).Has(FEMALE) ? "sister" : "brother"));
         add(Row(p.friend, "friend"), Row(p.rival, "rival"), me || !playing ? Row(p.lover, "beloved") : null);
@@ -281,7 +282,7 @@ public partial class Main
         var r = R(k); if (!r.alive) { add(L.Title(RealmName(k)), L.Text(T("This realm is no more."))); return; }
         bool mine = Living && Me().title == 3 && Me().tid == k; var lands = Sim.provs.Where(v => v.realm == k).OrderByDescending(v => v.pop).ToList(); void order(string id, double x = 0, int aim = NONE) => Do(() => { var t = RealmAct(id, x, aim); if (t != "" && G != null) Say(t, "act"); return t; });
         add(L.Title(RealmName(k)), L.Text(T($"{Number(r.pop)} people in {lands.Count} {(lands.Count == 1 ? "province" : "provinces")}, ruled from {VNAME[r.capital]} since {YearOf(r.founded)}."), null, 18), Row(r.ruler, "ruler"), Alive(r.ruler) && !Sim.Elective(k) ? Row(Sim.Heir(r.ruler, r.law), T("next in line")) : null);
-        add(L.Grid(2, L.Bar(T("Stability"), r.stability * 100), L.Bar(T("Legitimacy"), r.legit * 100)), Facts((T("Succession"), Cap(LAW[r.law])), (T("Faith"), Creed(r.faith)), ("People|folk", CULTURES[r.culture].Name), (T("Treasury"), r.treasury < 0 ? T("In debt") : Coin(r.treasury)), (T("Tax"), L.Percent(r.tax)), (T("Under arms"), Polish ? $"{Number(MenOf(r.id))} z {Number(r.manpower)}" : $"{Number(MenOf(r.id))} of {Number(r.manpower)}")));
+        add(L.Grid(L.Two, L.Bar(T("Stability"), r.stability * 100), L.Bar(T("Legitimacy"), r.legit * 100)), Facts((T("Succession"), Cap(LAW[r.law])), (T("Faith"), Creed(r.faith)), ("People|folk", CULTURES[r.culture].Name), (T("Treasury"), r.treasury < 0 ? T("In debt") : Coin(r.treasury)), (T("Tax"), L.Percent(r.tax)), (T("Under arms"), Polish ? $"{Number(MenOf(r.id))} z {Number(r.manpower)}" : $"{Number(MenOf(r.id))} of {Number(r.manpower)}")));
         if (mine) add(L.Section(T("You rule")), L.Grid(2,
                 L.Labelled(T("Tax on every hundred"), L.Choice(Enumerable.Range(0, 16).Select(x => (x * 2, $"{x * 2}")), (int)Math.Round(r.tax * 50) * 2, x => order("tax", x / 100.0))), L.Labelled(T("Other faiths"), L.Choice([(15, T("Persecute them")), (50, T("Suffer them")), (90, T("Welcome them"))], r.tol <= 35 ? 15 : r.tol <= 65 ? 50 : 90, x => order("tol", x))),
                 L.Labelled(T("Succession"), L.Choice(LAW.Select((l, n) => (n, Cap(l))), r.law, x => order("law", x))), L.Labelled(T("Serfdom"), L.Choice([(60, T("Uphold it")), (25, T("Loosen it")), (0, T("Abolish it"))], r.serf > 35 ? 60 : r.serf > 10 ? 25 : 0, x => order("serf", x)))), L.Gap(2),
@@ -292,7 +293,7 @@ public partial class Main
         {
             bool war = AtWarWith(k, o.id), ally = AlliedWith(k, o.id); int op = r.opin[o.id], id = o.id; var state = L.Text(war ? T($"at war, {Number(MenOf(o.id))} men") : ally ? "ally" : r.truce[o.id] > Sim.month ? "truce" : op < -40 ? "hostile" : op > 15 ? "friendly" : "wary", war ? L.Red : ally ? L.Good : L.Mute, 16);
             Control end = !mine ? End(op.ToString()) : war ? L.Button(T("Peace"), () => order("peace", id)) : L.Row(5, L.Button(T("War"), () => Attack(id, order)), ally ? null : L.Button(T("Ally"), () => order("ally", id)), L.Button(T("Gift"), () => order("envoy", id))); end.SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
-            add(L.Row(8, L.Column(-3, Crown(o.id), state), end));
+            add(L.Phone && mine ? L.Column(4, L.Column(-3, Crown(o.id), state), end, L.Gap(6)) : L.Row(8, L.Column(-3, Crown(o.id), state), end)); if (L.Phone && mine) end.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
         }
         add(L.Section(T("Provinces"))); var g = L.Grid(3); foreach (var v in lands) { g.AddChild(Land(v.id)); g.AddChild(L.Text(v.occup < 255 ? "occupied" : "", L.Red)); g.AddChild(L.Text(Number(v.pop))); } add(g);
     }
@@ -309,6 +310,7 @@ public partial class Main
         switch (sub)
         {
             case "realms":
+                if (L.Phone) { foreach (var r in Sim.realms.Where(r => r.alive).OrderByDescending(r => r.pop)) add(L.Column(-2, Crown(r.id), L.Text((r.war != 0 ? T("At war. ") : "") + (Alive(r.ruler) ? Titled(r.ruler) : T("No ruler")), r.war != 0 ? L.Red : L.Mute, 15), L.Faint(T($"People: {Number(r.pop)}. Lands: {r.provs}. Under arms: {Number(MenOf(r.id))}."), 15), L.Gap(6))); break; }
                 var g = L.Grid(4, L.Faint(T("Realm")), L.Faint("People|many"), L.Faint(T("Lands")), L.Faint(T("Under arms"))); foreach (var r in Sim.realms.Where(r => r.alive).OrderByDescending(r => r.pop)) { var c = L.Column(-3, Crown(r.id), L.Text((r.war != 0 ? T("At war. ") : "") + (Alive(r.ruler) ? Titled(r.ruler) : T("No ruler")), r.war != 0 ? L.Red : L.Mute, 15)); g.AddChild(c); c.SizeFlagsStretchRatio = 3; g.AddChild(L.Text(Number(r.pop))); g.AddChild(L.Text(r.provs.ToString())); g.AddChild(L.Text(Number(MenOf(r.id)))); } add(g); break;
             case "wars":
                 var wars = Sim.wars.Where(w => w != null && w.active).ToList(); if (wars.Count == 0) add(L.Text(T("The world is at peace, for the moment.")));

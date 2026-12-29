@@ -136,9 +136,9 @@ public partial class Main
     readonly PanelContainer god = new() { Visible = false }; readonly ScrollContainer godRoll = new() { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
     bool godOne; int godAct = 1, godScope = 1, godForce = 2, godX = 1, godIll = 1, godWho = NONE, godAt = NONE, godCoin = 1000, godMen = 100; string godTroop = "foot", godName = "";
     void MakeGod() { god.AddThemeStyleboxOverride("panel", L.Box(L.Paper, 14, 0, 0, L.Gold)); god.AddChild(godRoll); AddChild(god); }
-    void FitGod() { float w = 370, h = Math.Min(Size.Y - BarHeight - 84, 700); god.Position = new Vector2(12, BarHeight + 12); godRoll.CustomMinimumSize = new Vector2(w, h); god.Size = new Vector2(w, h); }
+    void FitGod() { if (L.Phone) { Seat(god, Sheet); godRoll.CustomMinimumSize = Vector2.Zero; return; } float w = 370, h = Math.Min(Size.Y - BarHeight - 84, 700); god.Position = new Vector2(12, BarHeight + 12); godRoll.CustomMinimumSize = new Vector2(w, h); god.Size = new Vector2(w, h); }
     /// <summary>Open the window, on one person if `who` is given.</summary>
-    void PlayGod(int who = NONE) { god.Visible = true; if (who != NONE) { godOne = true; godWho = who; godName = ""; } GodPaint(); }
+    void PlayGod(int who = NONE) { god.Visible = true; if (L.Phone) view = View.Map; if (who != NONE) { godOne = true; godWho = who; godName = ""; } GodPaint(); }
     void CloseGod() { god.Visible = false; map.Marked = -1; Paint(true); }
     /// <summary>The map was pressed while the god window is open: that is where the hand comes down. False when the window does not ask for a place.</summary>
     bool GodPoint(int sett, int prov) { if (!god.Visible || godOne) return false; if (sett != NONE) { godAt = sett; if (godScope > 1) godScope = 1; } else godAt = V(prov).town; GodPaint(); return true; }

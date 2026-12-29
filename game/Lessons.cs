@@ -15,7 +15,7 @@ public static partial class Game
     [
         new("life", "This is you", () => T($"You are {NameOf(G.id)}, {AgeOf(Me())}, of {SNAME[Me().sett]}. You were not made for this lesson: {NameOf(G.id)} was born here, has a family here, and would have gone on without you. The bars on the Life page show how you are. Health at nothing means death. Spirits, strain and renown change what you can manage."),
             "Press your name at the top of the window and read who you are.", () => Noted("me")),
-        new("life", "Time goes by the month", () => T("Nothing moves until you say so. Month, at the top, lets one month pass for you and for everyone alive. Season and Year let more pass, and stop by themselves when something needs you. Your journal, at the bottom of the Life page, keeps what happened."),
+        new("life", "Time goes by the month", () => T(OnPhone ? "Nothing moves until you say so. Month, below the page, lets one month pass for you and for everyone alive. Season and Year let more pass, and stop by themselves when something needs you. Your journal, at the bottom of the Life page, keeps what happened." : "Nothing moves until you say so. Month, at the top, lets one month pass for you and for everyone alive. Season and Year let more pass, and stop by themselves when something needs you. Your journal, at the bottom of the Life page, keeps what happened."),
             "Press Month.", () => Month() > G.flags["l.month"]),
         new("life", "Things happen, and you choose", () => T("Now and then something happens that only you can answer. The number at the right of an answer is its chance of success. It comes from your abilities, skills, renown and health, and the words below the answer say which of them count. Answers without a number always work, but they may cost you something."),
             "Something lies in the road. Choose an answer.", () => G.pending == null),
@@ -29,7 +29,7 @@ public static partial class Game
             "Open “Take up a trade” and look. You can close the list without choosing.", () => Noted("trade")),
         new("market", "Buying, selling and leagues", () => T("Prices follow what a place grows, makes and lacks, so the same sack is dear in one town and cheap in the next. The Trade page shows where. Distances are in leagues. One league is about an hour on foot, so ten leagues are a long day. The farther a place is, the more it costs to carry goods or to move there, and the more can happen on the road."),
             "Look at the Trade page.", () => Noted("market")),
-        new("life", "The map, and moving", () => T("Every dot on the map is a real place, with its own work, walls, rats and gossip. Drag to look around and use the wheel to come closer. Open a place to see who lives there and what it needs. “Move here” takes you there, and the move takes the whole month. Towns pay better, and are sick more often."),
+        new("life", "The map, and moving", () => T(OnPhone ? "Every dot on the map is a real place, with its own work, walls, rats and gossip. Open the Map tab, drag to look around, and use two fingers to come closer. Press a place to see who lives there and what it needs. “Move here” takes you there, and the move takes the whole month. Towns pay better, and are sick more often." : "Every dot on the map is a real place, with its own work, walls, rats and gossip. Drag to look around and use the wheel to come closer. Open a place to see who lives there and what it needs. “Move here” takes you there, and the move takes the whole month. Towns pay better, and are sick more often."),
             "Press any place on the map.", () => Noted("sett")),
         new("life", "Staying alive", () => T("Strain comes from hard work, grief and worry, and too much of it makes you ill. Rest, company and a quiet month bring it down. Plague, hunger and war come to whole towns, and a careful person hears of them in time: leave, shut the door, or buy grain before it is dear. You can also borrow, but a debt has a day, and the lender remembers it."), "", null),
         new("tree", "Love, children, and who comes after you", () => T("“Look for a match” under Deeds shows people who might marry you. Get to know them first and the chance grows. Children come of themselves, grow up, and take after both of you. When you die, you go on as one of them, or as a grandchild, niece, nephew, brother or sister, with what you left behind. So a life is short, but a family can be long."),
@@ -39,6 +39,8 @@ public static partial class Game
     /// <summary>The lesson being told, from 1, or 0 for none.</summary>
     public static int LessonNow => G == null || G.dead != null ? 0 : (int)G.flags["lesson"];
     static bool Noted(string what) => G.flags["l." + what] != 0;
+    /// <summary>On a phone things stand elsewhere, and there is no wheel.</summary>
+    public static bool OnPhone;
     /// <summary>The window tells what the player has looked at.</summary>
     public static void Note(string what) { if (LessonNow > 0) G.flags["l." + what] = 1; }
     /// <summary>Go to a lesson; past the last one, or at 0, the lessons are over.</summary>

@@ -1320,7 +1320,7 @@ Go on	Graj dalej
 Agility and nerve	Zręczność i zimna krew
 Eleven cups, two plates and a jewelled hand that gives you bad dreams.	Jedenaście kielichów, dwa talerze i wysadzana klejnotami dłoń, po której masz złe sny.
 robbing an abbey	obrabowanie opactwa
-Turn back	Zawróć
+Turn back	Obróć z powrotem
 Your partner calls you a name, and turns back too, faster.	Słyszysz niemiłe słowo, a potem twój wspólnik też zawraca, tylko szybciej.
 Selling it	Sprzedaż
 The gold is too well known to sell. {0} wants to melt it. The buyer wants it whole, tomorrow, at the old mill.	To złoto jest zbyt znane, żeby je sprzedać. {0} chce je przetopić. Kupiec chce je w całości, jutro, w starym młynie.
@@ -4838,6 +4838,20 @@ by {0}. Licence: {1}	{0}. Licencja: {1}
 The recordings were made equally loud for the game. Nothing else was changed.	Nagrania mają na potrzeby gry wyrównaną głośność. Nic innego nie zostało zmienione.
 Where it comes from	Źródło
 The licence	Licencja
+Map	Mapa
+Whole page	Cała strona
+Show on the map	Pokaż na mapie
+Turn the map	Obróć mapę
+Press back once more to leave. Your life will be saved.	Naciśnij wstecz jeszcze raz, żeby wyjść. Twoje życie zostanie zapisane.
+About 60,000, the quickest	Około 60 000, najszybciej
+About 150,000	Około 150 000
+About 400,000, for strong phones	Około 400 000, na mocne telefony
+About 1,000,000, and long waits	Około 1 000 000, z długim czekaniem
+The phone ran out of memory. Choose a smaller number of people.	W telefonie zabrakło pamięci. Wybierz mniejszą liczbę ludzi.
+People: {0}. Lands: {1}. Under arms: {2}.	Ludzi: {0}. Ziem: {1}. Pod bronią: {2}.
+One finger moves the map, two bring it closer. Turn the phone on its side to see more of it. The back button takes you back. The game saves itself every few minutes, and whenever you leave it.	Jednym palcem przesuwasz mapę, dwoma ją przybliżasz. Obróć telefon na bok, żeby zobaczyć jej więcej. Przycisk „Wstecz” cofa. Gra zapisuje się sama co kilka minut i zawsze, gdy z niej wychodzisz.
+Nothing moves until you say so. Month, below the page, lets one month pass for you and for everyone alive. Season and Year let more pass, and stop by themselves when something needs you. Your journal, at the bottom of the Life page, keeps what happened.	Nic się nie dzieje, dopóki nie zdecydujesz. Przycisk „Miesiąc” pod stroną przesuwa czas o miesiąc dla ciebie i dla wszystkich żyjących. „Kwartał” i „Rok” przesuwają go dalej i same się zatrzymują, gdy trzeba twojej decyzji. Dziennik na dole strony Życie zapisuje, co się wydarzyło.
+Every dot on the map is a real place, with its own work, walls, rats and gossip. Open the Map tab, drag to look around, and use two fingers to come closer. Press a place to see who lives there and what it needs. “Move here” takes you there, and the move takes the whole month. Towns pay better, and are sick more often.	Każda kropka na mapie to prawdziwe miejsce, z własną pracą, murami, szczurami i plotkami. Otwórz zakładkę Mapa, przesuwaj palcem, żeby się rozejrzeć, i przybliżaj dwoma palcami. Naciśnij miejsce, żeby zobaczyć, kto tam mieszka i czego tam trzeba. Przycisk „Przeprowadź się tu” zabiera cię na miejsce, a przeprowadzka zajmuje cały miesiąc. W miastach zarabia się lepiej, ale częściej się choruje.
 {N} lives in one room with an earth floor, a hearth in the middle and no chimney.	{N} mieszka w jednej izbie z klepiskiem, z paleniskiem pośrodku i bez komina.
 {N} shares a longhouse with two cows, who keep the far end warm.	{N} dzieli długi dom z dwiema krowami, które grzeją jego drugi koniec.
 {N} lives in a hut of split logs at the edge of the trees. The door does not quite shut.	{N} mieszka w chacie z łupanych bali na skraju lasu. Drzwi nie całkiem się domykają.

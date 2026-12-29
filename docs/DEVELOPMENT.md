@@ -94,6 +94,16 @@ Godot's own signer, on Linux, writes a signature that new versions of macOS refu
 
 `tools/export-windows.sh` makes `build/A Million Lives for Windows.zip`, also on Linux, after the same `tools/setup.sh --export`. It is not signed.
 
+## The Android app
+
+`tools/export-android.sh` makes `build/A Million Lives.apk`. It needs Godot 4.8 (.NET) with the Android files of its export templates, which `tools/setup.sh --export` does not fetch, the .NET SDK 10, a JDK 17 or newer, and the Android SDK with `platform-tools`, `cmdline-tools;latest`, `build-tools;36.1.0` and `platforms;android-36`. The paths of the last two go into Godot's Editor Settings, under Export > Android. The key is given in three variables:
+
+```bash
+export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/path/to/million-lives.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=millionlives GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=...
+```
+
+Releases on GitHub do not hold it: its key is not there. Raise `version/code` in `export_presets.cfg` for every new version. Everything that differs on a phone hangs on `Look.Phone` and is mostly in `ui/Phone.cs`. To see it on a computer, set `LIVES_PHONE=2`, or run `tools/dev/tour.sh phone 7 9000 pl`, which also tries touches and says which page is too wide. The processor paints the land there, as on the Mac. The app asks for no permissions, not even the internet, so playing together with AI is left out.
+
 ## Releases
 
 A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests, the website or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
