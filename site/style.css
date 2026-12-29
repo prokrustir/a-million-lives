@@ -1,0 +1,49 @@
+/* What Bootstrap does not know: the colours and typefaces of the game (ui/Look.cs), and the wall of faces. */
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/GrenzeGotisch.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/AlegreyaSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/AlegreyaSans-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap }
+:root {
+  --deep: #1c3a8c; --soft: #e9eef9; --gold: #f0bf3a; --edge: clamp(20px, 4.5vw, 72px);
+  --bs-body-font-family: "Alegreya Sans", system-ui, sans-serif; --bs-body-font-size: 1.25rem; --bs-body-line-height: 1.45;
+  --bs-body-color: #17142b; --bs-body-color-rgb: 23, 20, 43; --bs-secondary-rgb: 87, 83, 112; --bs-border-color: #cbd3e8;
+  --bs-link-color-rgb: 35, 71, 166; --bs-link-hover-color-rgb: 28, 58, 140;
+}
+h1, h2, h3 { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; line-height: 1.05; text-wrap: balance }
+h1 { font-size: clamp(56px, 7vw, 108px); color: var(--deep) }
+h2 { font-size: clamp(34px, 3.4vw, 50px); margin-bottom: .4em }
+h3 { font-size: 30px }
+.text-secondary { font-size: 1.06rem }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+
+.btn-primary { --bs-btn-bg: var(--deep); --bs-btn-border-color: var(--deep); --bs-btn-hover-bg: #2c50b0; --bs-btn-hover-border-color: #2c50b0; --bs-btn-active-bg: #2c50b0; --bs-btn-active-border-color: #2c50b0; --bs-btn-font-weight: 700; --bs-btn-font-size: 1.375rem; --bs-btn-padding-y: .8rem; --bs-btn-padding-x: 1.2rem }
+.btn small { font-size: 1.06rem; font-weight: 400; margin-left: .4rem; opacity: .8; white-space: nowrap }
+[data-on=mac] .gets [data-system=windows], [data-on=windows] .gets [data-system=mac] { order: 2; --bs-btn-bg: var(--soft); --bs-btn-border-color: var(--soft); --bs-btn-color: #17142b; --bs-btn-hover-bg: #d8e2f7; --bs-btn-hover-border-color: #d8e2f7; --bs-btn-hover-color: #17142b }
+/* side by side where they fit, otherwise one under the other and equally wide */
+.gets { max-width: 600px }
+.gets .btn { flex: 1 1 auto }
+.phone { display: none }
+[data-on=phone] .phone { display: block }
+
+.intro { padding: 20px var(--edge) 32px }
+.lead { font-size: clamp(21px, 1.7vw, 25px); margin: .8em 0 1.2em; max-width: 27em }
+.wall { background: var(--deep); color: #fff }
+.faces { display: grid; grid-template-columns: repeat(5, 1fr) }
+.faces button { position: relative; padding: 0; border: 0; background: none }
+.faces img { display: block; width: 100%; height: auto }
+.faces button:hover img { filter: brightness(1.1) }
+.faces button[aria-pressed=true]::after, .faces button:focus-visible::after { content: ""; position: absolute; inset: 0; border: 5px solid var(--gold) }
+.faces button:focus-visible { outline: 0 }
+.faces button:focus-visible::after { border-color: #fff }
+.who { padding: 20px clamp(20px, 2.4vw, 36px) 24px; min-height: 9.4em }
+.who b { font-size: 1.55rem }
+#about { color: #c9d6f7; margin-left: .3em }
+#says { max-width: 34em }
+
+.parts { padding: clamp(56px, 8vw, 120px) var(--edge) clamp(36px, 5vw, 72px) }
+.parts section + section { margin-top: clamp(56px, 8vw, 120px) }
+.open { background: var(--soft); padding: clamp(56px, 7vw, 100px) var(--edge) }
+.open li { margin: .5em 0 }
+.open li::marker { font-weight: 700; color: var(--deep) }
+.ai { max-width: 780px; padding: clamp(56px, 7vw, 100px) var(--edge) }
+footer { background: #17142b; color: #c5c3d8; padding: 36px var(--edge); font-size: 1.06rem }
+footer a, footer a:hover { color: #fff }

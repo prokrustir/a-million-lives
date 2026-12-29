@@ -1,10 +1,11 @@
 # After every merge that changes the game: builds the apps, starts each on its own system, and publishes them as the next version.
+# The files have the same names in every release: the website links to releases/latest/download/NAME.
 # A pull request that touches the build runs all of it but the publishing. The first two numbers of the version stand in export_presets.cfg.
 name: release
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
+    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
   pull_request:
     paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh']
   workflow_dispatch:
@@ -63,7 +64,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
-      FILE: A-Million-Lives-${{ needs.build.outputs.version }}-${{ matrix.system }}.zip
+      FILE: A-Million-Lives-${{ matrix.system }}.zip
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -127,3 +128,12 @@ jobs:
           **Windows** (64-bit): unpack the whole `windows` file and start `A Million Lives.exe` in its folder. If Windows warns about an unknown publisher, press **More info**, then **Run anyway**.
           X
           gh release create "v$VERSION" A-Million-Lives-*.zip --target "$GITHUB_SHA" --title "A Million Lives $VERSION" --notes-file notes.md --generate-notes
+      - name: Do the links of the website lead to this release?
+        run: |
+          for s in mac windows; do
+            for try in 1 2 3 4 5 6; do
+              to=$(curl -sI "https://github.com/$GH_REPO/releases/latest/download/A-Million-Lives-$s.zip" | tr -d '\r' | sed -n 's/^location: //Ip'); echo "$to"
+              if [[ $to == */releases/download/v$VERSION/* ]] && curl -fsSIL -o /dev/null "$to"; then continue 2; fi; sleep 5
+            done
+            echo "::error::The link for $s does not lead to v$VERSION"; exit 1
+          done

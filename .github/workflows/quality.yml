@@ -12,7 +12,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Has only the website changed? Then there is nothing to measure.
+        id: what
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: echo "site=$(tools/only-site.sh $BASE)" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        if: steps.what.outputs.site != 'true'
         with:
           dotnet-version: 10.0.4xx # another SDK may count differently: after a change here, write the baseline anew
       - run: python3 tools/quality.py
+        if: steps.what.outputs.site != 'true'

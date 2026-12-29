@@ -96,9 +96,17 @@ Godot's own signer, on Linux, writes a signature that new versions of macOS refu
 
 ## Releases
 
-A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
+A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests, the website or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
 
 A pull request that touches the build runs everything but the publishing; its apps and pictures are kept with the run, under Artifacts.
+
+## The website
+
+`site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. A branch that changes nothing else does not try the game on GitHub (`tools/only-site.sh`). It is hosted outside GitHub: copy the folder to the web server when it changes.
+
+The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip` and `-windows.zip`, which GitHub sends on to the newest release. So a release needs no new page, but its files must keep these names; `release.yml` checks both links after publishing.
+
+`faces/` was drawn once by `web/web/portrait.js`, and what is said of the people is from `data/details.txt` and its Polish. The pictures are from the tours `all` and `lands`, with seed 7 and 150,000 people; take them again when the game looks different. The typefaces are those of the game, cut to Latin letters with `pyftsubset`.
 
 ## The browser version
 

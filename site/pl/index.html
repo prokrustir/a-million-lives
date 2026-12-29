@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milion żyć</title>
+  <meta name="description" content="Średniowieczny świat, w którym żyje około miliona ludzi. Gra na Maca i Windows. Wybierz kogokolwiek i przeżyj jego życie.">
+  <link rel="canonical" href="https://million-lives.eu/pl/">
+  <link rel="alternate" hreflang="en" href="https://million-lives.eu/">
+  <link rel="alternate" hreflang="pl" href="https://million-lives.eu/pl/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Milion żyć">
+  <meta property="og:description" content="Średniowieczny świat, w którym żyje około miliona ludzi. Gra na Maca i Windows. Wybierz kogokolwiek i przeżyj jego życie.">
+  <meta property="og:url" content="https://million-lives.eu/pl/">
+  <meta property="og:image" content="https://million-lives.eu/pictures/card-pl.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1c3a8c">
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="stylesheet" href="../bootstrap.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../page.js" defer></script>
+</head>
+<body>
+
+<header class="container-fluid p-0">
+  <div class="row g-0 flex-row-reverse">
+
+    <div class="col-lg-6 intro d-flex flex-column">
+      <a class="align-self-end fw-bold py-2" href="../" hreflang="en" lang="en">English</a>
+      <div class="my-auto">
+        <h1>Milion żyć</h1>
+        <p class="lead">Średniowieczny świat, w którym żyje około miliona ludzi. Każdy rodzi się, pracuje, kocha, kłóci się i umiera po swojemu. Wybierz kogokolwiek i przeżyj jego życie.</p>
+        <!-- these addresses always lead to the newest release -->
+        <div class="gets d-flex flex-wrap gap-2 mb-3">
+          <a class="btn btn-primary btn-lg" data-system="mac" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-mac.zip">Pobierz na Maca <small>~150 MB</small></a>
+          <a class="btn btn-primary btn-lg" data-system="windows" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-windows.zip">Pobierz na Windows <small>~100 MB</small></a>
+        </div>
+        <p class="phone fw-bold mb-1">Gra działa na komputerze, nie na telefonie.</p>
+        <p class="text-secondary mb-1">Za darmo, po polsku i po angielsku, działa bez internetu.</p>
+        <p><a href="#open">Jak otworzyć ją pierwszy raz</a></p>
+      </div>
+    </div>
+
+    <div class="col-lg-6 wall">
+      <div class="faces" role="group" aria-label="Wybierz twarz">
+        <button type="button" aria-pressed="true" data-name="Rusana Staritsa" data-about="lat 48, akuszerka" data-says="Wzywają ją o każdej porze. Pół miasta wzięło pierwszy oddech w tych rękach. Ma śmiech, od którego konie podnoszą głowy. W nocy liczy dzieci, a potem liczy je jeszcze raz."><img src="../faces/rusana.svg" width="80" height="80" alt="Rusana Staritsa, lat 48, akuszerka"></button>
+        <button type="button" aria-pressed="false" data-name="Mieszko z Karadala" data-about="lat 44, pasterz" data-says="Przechodzi jedenaście mil dziennie w tempie owiec. Uważa, że nikt inny nie umie zrobić porządnego sera owczego. Je jabłka w całości, z ogryzkiem."><img src="../faces/mieszko.svg" width="80" height="80" alt="Mieszko z Karadala, lat 44, pasterz"></button>
+        <button type="button" aria-pressed="false" data-name="Fernan de Albamora" data-about="lat 33, król" data-says="Podpisuje, słucha, odmawia i nigdy nie jest w pokoju sam. Raz zapłacił miesięczną pensję służącej za jedną pomarańczę. Boi się kielichów, które nalał ktoś inny."><img src="../faces/fernan.svg" width="80" height="80" alt="Fernan de Albamora, lat 33, król"></button>
+        <button type="button" aria-pressed="false" data-name="Ghorza" data-about="lat 29, garbarka" data-says="Stoi po kolana w dołach garbarskich. Ludzie przechodzą na drugą stronę, ale życzliwie. Ludzie proszą, żeby przytrzymała drabinę. Chce, żeby ktoś kiedyś tęsknił."><img src="../faces/ghorza.svg" width="80" height="80" alt="Ghorza, lat 29, garbarka"></button>
+        <button type="button" aria-pressed="false" data-name="Layla bint Rahim" data-about="lat 23, złodziejka" data-says="W dzień obserwuje drzwi, a w nocy przez nie przechodzi. Nigdy nie siada plecami do drzwi. Mówią, że po podaniu ręki trzeba policzyć palce."><img src="../faces/layla.svg" width="80" height="80" alt="Layla bint Rahim, lat 23, złodziejka"></button>
+        <button type="button" aria-pressed="false" data-name="Lorthas" data-about="lat 38, myśliwy" data-says="Lorthas mieszka na podeście wśród drzew i swój dobytek wiesza na gałęziach. Trzyma żołądź z drzewa, które sadził i dobrze to pamięta. Je bardzo mało, bardzo powoli i patrzy na ciebie, kiedy jesz."><img src="../faces/lorthas.svg" width="80" height="80" alt="Lorthas, lat 38, myśliwy"></button>
+        <button type="button" aria-pressed="false" data-name="Hanar z Silbergate" data-about="lat 57, stolarz" data-says="Umie powiedzieć, z którego drzewa jest dany stół. Zbiera każdy znaleziony gwóźdź. Trzy razy złamał to samo krzesło."><img src="../faces/hanar.svg" width="80" height="80" alt="Hanar z Silbergate, lat 57, stolarz"></button>
+        <button type="button" aria-pressed="false" data-name="Isolde Holzmeier" data-about="lat 30, rycerka" data-says="Ćwiczy co rano dwie godziny w czterdziestu funtach żelaza. Pierwsza wchodzi przez każde drzwi, także te prywatne. Bardziej niż wszystkiego, co ma zęby, boi się głodu."><img src="../faces/isolde.svg" width="80" height="80" alt="Isolde Holzmeier, lat 30, rycerka"></button>
+        <button type="button" aria-pressed="false" data-name="Tomko" data-about="lat 8, dziecko" data-says="Ma strupy na obu kolanach, każdy na innym etapie. Zamierza mieszkać na drzewie i nigdy się nie myć. Wierzy, że grzmot to ktoś, kto przesuwa meble."><img src="../faces/tomko.svg" width="80" height="80" alt="Tomko, lat 8, dziecko"></button>
+        <button type="button" aria-pressed="false" data-name="Xene z Hierokastron" data-about="lat 46, handlarka wełną" data-says="Zna cenę wełny w pięciu miastach i podaje ci niewłaściwą. Przed zapłatą ogląda monety z obu stron. Nosi jedną rękawiczkę, a drugą trzyma w dłoni."><img src="../faces/xene.svg" width="80" height="80" alt="Xene z Hierokastron, lat 46, handlarka wełną"></button>
+        <button type="button" aria-pressed="false" data-name="Rudolf Holzmeier" data-about="lat 61, biskup" data-says="Rudolf mieszka obok dzwonnicy i umie już mówić w przerwach. Poranki poświęca duszom, a popołudnia dzierżawom. Ludzie mówią, że kazania są krótkie, i jest to pochwała."><img src="../faces/rudolf.svg" width="80" height="80" alt="Rudolf Holzmeier, lat 61, biskup"></button>
+        <button type="button" aria-pressed="false" data-name="Poppy Thistlekettle" data-about="lat 36, piekarka" data-says="Poppy mieszka w przytulnej norze z widokiem na sad i ze zbyt wieloma poduszkami. Wie, co kto ma dziś na kolację. Otwiera pudełka."><img src="../faces/poppy.svg" width="80" height="80" alt="Poppy Thistlekettle, lat 36, piekarka"></button>
+        <button type="button" aria-pressed="false" data-name="Yusuf al-Bahri" data-about="lat 35, żeglarz" data-says="Nie umie pływać. To by tylko wszystko przedłużyło. Ma na szczęście wytatuowane imię kobiety. To imię łodzi. Trzyma papuzie pióro i opowiada, że to po walce."><img src="../faces/yusuf.svg" width="80" height="80" alt="Yusuf al-Bahri, lat 35, żeglarz"></button>
+        <button type="button" aria-pressed="false" data-name="Dobrawa" data-about="lat 74, dawniej tkaczka" data-says="Zasypia w towarzystwie i odpowiada na pytania, nie budząc się. Trzyma na półce parę dziecięcych bucików i nikt nie pyta. Nie boi się już prawie niczego oprócz schodów."><img src="../faces/dobrawa.svg" width="80" height="80" alt="Dobrawa, lat 74, dawniej tkaczka"></button>
+        <button type="button" aria-pressed="false" data-name="Krull" data-about="lat 41, żołnierz" data-says="Głos jest niższy, niż ludzie się spodziewają. Nuci, kiedy się złości. Ludzie wiedzą, że trzeba wtedy wyjść. Ma małe lusterko, zawsze odwrócone do ściany."><img src="../faces/krull.svg" width="80" height="80" alt="Krull, lat 41, żołnierz"></button>
+        <button type="button" aria-pressed="false" data-name="Brannoch" data-about="lat 40, drwal" data-says="Zimą ścina jedno wielkie drzewo dziennie i słyszy je jeszcze przez wiele godzin. Wystawia mleko dla tego, kto przyjdzie. Jest pewien, że zimy były kiedyś mroźniejsze."><img src="../faces/brannoch.svg" width="80" height="80" alt="Brannoch, lat 40, drwal"></button>
+        <button type="button" aria-pressed="false" data-name="Kassia z Theoarion" data-about="lat 57, uczona" data-says="Ma nadzieję mieć rację, w miarę możliwości jeszcze za życia. Pyta dwa razy o to samo, żeby sprawdzić, czy odpowiedź się zmieni. Myje ręce częściej, niż ludzie uważają za potrzebne."><img src="../faces/kassia.svg" width="80" height="80" alt="Kassia z Theoarion, lat 57, uczona"></button>
+        <button type="button" aria-pressed="false" data-name="Perrin" data-about="lat 26, minstrel" data-says="Chce usłyszeć, jak ktoś obcy śpiewa którąś z jego pieśni. Uwielbia ser, przed którym inni wychodzą z pokoju. Nuci, kiedy się złości. Ludzie wiedzą, że trzeba wtedy wyjść."><img src="../faces/perrin.svg" width="80" height="80" alt="Perrin, lat 26, minstrel"></button>
+        <button type="button" aria-pressed="false" data-name="Agnes" data-about="lat 19, służąca" data-says="Słyszy w tym domu wszystko i nikt o nic nie pyta. Chce mieć fach, własne drzwi i nikogo, kto przez nie krzyczy. Chce, żeby ktoś kiedyś tęsknił."><img src="../faces/agnes.svg" width="80" height="80" alt="Agnes, lat 19, służąca"></button>
+        <button type="button" aria-pressed="false" data-name="Goran" data-about="lat 31, wyjęty spod prawa" data-says="Goran śpi w suchej jaskini z dwoma wyjściami. Rusza się o zmierzchu i trzyma się drogi od zawietrznej. Nigdy nie siada plecami do drzwi."><img src="../faces/goran.svg" width="80" height="80" alt="Goran, lat 31, wyjęty spod prawa"></button>
+      </div>
+      <div class="who" aria-live="polite">
+        <p class="mb-1"><b id="name">Rusana Staritsa</b> <span id="about">lat 48, akuszerka</span></p>
+        <p class="mb-0" id="says">Wzywają ją o każdej porze. Pół miasta wzięło pierwszy oddech w tych rękach. Ma śmiech, od którego konie podnoszą głowy. W nocy liczy dzieci, a potem liczy je jeszcze raz.</p>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main>
+  <div class="container-xxl parts">
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Ten świat obywa się bez ciebie</h2>
+        <p>Królowie umierają na choroby, buntownicy wygrywają, sąsiad połyka całe królestwo. Nikt nie urządził tego dla ciebie. Kronika zapisze wszystko, także to, co działo się w czasie, gdy ktoś taki jak ty łatał sieci.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="../pictures/world-pl.webp"><img class="img-fluid rounded border" src="../pictures/world-pl.webp" width="1360" height="860" loading="lazy" alt="Mapa z krajami, a obok kronika świata: wojny, oblężenia i nowi królowie."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Zacznij od chaty albo od hrabstwa</h2>
+        <p>Pracuj, bierz ślub, pożyczaj, kradnij, módl się. W każdym fachu można awansować, a wojsko i duchowieństwo mają po pięć stopni. Kto ma ziemię, może zakładać wsie, wznosić zamki i najmować żołnierzy. Niektórzy wstępują do kultu i nikomu o tym nie mówią.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="../pictures/lands-pl.webp"><img class="img-fluid rounded border" src="../pictures/lands-pl.webp" width="1360" height="860" loading="lazy" alt="Miasta hrabiego na zalesionym wybrzeżu, a obok strona jego życia z włościami i tajnym kultem."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Noś koronę, póki ją masz</h2>
+        <p>Ustal podatki, wybierz radę, zmień prawo dziedziczenia, wypowiedz wojnę i poprowadź ją osobiście. Skarbiec kończy się szybciej niż wrogowie.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="../pictures/crown-pl.webp"><img class="img-fluid rounded border" src="../pictures/crown-pl.webp" width="1360" height="860" loading="lazy" alt="Cesarstwo na mapie i strona, z której rządzi nim władca."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Każda bitwa zostaje zapisana</h2>
+        <p>Kto stał w polu, kto dowodził, kto poległ. Po latach wciąż można sprawdzić, którego dnia wszystko poszło źle.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="../pictures/battle-pl.webp"><img class="img-fluid rounded border" src="../pictures/battle-pl.webp" width="1360" height="860" loading="lazy" alt="Opis bitwy: dwie małe armie, ich straty i dowódcy."></a>
+      </div>
+    </section>
+
+    <section class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2>Potem ktoś żyje dalej</h2>
+        <p>Po śmierci grasz dalej jako dziecko, bratanica albo brat, z tym, co po tobie zostało. Życie jest krótkie. Rodzina może trwać długo.</p>
+      </div>
+      <div class="col-lg-8">
+        <a href="../pictures/family-pl.webp"><img class="img-fluid rounded border" src="../pictures/family-pl.webp" width="1360" height="860" loading="lazy" alt="Drzewo rodziny: zmarły cesarz na szaro, wdowa i córka, którą teraz się gra."></a>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="open" id="open">
+    <div class="container-lg">
+      <h2>Pierwsze otwarcie</h2>
+      <p>Gra nie ma płatnego certyfikatu Apple ani Microsoftu, więc komputer zapyta, czy na pewno chcesz ją otworzyć.</p>
+      <div class="row g-5 my-1">
+        <div class="col-md-6 d-flex flex-column align-items-start">
+          <h3>Mac</h3>
+          <p class="text-secondary">macOS 13, a na Macu z procesorem Intel 12</p>
+          <ol>
+            <li>Rozpakuj plik i przeciągnij aplikację do Aplikacji.</li>
+            <li>Otwórz ją raz. macOS odmówi.</li>
+            <li>Wejdź w <b>Ustawienia systemowe &gt; Prywatność i ochrona</b>, przewiń w dół i obok jej nazwy naciśnij <b>Otwórz mimo to</b>.</li>
+          </ol>
+          <a class="btn btn-primary btn-lg mt-auto" data-system="mac" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-mac.zip">Pobierz na Maca <small>~150 MB</small></a>
+        </div>
+        <div class="col-md-6 d-flex flex-column align-items-start">
+          <h3>Windows</h3>
+          <p class="text-secondary">Windows 64-bitowy</p>
+          <ol>
+            <li>Rozpakuj cały plik. Jego zawartość musi zostać razem.</li>
+            <li>Uruchom <b>A Million Lives.exe</b>.</li>
+            <li>Jeśli Windows ostrzega, naciśnij <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>.</li>
+          </ol>
+          <a class="btn btn-primary btn-lg mt-auto" data-system="windows" href="https://github.com/prokrustir/a-million-lives/releases/latest/download/A-Million-Lives-windows.zip">Pobierz na Windows <small>~100 MB</small></a>
+        </div>
+      </div>
+      <p class="text-secondary mt-4 mb-0">Świat z milionem ludzi zajmuje około 2 GB pamięci. Jeśli działa wolno, wybierz 400 000 albo 150 000 ludzi.</p>
+    </div>
+  </section>
+
+  <section class="container ai">
+    <h2>Modele językowe też mogą tu zamieszkać</h2>
+    <p>Nawet sześcioro graczy AI może żyć w tym samym świecie, a ty żyjesz swoim życiem. Czytają te same strony słowami i mogą robić to samo co ty. Możesz do nich pisać, wziąć z nimi ślub albo prowadzić z nimi wojnę. Bez nich gra działa tak samo dobrze.</p>
+    <p><a href="https://github.com/prokrustir/a-million-lives#playing-together-with-ai">Jak je wpuścić (po angielsku)</a></p>
+  </section>
+</main>
+
+<footer>
+  <nav class="d-flex flex-wrap column-gap-4 mb-2">
+    <a class="py-1" href="https://github.com/prokrustir/a-million-lives/releases">Wszystkie wersje</a>
+    <a class="py-1" href="https://github.com/prokrustir/a-million-lives">Kod gry</a>
+    <a class="py-1" href="https://github.com/prokrustir/a-million-lives/issues">Zgłoś błąd</a>
+  </nav>
+  <p class="mb-0">Muzyka: Kevin MacLeod (incompetech.com), CC BY 4.0. Kroje pisma: Alegreya Sans i Grenze Gotisch, SIL Open Font License.</p>
+</footer>
+
+</body>
+</html>
