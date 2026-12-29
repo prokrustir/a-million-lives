@@ -78,23 +78,26 @@ jobs:
         if: matrix.system == 'windows'
         run: mv "A Million Lives for Windows.zip" "$FILE"
       - name: Does it start and play?
-        # from the very file that players get
+        # From the very file that players get. On GitHub's Macs, which are virtual, about one start in a hundred crashed for no reason
+        # that could be found. So a crash is tried once more and leaves a warning on the run; a second one, or any fault the game reports, ends it.
         run: |
-          mkdir out shots
+          mkdir out
           if [ ${{ matrix.system }} = mac ]; then ditto -xk "$FILE" out; game="out/A Million Lives.app/Contents/MacOS/A Million Lives"; else "$SYSTEMROOT/System32/tar.exe" -xf "$FILE" -C out; game="out/A Million Lives/A Million Lives.exe"; fi
-          "$game" -- "$PWD/shots" 7 9000 en look > run.txt 2>&1 & p=$!
-          for ((i = 0; i < 480; i++)); do kill -0 $p 2>/dev/null || break; sleep 1; done
-          if kill $p 2>/dev/null; then echo "Still running after 8 minutes"; cat run.txt; exit 1; fi
-          code=0; wait $p || code=$?; cat run.txt; [ $code = 0 ] || { echo "It ended with $code"; exit 1; }
-          if grep -qE "SCRIPT ERROR|Exception|USER ERROR" run.txt; then exit 1; fi
-          for s in 01-choose l2-life l3-office; do test -s "shots/$s.png"; done
+          for try in 1 2; do
+            mkdir -p tried/$try; "$game" -- "$PWD/tried/$try" 7 9000 en look > tried/$try/run.txt 2>&1 & p=$!
+            for ((i = 0; i < 300; i++)); do kill -0 $p 2>/dev/null || break; sleep 1; done
+            if kill $p 2>/dev/null; then cat tried/$try/run.txt; echo "::error::Still running after 5 minutes"; exit 1; fi
+            code=0; wait $p || code=$?; cat tried/$try/run.txt
+            if grep -qE "SCRIPT ERROR|Exception|USER ERROR" tried/$try/run.txt; then echo "::error::The game reported a fault"; exit 1; fi
+            [ $code != 0 ] || break; echo "::warning::The ${{ matrix.system }} app crashed at try $try, with code $code"
+          done
+          [ $code = 0 ] || { echo "::error::The app crashed twice"; exit 1; }
+          for s in 01-choose l2-life l3-office; do test -s "tried/$try/$s.png" || { echo "::error::There is no picture $s"; exit 1; }; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: tried-${{ matrix.system }}
-          path: |
-            shots
-            run.txt
+          path: tried
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ready-${{ matrix.system }}
