@@ -183,7 +183,7 @@ public static partial class Sim
         var g = realms[r]; g.alive = false; int o = g.ruler; g.ruler = NONE; g.player = false; RefreshTitle(o); Disband(r);
         foreach (var x in realms) { x.war &= ~(1UL << r); x.ally &= ~(1UL << r); }
         g.war = 0;
-        foreach (var k in wars) if (k.active && (k.att == r || k.def == r)) k.active = false;
+        foreach (var k in wars) if (k.active && (k.att == r || k.def == r)) Close(k, Ending.Fell, 2, 0, new(), realms[k.att].name, realms[k.def].name);
         foreach (var v in provs) if (v.occup == r) v.occup = 255;
     }
     static void Transfer(int q, int to)

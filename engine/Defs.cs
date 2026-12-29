@@ -235,6 +235,8 @@ public sealed class War
     public float score;
     public int lossa, lossd, att, def, cause, battles, sieges;
     public bool active;
+    /// <summary>What moved the score, and when. Sim.Weigh writes it.</summary>
+    public List<Mark> diary = new();
 }
 
 /// <summary>Something for the chronicle. The meaning of a to d depends on the kind.</summary>

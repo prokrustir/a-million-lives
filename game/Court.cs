@@ -47,7 +47,7 @@ public static partial class Game
     static SceneData? FightNow()
     {
         if (!Sim.FightWaits) { G.fight = null; return null; }
-        int r = Leads(); if (r == NONE) return null; var w = W(Sim.fightWar); int foe = w.att == r ? w.def : w.att;
+        int r = Leads(); if (r == NONE || r != Sim.Mine.realm) return null; var w = W(Sim.fightWar); int foe = w.att == r ? w.def : w.att;
         if (G.fight == null || G.fight.war != Sim.fightWar || G.fight.foe != foe) G.fight = new() { war = Sim.fightWar, foe = foe, place = Sim.fightPlace, a = 70 + G.flags["drill"] * 5, plan = Between(0, 2), sign = Between(0, 2) };
         return G.fight.over > 0 ? EndBattle(G.fight.over == 1) : G.fight.turn > 0 ? BattleTurn("") : BattleEve();
     }
