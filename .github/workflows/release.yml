@@ -1,0 +1,129 @@
+# After every merge that changes the game: builds the apps, starts each on its own system, and publishes them as the next version.
+# A pull request that touches the build runs all of it but the publishing. The first two numbers of the version stand in export_presets.cfg.
+name: release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
+  pull_request:
+    paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # one release after another, never two at once
+  group: release-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: The next version
+        id: version
+        run: |
+          base=$(sed -n 's/^application\/short_version="\(.*\)"/\1/p' export_presets.cfg)
+          last=$(git ls-remote --tags origin "v$base.*" | sed -n "s/.*refs\/tags\/v$base\.\([0-9][0-9]*\)$/\1/p" | sort -n | tail -1)
+          version=$base.$(( ${last:--1} + 1 )); echo "version=$version" | tee -a "$GITHUB_OUTPUT"
+          sed -i "s/^\(application\/\(short_\)\?version=\).*/\1\"$version\"/" export_presets.cfg; grep version= export_presets.cfg
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.local/opt
+            ~/.local/bin/godot
+            ~/.local/share/godot/export_templates
+          key: godot-export-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup.sh') }}
+      - run: tools/setup.sh --export
+      - run: tools/export-mac.sh
+      - run: tools/export-windows.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: build/*.zip
+          retention-days: 3
+
+  try:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, system: mac }
+          - { os: windows-latest, system: windows }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      FILE: A-Million-Lives-${{ needs.build.outputs.version }}-${{ matrix.system }}.zip
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+      - name: Sign the Mac app
+        # Godot on Linux writes a signature that new versions of macOS refuse. This one costs nothing, and is not Apple's.
+        if: matrix.system == 'mac'
+        run: |
+          ditto -xk "A Million Lives.zip" app; codesign --force --deep --sign - "app/A Million Lives.app"; codesign --verify --deep --strict "app/A Million Lives.app"
+          ditto -ck --keepParent "app/A Million Lives.app" "$FILE"
+      - name: Take the Windows app as it is
+        if: matrix.system == 'windows'
+        run: mv "A Million Lives for Windows.zip" "$FILE"
+      - name: Does it start and play?
+        # From the very file that players get. On GitHub's Macs, which are virtual, about one start in a hundred crashed for no reason
+        # that could be found. So a crash is tried once more and leaves a warning on the run; a second one, or any fault the game reports, ends it.
+        run: |
+          mkdir out
+          if [ ${{ matrix.system }} = mac ]; then ditto -xk "$FILE" out; game="out/A Million Lives.app/Contents/MacOS/A Million Lives"; else "$SYSTEMROOT/System32/tar.exe" -xf "$FILE" -C out; game="out/A Million Lives/A Million Lives.exe"; fi
+          for try in 1 2; do
+            mkdir -p tried/$try; "$game" -- "$PWD/tried/$try" 7 9000 en look > tried/$try/run.txt 2>&1 & p=$!
+            for ((i = 0; i < 300; i++)); do kill -0 $p 2>/dev/null || break; sleep 1; done
+            if kill $p 2>/dev/null; then cat tried/$try/run.txt; echo "::error::Still running after 5 minutes"; exit 1; fi
+            code=0; wait $p || code=$?; cat tried/$try/run.txt
+            if grep -qE "SCRIPT ERROR|Exception|USER ERROR" tried/$try/run.txt; then echo "::error::The game reported a fault"; exit 1; fi
+            [ $code != 0 ] || break; echo "::warning::The ${{ matrix.system }} app crashed at try $try, with code $code"
+          done
+          [ $code = 0 ] || { echo "::error::The app crashed twice"; exit 1; }
+          for s in 01-choose l2-life l3-office; do test -s "tried/$try/$s.png" || { echo "::error::There is no picture $s"; exit 1; }; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tried-${{ matrix.system }}
+          path: tried
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ready-${{ matrix.system }}
+          path: ${{ env.FILE }}
+          retention-days: 7
+
+  publish:
+    needs: [build, try]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # to make the release and its tag; no other job may write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ready-*
+          merge-multiple: true
+      - run: |
+          cat > notes.md <<'X'
+          **Mac** (macOS 13 on Apple silicon, 12 on Intel): unpack the `mac` file and drag the app to Applications. The first time macOS refuses to open it: go to System Settings > Privacy & Security and press **Open Anyway**.
+
+          **Windows** (64-bit): unpack the whole `windows` file and start `A Million Lives.exe` in its folder. If Windows warns about an unknown publisher, press **More info**, then **Run anyway**.
+          X
+          gh release create "v$VERSION" A-Million-Lives-*.zip --target "$GITHUB_SHA" --title "A Million Lives $VERSION" --notes-file notes.md --generate-notes

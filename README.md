@@ -23,12 +23,19 @@ The game speaks English and Polish. It starts in the language of your system; ch
 
 ## Playing on a Mac
 
-1. Unpack `A Million Lives.zip` and drag the app to Applications.
+1. Take the newest `mac` file from [Releases](https://github.com/prokrustir/a-million-lives/releases), unpack it and drag the app to Applications.
 2. The app is not signed with a paid Apple certificate, so the first time macOS will refuse to open it. Open **System Settings > Privacy & Security**, scroll down, and press **Open Anyway** beside its name.
 
 A world of a million people needs about 2 GB of memory. If that is slow, choose 400,000 or 150,000 people.
 
 Saved worlds are in `~/Library/Application Support/Godot/app_userdata/A Million Lives/saves`.
+
+## Playing on Windows
+
+1. Take the newest `windows` file from [Releases](https://github.com/prokrustir/a-million-lives/releases) and unpack all of it. The files must stay together.
+2. Start `A Million Lives.exe`. The game is not signed, so Windows may warn you the first time: press **More info**, then **Run anyway**.
+
+Saved worlds are in `%APPDATA%\Godot\app_userdata\A Million Lives\saves`.
 
 ## Playing together with AI
 
