@@ -38,7 +38,9 @@ public static partial class Sim
     public static int fightWar => Mine.war;
     public static int fightPlace => Mine.place;
     public static Count ballot => Mine.ballot;
-    public static bool FightWaits => Mine.war != NONE && wars[Mine.war].active;
+    public static bool FightWaits => Waits(Mine);
+    /// <summary>Whether a battle waits for this player, in a war that still goes on and is that of the army they lead.</summary>
+    static bool Waits(Hand h) => h.war != NONE && wars[h.war] is { active: true } x && (x.att == h.realm || x.def == h.realm);
     public static void Lead(int realm, int aim, int how) { var h = Mine; (h.realm, h.aim, h.how) = (realm, aim, how); if (realm == NONE) h.war = NONE; }
     /// <summary>The player who leads the army of realm r, if one does.</summary>
     static Hand? LeaderOf(int r) { foreach (var h in hands) if (h.realm == r && h.who != NONE) return h; return null; }

@@ -142,7 +142,7 @@ public static partial class Sim
                 foreach (int q in lands) { provs[q].unrest = 0f; n += provs[q].pop; }
                 foreach (int t in l) { setts[t].unrest = 0f; foreach (int i in Folk(t)) P(i).AddMood(20); }
                 break;
-            case 9: for (int k = 0; k < wars.Length; k++) if (wars[k].active && (scope == 3 || wars[k].att == me || wars[k].def == me)) { wars[k].score = 0f; Peace(k); n++; } break;
+            case 9: for (int k = 0; k < wars.Length; k++) if (wars[k].active && (scope == 3 || wars[k].att == me || wars[k].def == me)) { Weigh(wars[k], 0f, Turn.God); Peace(k, Ending.God); n++; } break;
             case 10:
                 if (x < 0 || x >= realms.Count || !realms[x].alive || x == me) break; int had = wars.Count(w => w.active), goal = ProvincesOf(x).FirstOrDefault(q => adj[q].Exists(a => provs[a.To].realm == me), realms[x].capital);
                 Declare(me, x, 2, goal); n = wars.Count(w => w.active) > had ? 1 : 0; break;

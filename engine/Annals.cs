@@ -6,8 +6,14 @@ using static Defs;
 public sealed class Side { public int realm, name, men, dead, lead = Defs.NONE; public List<int> fallen = new(); }
 /// <summary>A battle that is over.</summary>
 public sealed class Battle { public int month, place; public Side won = new(), lost = new(); }
+/// <summary>What moves the balance of a war.</summary>
+public enum Turn { Battle, Siege, Relief, Fading, AllTaken, God }
+/// <summary>Why a war ended. Wars from before this was kept say Unknown.</summary>
+public enum Ending { Unknown, AllTaken, Decided, Tired, TooLong, NoFront, Asked, God, Fell }
+/// <summary>One line in the diary of a war: from which month to which, what happened, where, and the score before and after it. Above 0 the attacker is ahead.</summary>
+public sealed class Mark { public int month, until, place = Defs.NONE; public Turn why; public float from, to; }
 /// <summary>A war that is over. `win` is 0 if the attacker came out on top, 1 if the defender did, 2 if nothing was decided. `taken` are the provinces that changed hands.</summary>
-public sealed class Past { public int start, end, att, def, atn, den, cause, win, lossa, lossd, battles, sieges, gold; public List<int> taken = new(); }
+public sealed class Past { public int start, end, att, def, atn, den, cause, win, lossa, lossd, battles, sieges, gold; public List<int> taken = new(); public Ending why; public float score; public List<Mark> diary = new(); }
 
 // The record of battles and wars, kept so that they can be told afterwards.
 public static partial class Sim
@@ -36,6 +42,23 @@ public static partial class Sim
         return (a.dead, b.dead);
     }
     static void Remember(Past x) { pastWars.Add(x); if (pastWars.Count > 300) { pastWars.RemoveRange(0, 100); goneWars += 100; } }
+    /// <summary>Move the balance of a war, and write down why. Months of slow fading share one line, and only the last 120 lines are kept.</summary>
+    static void Weigh(War x, float to, Turn why, int place = NONE)
+    {
+        if (to != x.score)
+        {
+            if (why == Turn.Fading && x.diary.Count > 0 && x.diary[^1] is { why: Turn.Fading } m) (m.until, m.to) = (month, to);
+            else x.diary.Add(new Mark { month = month, until = month, place = place, why = why, from = x.score, to = to });
+            if (x.diary.Count > 120) x.diary.RemoveAt(0);
+        }
+        x.score = to;
+    }
+    /// <summary>A war is over: put it into the record, and call off the battle that still waits in it. Its place in `wars` goes to the next war anywhere.</summary>
+    static void Close(War x, Ending why, int win, int gold, List<int> taken, int atn, int den)
+    {
+        x.active = false; foreach (var h in hands) if (h.war != NONE && wars[h.war] == x) h.war = NONE;
+        Remember(new Past { start = x.start, end = month, att = x.att, def = x.def, atn = atn, den = den, cause = x.cause, win = win, lossa = x.lossa, lossd = x.lossd, battles = x.battles, sieges = x.sieges, gold = gold, taken = taken, why = why, score = x.score, diary = x.diary });
+    }
     /// <summary>People have new numbers after the long dead were dropped.</summary>
     static void RenumberAnnals(Func<int, int> to)
     {

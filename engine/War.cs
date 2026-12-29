@@ -58,8 +58,8 @@ public static partial class Sim
         foreach (var x in wars)
         {
             if (!x.active) continue;
-            if (x.att == win && x.def == los) { x.score += 14f; x.lossa += n1; x.lossd += n2; x.battles++; }
-            else if (x.def == win && x.att == los) { x.score -= 14f; x.lossa += n2; x.lossd += n1; x.battles++; }
+            if (x.att == win && x.def == los) { Weigh(x, x.score + 14f, Turn.Battle, realms[los].armyprov); x.lossa += n1; x.lossd += n2; x.battles++; }
+            else if (x.def == win && x.att == los) { Weigh(x, x.score - 14f, Turn.Battle, realms[los].armyprov); x.lossa += n2; x.lossd += n1; x.battles++; }
         }
         return n1 + n2;
     }
@@ -83,9 +83,9 @@ public static partial class Sim
         wars[k] = new War { start = month, goal = goal, att = a, def = d, cause = cause, active = true };
         realms[a].war |= 1UL << d; realms[d].war |= 1UL << a; return true;
     }
-    public static void Peace(int k)
+    public static void Peace(int k, Ending why)
     {
-        var x = wars[k]; int a = x.att, d = x.def; x.active = false; realms[a].war &= ~(1UL << d); realms[d].war &= ~(1UL << a);
+        var x = wars[k]; int a = x.att, d = x.def; realms[a].war &= ~(1UL << d); realms[d].war &= ~(1UL << a);
         var (win, los) = x.score > 0f ? (a, d) : (d, a); Realm w = realms[win], l = realms[los]; float s = MathF.Abs(x.score), gold = 0f; int taken = 0; var lands = new List<int>(); var (atn, den) = (realms[a].name, realms[d].name);
         if (s > 25f)
         {
@@ -96,14 +96,14 @@ public static partial class Sim
         }
         foreach (var v in provs) if (v.realm == los && v.occup == win || v.realm == win && v.occup == los) { v.occup = 255; v.siege = 0f; }
         int until = month + 60 + rng.Below(80); realms[a].truce[d] = realms[d].truce[a] = until; realms[a].opin[d] = -45; realms[d].opin[a] = -50;
-        Remember(new Past { start = x.start, end = month, att = a, def = d, atn = atn, den = den, cause = x.cause, win = s <= 25f ? 2 : win == d ? 1 : 0, lossa = x.lossa, lossd = x.lossd, battles = x.battles, sieges = x.sieges, gold = (int)gold, taken = lands });
+        Close(x, why, s <= 25f ? 2 : win == d ? 1 : 0, (int)gold, lands, atn, den);
         Event(E_PEACE, 2, win, los, taken, x.lossa + x.lossd);
         if (realms[a].war == 0) Disband(a);
         if (realms[d].war == 0) Disband(d);
         if (!ProvincesOf(los).Any()) { Event(E_FALL, 3, los, win); Fall(los); } else FixCapital(los);
     }
 
-    static void WarsMonth() { for (int k = 0; k < wars.Length; k++) if (wars[k].active) WarMonth(k); }
+    static void WarsMonth() { foreach (var h in hands) if (!Waits(h)) h.war = NONE; for (int k = 0; k < wars.Length; k++) if (wars[k].active) WarMonth(k); }
     static int Manner(Hand h) => Math.Clamp(h.how, 0, 3);
     static void WarMonth(int k)
     {
@@ -115,7 +115,7 @@ public static partial class Sim
         float forAtt = atk == a ? 1f : -1f;
         var front = ProvincesOf(vic).Where(z => provs[z].occup != atk && adj[z].Exists(t => provs[t.To].realm == atk || provs[t.To].occup == atk)).ToList();
         realms[a].exhaust += 0.011f; realms[d].exhaust += 0.009f;
-        if (front.Count == 0) { g.score *= 0.97f; if (month - g.start > 20) Peace(k); return; }
+        if (front.Count == 0) { Weigh(g, g.score * 0.97f, Turn.Fading); if (month - g.start > 20) Peace(k, Ending.NoFront); return; }
         Hand? hk = atk == a ? ha : hd, hv = atk == a ? hd : ha; int q = hk != null && front.Contains(hk.aim) ? hk.aim : atk == a && front.Contains(g.goal) ? g.goal : Best(front, z => provs[z].siege - provs[z].fort);
         realms[atk].armyprov = realms[vic].armyprov = q; var v = provs[q];
 
@@ -131,7 +131,7 @@ public static partial class Sim
             float home = 1.12f + v.fort * 0.08f, sa = (atk == a ? pa : pd) * r.Range(0.65f, 1.4f), sv = (atk == a ? pd : pa) * home * r.Range(0.65f, 1.4f);
             var (wn, ls) = sa > sv ? (atk, vic) : (vic, atk); float gap = Min(Max(sa, sv) / Min(sa, sv), 3f);
             var (l2, l1) = Clash(wn, ls, q, 0.075f / gap + 0.015f, 0.07f + 0.05f * gap);
-            g.lossa += ls == a ? l1 : l2; g.lossd += ls == a ? l2 : l1; g.battles++; g.score += (wn == a ? 1f : -1f) * (6f + 5f * gap); realms[ls].exhaust += 0.05f;
+            g.lossa += ls == a ? l1 : l2; g.lossd += ls == a ? l2 : l1; g.battles++; Weigh(g, g.score + (wn == a ? 1f : -1f) * (6f + 5f * gap), Turn.Battle, q); realms[ls].exhaust += 0.05f;
         }
         v.dev = Min(v.dev + 0.05f, 0.9f); v.siege += (0.10f + 0.09f * Min(pr, 3f)) * (winter ? 0.4f : 1f) * (hk == null ? 1f : Manner(hk) switch { 0 => 0.5f, 1 => 1.4f, 2 => 0.9f, _ => 0.4f }) * (hv == null ? 1f : Manner(hv) switch { 0 => 0.8f, 1 => 1f, 2 => 0.9f, _ => 1.1f });
         if (hk != null && Manner(hk) == 3) { realms[atk].treasury += v.pop * 0.35f; v.dev = Min(v.dev + 0.12f, 0.95f); }
@@ -146,20 +146,21 @@ public static partial class Sim
             v.siege = 0f;
             if (v.realm == vic)
             {
-                v.occup = atk; g.sieges++; g.score += forAtt * (realms[vic].capital == q ? 24f : 11f); Event(E_SIEGE, 2, q, atk, vic);
+                v.occup = atk; g.sieges++; Weigh(g, g.score + forAtt * (realms[vic].capital == q ? 24f : 11f), Turn.Siege, q); Event(E_SIEGE, 2, q, atk, vic);
                 if (r.Chance(0.3f)) { Sack(v.town, 0.03f); Event(E_SACK, 2, v.town, atk); }
             }
         }
         // relief of occupied land
-        foreach (var z in provs) if (z.realm == atk && z.occup == vic && r.Chance(0.12f * Min(pr, 2f))) { z.occup = 255; g.score += forAtt * 7f; }
+        foreach (var z in provs) if (z.realm == atk && z.occup == vic && r.Chance(0.12f * Min(pr, 2f))) { z.occup = 255; Weigh(g, g.score + forAtt * 7f, Turn.Relief, z.id); }
         if (winter && r.Chance(0.25f)) { Lose(a, 0.012f, FLUX); Lose(d, 0.010f, FLUX); }
 
         float s = g.score, tired = realms[a].exhaust + realms[d].exhaust; int age = month - g.start; bool mine = realms[a].player || realms[d].player;
         int lost = s > 0f ? d : a; bool all = !provs.Exists(z => z.realm == lost && z.occup == 255);
-        if (all) { g.score = s < 0f ? -100f : 100f; Peace(k); }
-        else if (!mine && (MathF.Abs(s) > 62f || age > 14 && tired > 0.55f && r.Chance(0.07f) || age > 60) || mine && (MathF.Abs(s) > 95f || age > 120)) Peace(k);
+        if (all) { Weigh(g, s < 0f ? -100f : 100f, Turn.AllTaken, q); Peace(k, Ending.AllTaken); }
+        else if (!mine && (MathF.Abs(s) > 62f || age > 14 && tired > 0.55f && r.Chance(0.07f) || age > 60) || mine && (MathF.Abs(s) > 95f || age > 120)) Peace(k, WhyNow(MathF.Abs(s), age, mine));
         else if (age % 6 == 5) { Muster(a, 0.7f); Muster(d, 0.85f); }
     }
+    static Ending WhyNow(float lead, int age, bool mine) => lead > (mine ? 95f : 62f) ? Ending.Decided : age > (mine ? 120 : 60) ? Ending.TooLong : Ending.Tired;
     static void Sack(int s, float share)
     {
         setts[s].dev = 1f;

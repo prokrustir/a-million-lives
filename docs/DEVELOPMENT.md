@@ -35,6 +35,7 @@ A program in the container cannot reach the game on the Mac: the game listens on
 | `court` | Rulers, councillors, commanders, elections, battles. | seed, people, `wise`, `pl` |
 | `estate` | Founding, hired soldiers, cults, acts of god, the record of wars. | seed, people |
 | `table` | Several random players in one world. | seed, people, years |
+| `wars` | Not a check: prints the wars of a saved game, what moved the score of each and why it ended. | the `.life` file, part of a realm's name |
 | `world` | Not a check but a table of the world over the years. | seed, years, people, every |
 
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.

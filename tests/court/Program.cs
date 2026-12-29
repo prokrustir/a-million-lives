@@ -18,6 +18,26 @@ void Clear()
         Check("event", e.title + ". " + e.text); foreach (var o in e.opts) Check("option", o.t + ". " + o.d); var f = Game.G.fight; int k = f is { over: 0, turn: > 0 } && wise ? new[] { 1, 2, 0 }[f.plan] : dice.Next(e.opts.Count); if (e.mine != null) Count("battle scenes"); Check("answer", Game.Answer(k, "Name"));
     }
 }
+// a battle waits, peace comes, and the next war anywhere gets the same place in Sim.wars: nobody may be called to it
+void Slots()
+{
+    int k = Array.FindIndex(Sim.wars, w => w.active); for (int m = 0; k < 0 && m < 240; m++) { Game.WatchMonth(); k = Array.FindIndex(Sim.wars, w => w.active); } if (k < 0) { Fault("no war to try the slots with"); return; }
+    var h = Sim.hands[0]; int a = Sim.wars[k].att, d = Sim.wars[k].def; Sim.Lead(a, NONE, 1); h.war = k; if (!Sim.FightWaits) Fault("a battle in one's own war does not wait"); Sim.Peace(k, Ending.Asked); if (h.war != NONE) Fault("a battle still waits after the peace");
+    var o = Sim.realms.Where(r => r.alive && r.id != a && r.id != d).Take(2).ToList(); Sim.wars[k] = new War { att = o[0].id, def = o[1].id, active = true }; h.war = k; if (Sim.FightWaits) Fault("a battle in the war of others waits"); Sim.wars[k].active = false; Sim.Lead(NONE, NONE, 1); Count("slots tried");
+}
+// every war that is over says why, and its diary adds up to its score, also after saving and loading
+void Diaries()
+{
+    void look(string when)
+    {
+        for (int k = 0; k < Sim.WarCount; k++) if (Sim.WarOf(k) is { } w)
+        {
+            Count($"war ended: {w.why}{when}"); if (w.why == Ending.Unknown) Fault("a war ended without a reason" + when); if ((w.diary.Count > 0 ? w.diary[^1].to : 0) != w.score) Fault("a diary does not end at the score" + when);
+            for (int n = 1; n < w.diary.Count; n++) if (w.diary[n].from != w.diary[n - 1].to) Fault("a diary has a gap" + when);
+        }
+    }
+    look(""); int had = Sim.WarCount; var file = Path.GetTempFileName(); Saves.Save(file); Saves.Load(file); File.Delete(file); if (Sim.WarCount != had) Fault("wars were lost in the save"); look(", loaded");
+}
 T Pick<T>(IReadOnlyList<T> l) => l[dice.Next(l.Count)]; void Live(int i) { Game.NewLife(i, null); Game.Me().health = 90; } void Rich() { Game.Me().wealth = 1e6; Game.G!.acts = 2; }
 Game.NewWorld((uint)seed, size, 1); for (int k = 0; k < 14; k++) Game.WatchMonth(); int seats = Sim.realms.Where(r => r.alive).Sum(r => Sim.council[r.id].Count(i => i != NONE)); Console.WriteLine($"seats filled {seats} of {Sim.realms.Count(r => r.alive) * 6}");
 int wars = 0, won = 0, months = 0;
@@ -25,10 +45,10 @@ for (int k = 0; k < 10; k++)
 {
     var l = Game.Search(new Query { title = 3, ageMin = 18, ageMax = 50, max = 5 }).Ids; if (l.Count == 0) break; Live(l[0]); int r = Game.Me().tid; for (int s = 0; s < 6; s++) { int o = s; var n = Sim.Nominees(r, s, 12); if (n.Count > 0) Run("seat", () => Game.GiveSeat(o, n[0])); }
     int foe = Sim.realms.FindIndex(o => o.alive && o.id != r && Sim.provs.Any(v => v.realm == o.id && Sim.adj[v.id].Any(e => Sim.provs[e.To].realm == r))); if (foe < 0) continue; Sim.realms[r].treasury = 90000; Run("war", () => Game.RealmAct("war", 0, foe)); Run("manner", () => Game.OrderManner(2)); wars++;
-    for (int m = 0; m < 60 && Game.Living && Sim.realms[r].war != 0; m++) { Game.Me().health = 90; months++; Run("month", () => { Game.Step(); return null; }); if (Game.Fronts(r) is { Count: > 0 } f && m % 9 == 0 && Game.Leads() == r) Run("aim", () => Game.OrderAim(f[0])); } won += (int)Game.G!.flags["won"]; if (!Game.Living) { Count("died at war"); continue; }
+    for (int m = 0; m < 60 && Game.Living && Sim.realms[r].war != 0; m++) { Game.Me().health = 90; months++; Run("month", () => { Game.Step(); if (Game.G!.fight is { } b && !Game.AtWarWith(r, b.foe)) Fault("a battle in the war of others"); return null; }); if (Game.Fronts(r) is { Count: > 0 } f && m % 9 == 0 && Game.Leads() == r) Run("aim", () => Game.OrderAim(f[0])); } won += (int)Game.G!.flags["won"]; if (!Game.Living) { Count("died at war"); continue; }
     if (Game.Me().title == 3) { Sim.council[r].ToList(); foreach (var c in Game.chances.Where(c => c.Id.StartsWith("ct-"))) if (c.Weight() > 0) Run(c.Id, () => { Game.G.pending = c.Make(); return null; }); else Count("not now " + c.Id); if (Game.Living) { Rich(); Run("callcouncil", () => Game.DoAction("callcouncil")); } }
 }
-Console.WriteLine($"wars {wars}, months {months}, battles won {won}");
+if (Game.G != null) Game.Leave(); Slots(); Diaries(); Console.WriteLine($"wars {wars}, months {months}, battles won {won}");
 for (int k = 0; k < 24; k++)
 {
     var l = Game.Search(new Query { cls = [GENTRY, NOBLE], ageMin = 25, ageMax = 50, max = 24 }).Ids; if (l.Count == 0) break; Live(Pick(l)); if (Game.Me().title == 3) continue; Game.G!.favour = 40; Game.Me().rep = 60;

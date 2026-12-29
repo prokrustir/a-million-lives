@@ -72,7 +72,7 @@ public static partial class Sim
         var h = Mine; if (!FightWaits) { h.war = NONE; return (0, 0); }
         var x = wars[h.war]; h.war = NONE; int me = h.realm; bool att = x.att == me; int foe = att ? x.def : x.att, a, b; if (win) (a, b) = Clash(me, foe, h.place, mine, theirs); else (b, a) = Clash(foe, me, h.place, theirs, mine);
         if (att) { x.lossa += a; x.lossd += b; } else { x.lossa += b; x.lossd += a; }
-        x.battles++; x.score += win == att ? weight : -weight; realms[win ? foe : me].exhaust += 0.05f; var v = provs[h.place]; if (win) v.siege = v.realm == foe ? v.siege + 0.25f : MathF.Max(v.siege - 0.3f, 0f);
+        x.battles++; Weigh(x, x.score + (win == att ? weight : -weight), Turn.Battle, h.place); realms[win ? foe : me].exhaust += 0.05f; var v = provs[h.place]; if (win) v.siege = v.realm == foe ? v.siege + 0.25f : MathF.Max(v.siege - 0.3f, 0f);
         return (a, b);
     }
 }

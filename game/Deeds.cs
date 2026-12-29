@@ -985,7 +985,7 @@ public static partial class Game
                         var mine = w.att == k ? w.score : -w.score;
                         if (mine > 20 || mine < -20 || Rnd() < 0.35 + R(to).exhaust * 0.4)
                         {
-                            Sim.Peace(j);
+                            Sim.Peace(j, Ending.Asked);
                             return mine > 20 ? T("They accept your terms.") : mine < -20 ? T("You accept their terms, and they are hard.") : T("Both sides go home with nothing.");
                         }
                         return T("They will not treat with you yet.");
