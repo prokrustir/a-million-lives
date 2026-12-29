@@ -36,4 +36,4 @@
 - A summary of each AI player's year for the human.
 - Alliances and treaties agreed between players, not only marriage.
 - People over a network, not only models on the same computer. The door listens to one computer only, on purpose; this would need accounts or tokens.
-- An official Apple signature, so that the app opens without a detour. An export for Windows and Linux.
+- An official Apple signature, so that the app opens without a detour. An export for Linux.

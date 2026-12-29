@@ -2,7 +2,7 @@
 # Installs what the project needs into your home directory, without root. Safe to run again.
 #   tools/setup.sh            .NET SDK 10: enough to build the game and run the tests
 #   tools/setup.sh --godot    also Godot 4.8 (.NET version), to run the game, import files and take pictures
-#   tools/setup.sh --export   also Godot's export templates (a 1.2 GB download), to make the Mac app
+#   tools/setup.sh --export   also Godot's export templates (a 1.2 GB download), to make the apps for the Mac and for Windows
 #   tools/setup.sh --web      also Rust with the WebAssembly target, for the browser version in web/
 # Afterwards open a new shell, or run: . ~/.million-lives-env
 set -euo pipefail
@@ -39,17 +39,17 @@ fi
 
 if [ $export_ = 1 ]; then
   to=~/.local/share/godot/export_templates/$version.stable.mono
-  if [ ! -e "$to/macos.zip" ]; then
+  if [ ! -e "$to/macos.zip" ] || [ ! -e "$to/windows_release_x86_64.exe" ]; then
     file=$(get "Godot_v$version-stable_mono_export_templates.tpz"); mkdir -p "$to"
     python3 - "$file" "$to" <<'P'
 import sys, zipfile, shutil, os
 with zipfile.ZipFile(sys.argv[1]) as z:
-    for n in ('macos.zip', 'version.txt'):
+    for n in ('macos.zip', 'windows_release_x86_64.exe', 'version.txt'):
         with z.open('templates/' + n) as a, open(os.path.join(sys.argv[2], n), 'wb') as b: shutil.copyfileobj(a, b)
 P
     rm -r "$(dirname "$file")"
   fi
-  echo "Export templates for macOS are in $to"
+  echo "Export templates for macOS and Windows are in $to"
 fi
 
 if [ $web = 1 ]; then

@@ -90,6 +90,16 @@ RCODESIGN=/path/to/rcodesign tools/export-mac.sh     # build/A Million Lives.zip
 
 Godot's own signer, on Linux, writes a signature that new versions of macOS refuse, so the app is signed again with `rcodesign`. It is still not notarised: players must allow it once in System Settings.
 
+## The Windows app
+
+`tools/export-windows.sh` makes `build/A Million Lives for Windows.zip`, also on Linux, after the same `tools/setup.sh --export`. It is not signed.
+
+## Releases
+
+A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
+
+A pull request that touches the build runs everything but the publishing; its apps and pictures are kept with the run, under Artifacts.
+
 ## The browser version
 
 ```bash
