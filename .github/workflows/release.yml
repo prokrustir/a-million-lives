@@ -81,7 +81,7 @@ jobs:
         # from the very file that players get
         run: |
           mkdir out shots
-          if [ ${{ matrix.system }} = mac ]; then ditto -xk "$FILE" out; game="out/A Million Lives.app/Contents/MacOS/A Million Lives"; else unzip -q "$FILE" -d out; game="out/A Million Lives/A Million Lives.exe"; fi
+          if [ ${{ matrix.system }} = mac ]; then ditto -xk "$FILE" out; game="out/A Million Lives.app/Contents/MacOS/A Million Lives"; else "$SYSTEMROOT/System32/tar.exe" -xf "$FILE" -C out; game="out/A Million Lives/A Million Lives.exe"; fi
           "$game" -- "$PWD/shots" 7 9000 en look > run.txt 2>&1 & p=$!
           for ((i = 0; i < 480; i++)); do kill -0 $p 2>/dev/null || break; sleep 1; done
           if kill $p 2>/dev/null; then echo "Still running after 8 minutes"; cat run.txt; exit 1; fi
