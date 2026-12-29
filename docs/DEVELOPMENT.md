@@ -102,7 +102,7 @@ A pull request that touches the build runs everything but the publishing; its ap
 
 ## The website
 
-`site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. It is hosted outside GitHub: copy the folder to the web server when it changes.
+`site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. A branch that changes nothing else does not try the game on GitHub (`tools/only-site.sh`). It is hosted outside GitHub: copy the folder to the web server when it changes.
 
 The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip` and `-windows.zip`, which GitHub sends on to the newest release. So a release needs no new page, but its files must keep these names; `release.yml` checks both links after publishing.
 

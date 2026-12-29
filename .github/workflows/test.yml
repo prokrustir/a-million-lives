@@ -1,4 +1,5 @@
 # Plays the game without a screen on three systems, and takes pictures of the real game on Linux.
+# When only the website has changed, the same jobs run empty: a pull request cannot be merged without them, and a skipped job would lack its name.
 name: test
 on:
   push:
@@ -13,29 +14,50 @@ env:
   DOTNET_NOLOGO: 1
 
 jobs:
+  what:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      site: ${{ steps.what.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Has only the website changed?
+        id: what
+        env:
+          BASE: ${{ github.ref == 'refs/heads/main' && github.event.before || '' }}
+        run: echo "site=$(tools/only-site.sh $BASE)" | tee -a "$GITHUB_OUTPUT"
+
   play:
+    needs: what
     # A push already tests branches of this repository; only forks need the pull request.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ needs.what.outputs.site == 'true' && 'ubuntu-24.04' || matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+        if: needs.what.outputs.site != 'true'
       - uses: actions/setup-dotnet@v6
+        if: needs.what.outputs.site != 'true'
         with:
           dotnet-version: 10.0.x
       - run: tools/test.sh
+        if: needs.what.outputs.site != 'true'
       - name: What the failed tests said
-        if: failure()
+        if: failure() && needs.what.outputs.site != 'true'
         run: tail -n 200 "${TMPDIR:-/tmp}"/tmp.* || true
 
   pictures:
+    needs: what
     if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     strategy:
       fail-fast: false
@@ -47,25 +69,32 @@ jobs:
       LIVES_SLATE: 1 # paint the land as the Mac does
     steps:
       - uses: actions/checkout@v7
+        if: needs.what.outputs.site != 'true'
       - uses: actions/setup-dotnet@v6
+        if: needs.what.outputs.site != 'true'
         with:
           dotnet-version: 10.0.x
       - name: A display nobody sees
+        if: needs.what.outputs.site != 'true'
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb xauth libgl1 libgl1-mesa-dri libglx-mesa0 libx11-6 libxcursor1 libxext6 libxi6 libxinerama1 libxkbcommon0 libxrandr2 libxrender1 libfontconfig1 libasound2t64
       - uses: actions/cache@v6
+        if: needs.what.outputs.site != 'true'
         with:
           path: |
             ~/.local/opt
             ~/.local/bin/godot
           key: godot-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup.sh') }}
       - run: tools/setup.sh --godot
+        if: needs.what.outputs.site != 'true'
       - run: tools/dev/tour.sh look 7 9000 ${{ matrix.language }} | tee /tmp/tour.txt
+        if: needs.what.outputs.site != 'true'
       - name: Did it end well, with pictures?
+        if: needs.what.outputs.site != 'true'
         # tour.sh leaves the verdict to its reader
         run: |
           grep -qx "no errors" /tmp/tour.txt && ! grep -q "^ended with" /tmp/tour.txt && ls /tmp/shots/*.png
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && needs.what.outputs.site != 'true'
         with:
           name: pictures-${{ matrix.language }}
           path: |
