@@ -96,9 +96,21 @@ Godot's own signer, on Linux, writes a signature that new versions of macOS refu
 
 ## Releases
 
-A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
+A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests, the website or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
 
 A pull request that touches the build runs everything but the publishing; its apps and pictures are kept with the run, under Artifacts.
+
+## The website
+
+`site/` is million-lives.eu, in English at `/` and Polish at `/pl/`. The words are in `texts.mjs`, the people on the wall in `people.mjs`: their faces come from `web/web/portrait.js`, and what is said of them from `data/details.txt` and its Polish.
+
+```bash
+gh api repos/prokrustir/a-million-lives/releases/latest > /tmp/release.json
+node site/build.mjs /tmp/release.json      # site/dist; needs Node 20.11 or newer, and no packages
+python3 -m http.server -d site/dist        # http://localhost:8000
+```
+
+`.github/workflows/site.yml` puts it on GitHub Pages after a change of the site, and `release.yml` calls it after every release, so the download buttons always lead to the files of the newest version. If a release lacks one of them, or it cannot be fetched, the page stays as it was. The pictures in `site/pictures` are from the tours `all` and `lands`, with seed 7 and 150,000 people; take them again when the game looks different. The typefaces in `site/fonts` are those of the game, cut to Latin letters with `pyftsubset`.
 
 ## The browser version
 

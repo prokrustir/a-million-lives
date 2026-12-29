@@ -1,0 +1,64 @@
+# The website, million-lives.eu: built from site/ with links to a finished release, and put on GitHub Pages.
+# Runs after every release (release.yml calls it) and after a change of the site itself. A pull request only builds it; the result is kept under Artifacts.
+name: site
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: The release to link to
+        type: string
+        required: true
+  push:
+    branches: [main]
+    paths: &paths ['site/**', 'web/web/portrait.js', 'data/styles.txt', 'data/details.txt', 'translate/details.pl', 'icon.svg', '.github/workflows/site.yml']
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # one after another, so that an older page never replaces a newer one
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build it for the newest release
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/${TAG:+tags/}${TAG:-latest}" > "$RUNNER_TEMP/release.json"
+          node site/build.mjs "$RUNNER_TEMP/release.json"
+      - name: Can both files be fetched?
+        run: |
+          links=$(grep -oh 'https://github.com/[^"]*/releases/download/[^"]*' site/dist/index.html site/dist/pl/index.html | sort -u); [ "$(wc -l <<< "$links")" = 2 ]
+          for l in $links; do echo "$l"; curl -fsSIL --retry 5 --retry-all-errors -o /dev/null "$l"; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'pull_request'
+        with:
+          name: site
+          path: site/dist
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
+        with:
+          path: site/dist
+
+  put:
+    needs: page
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.put.outputs.page_url }}
+    steps:
+      - id: put
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

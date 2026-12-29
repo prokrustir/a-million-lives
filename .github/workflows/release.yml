@@ -1,10 +1,11 @@
 # After every merge that changes the game: builds the apps, starts each on its own system, and publishes them as the next version.
+# Then the website is built again, so that it links to the new version. A change of this file alone releases nothing: start it by hand if it should.
 # A pull request that touches the build runs all of it but the publishing. The first two numbers of the version stand in export_presets.cfg.
 name: release
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
+    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml', '.github/workflows/site.yml', '.github/workflows/release.yml']
   pull_request:
     paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh']
   workflow_dispatch:
@@ -127,3 +128,14 @@ jobs:
           **Windows** (64-bit): unpack the whole `windows` file and start `A Million Lives.exe` in its folder. If Windows warns about an unknown publisher, press **More info**, then **Run anyway**.
           X
           gh release create "v$VERSION" A-Million-Lives-*.zip --target "$GITHUB_SHA" --title "A Million Lives $VERSION" --notes-file notes.md --generate-notes
+
+  site:
+    # a release made with the workflow's own token starts no other workflow, so this one is called
+    needs: [build, publish]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml
+    with:
+      tag: v${{ needs.build.outputs.version }}
