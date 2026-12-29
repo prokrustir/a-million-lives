@@ -3,11 +3,11 @@ const repo = 'https://github.com/prokrustir/a-million-lives';
 export const REPO = repo;
 export const TEXTS = {
   en: {
-    path: '', other: 'pl/', otherName: 'Polski', locale: 'en-GB', title: 'A Million Lives',
+    path: '', other: 'pl/', otherName: 'Polski', title: 'A Million Lives',
     about: 'A medieval world of about a million people, for Mac and Windows. Pick any one of them and live their life.',
     lead: 'A medieval world of about a million people. Each of them is born, works, loves, quarrels and dies on their own account. Pick any one and live their life.',
-    get: { mac: 'Download for Mac', windows: 'Download for Windows' }, size: n => `${n} MB`,
-    version: (v, d) => `Version ${v}, ${d}. Free, in English and Polish, and it needs no internet.`,
+    get: { mac: 'Download for Mac', windows: 'Download for Windows' }, size: { mac: 'about 150 MB', windows: 'about 100 MB' },
+    facts: 'Free, in English and Polish, and it needs no internet.',
     phone: 'The game runs on a computer, not on a phone.', first: 'How to open it the first time',
     pick: 'Pick a face',
     parts: [
@@ -28,11 +28,11 @@ export const TEXTS = {
     music: 'Music by Kevin MacLeod (incompetech.com), CC BY 4.0. Typefaces: Alegreya Sans and Grenze Gotisch, SIL Open Font License.',
   },
   pl: {
-    path: 'pl/', other: '../', otherName: 'English', locale: 'pl-PL', title: 'Milion żyć',
+    path: 'pl/', other: '../', otherName: 'English', title: 'Milion żyć',
     about: 'Średniowieczny świat, w którym żyje około miliona ludzi. Gra na Maca i Windows. Wybierz kogokolwiek i przeżyj jego życie.',
     lead: 'Średniowieczny świat, w którym żyje około miliona ludzi. Każdy rodzi się, pracuje, kocha, kłóci się i umiera po swojemu. Wybierz kogokolwiek i przeżyj jego życie.',
-    get: { mac: 'Pobierz na Maca', windows: 'Pobierz na Windows' }, size: n => `${n} MB`,
-    version: (v, d) => `Wersja ${v}, ${d}. Za darmo, po polsku i po angielsku, działa bez internetu.`,
+    get: { mac: 'Pobierz na Maca', windows: 'Pobierz na Windows' }, size: { mac: 'około 150 MB', windows: 'około 100 MB' },
+    facts: 'Za darmo, po polsku i po angielsku, działa bez internetu.',
     phone: 'Gra działa na komputerze, nie na telefonie.', first: 'Jak otworzyć ją pierwszy raz',
     pick: 'Wybierz twarz',
     parts: [

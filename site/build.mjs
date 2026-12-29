@@ -1,6 +1,5 @@
-// Builds the website, in English and Polish, into site/dist. Needs nothing but Node 20.
-//   node site/build.mjs release.json     the release to link to, as GitHub's API describes it: gh api repos/OWNER/REPO/releases/latest
-// The links are written into the page, so they work without scripts, and a release without both files builds no page at all.
+// Builds the website, in English and Polish, into site/dist, ready to be copied to any web server. Needs nothing but Node 20.11.
+//   node site/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { PEOPLE } from './people.mjs';
@@ -10,16 +9,8 @@ const root = path.join(import.meta.dirname, '..'), site = import.meta.dirname, d
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-// the release and its two files
-if (!process.argv[2]) throw new Error('Which release? See the top of this file.');
-const release = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), version = release.tag_name.replace(/^v/, '');
-if (!/^\d+\.\d+\.\d+$/.test(version) || release.draft || release.prerelease) throw new Error(`${release.tag_name} is not a finished release`);
-const file = system => {
-  const a = release.assets.find(a => a.name === `A-Million-Lives-${version}-${system}.zip`);
-  if (!a || a.state !== 'uploaded' || !a.browser_download_url.startsWith(`${REPO}/releases/download/v${version}/`)) throw new Error(`${release.tag_name} has no file for ${system}`);
-  return { url: a.browser_download_url, mb: Math.round(a.size / 1e6) };
-};
-const files = { mac: file('mac'), windows: file('windows') };
+// GitHub leads these addresses to the newest release by itself, so the page never has to change for one. release.yml gives the files these names.
+const files = Object.fromEntries(['mac', 'windows'].map(s => [s, `${REPO}/releases/latest/download/A-Million-Lives-${s}.zip`]));
 
 // the faces, drawn by the code of the browser version
 const portrait = new Function('STYLES', read('web/web/portrait.js') + '\nreturn portrait;')(read('data/styles.txt'));
@@ -38,8 +29,7 @@ const said = (p, words, lang) => {
 function page(lang) {
   const t = TEXTS[lang], up = lang === 'en' ? '' : '../', at = lang === 'en' ? 0 : 1;
   const people = PEOPLE.map(p => ({ n: lang === 'pl' ? p.n.replace(' of ', ' z ') : p.n, a: `${lang === 'pl' ? 'lat ' : ''}${p.age}, ${p.job[at]}`, l: p.say.map(w => said(p, w, lang)) })), one = people[0];
-  const date = new Date(release.published_at).toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const buttons = Object.entries(files).map(([s, f]) => `<a class="get" data-system="${s}" href="${esc(f.url)}"><b>${t.get[s]}</b><span>${t.size(f.mb)}</span></a>`).join('');
+  const buttons = Object.entries(files).map(([s, f]) => `<a class="get" data-system="${s}" href="${f}"><b>${t.get[s]}</b><span>${t.size[s]}</span></a>`).join('');
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -64,7 +54,7 @@ function page(lang) {
     <p class="lead">${t.lead}</p>
     <div class="gets">${buttons}</div>
     <p class="small phone">${t.phone}</p>
-    <p class="small">${t.version(version, date)}</p>
+    <p class="small">${t.facts}</p>
     <p class="small"><a href="#open">${t.first}</a></p>
   </div>
 </header>
@@ -72,7 +62,7 @@ function page(lang) {
 ${t.parts.map(s => `<section class="part"><div><h2>${s.h}</h2><p>${s.p}</p></div><a href="${up}pictures/${s.picture}-${lang}.webp"><img src="${up}pictures/${s.picture}-${lang}.webp" width="1360" height="860" loading="lazy" alt="${esc(s.alt)}"></a></section>`).join('\n')}
 <section class="open" id="open"><div class="in">
   <h2>${t.openTitle}</h2><p>${t.openLead}</p>
-  <div class="ways">${Object.entries(t.steps).map(([s, [name, needs, steps]]) => `<div data-system="${s}"><h3>${name}</h3><p class="small">${needs}</p><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol><a class="get" data-system="${s}" href="${esc(files[s].url)}"><b>${t.get[s]}</b><span>${t.size(files[s].mb)}</span></a></div>`).join('')}</div>
+  <div class="ways">${Object.entries(t.steps).map(([s, [name, needs, steps]]) => `<div data-system="${s}"><h3>${name}</h3><p class="small">${needs}</p><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol><a class="get" data-system="${s}" href="${files[s]}"><b>${t.get[s]}</b><span>${t.size[s]}</span></a></div>`).join('')}</div>
   <p class="small">${t.memory}</p>
 </div></section>
 <section class="ai"><h2>${t.aiTitle}</h2><p>${t.ai}</p><p><a href="${REPO}#playing-together-with-ai">${t.aiLink}</a></p></section>
@@ -95,4 +85,4 @@ fs.copyFileSync(path.join(root, 'icon.svg'), path.join(dist, 'icon.svg'));
 for (const p of ['index.html', 'pl/index.html']) for (const [, u] of fs.readFileSync(path.join(dist, p), 'utf8').matchAll(/(?:href|src)="([^"#:]+)"/g)) {
   const f = path.join(dist, path.dirname(p), u); if (!fs.existsSync(f)) throw new Error(`${p} names ${u}, which is not there`);
 }
-console.log(`site/dist links to ${release.tag_name}: ${Object.values(files).map(f => f.url).join(' ')}`);
+console.log(`site/dist is ready. It links to ${Object.values(files).join(' ')}`);
