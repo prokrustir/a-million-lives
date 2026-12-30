@@ -17,7 +17,7 @@
 
 ## Not tried yet
 
-- **The Android app has not been run on a real phone** by its makers.
+- **The Android app has not been run on a real phone** by its makers, only in an emulator.
 - **No real model has played.** The interface was tested with random players, a stand-in for a model service and the official MCP client.
 - **The app has never been run by its makers on a real Mac**, only exported from Linux. A blank map was once reported on a Mac; since then the processor paints the land there. Whether that cured it has not been confirmed.
 - Several players in a world of a million: tested with 9,000 to 30,000 people. A month takes the same time however many play, but each AI has its own hidden window and so costs memory.

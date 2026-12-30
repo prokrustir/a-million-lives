@@ -39,7 +39,8 @@ Saved worlds are in `%APPDATA%\Godot\app_userdata\A Million Lives\saves`.
 
 ## Playing on Android
 
-Copy `A Million Lives.apk` to the phone, open it, and allow the installation from outside the Play store when the phone asks. It needs a 64-bit phone.
+1. On the phone, take the newest `android` file from [Releases](https://github.com/prokrustir/a-million-lives/releases) and open it. The phone must be a 64-bit one, with Android 7 or newer.
+2. The game is not in the Play Store, so Android asks whether your browser may install apps. Allow it. If Play Protect warns you, press **More details**, then **Install anyway**.
 
 The page fills the screen, with the buttons for time and the tabs below it. **Map** is the first tab: one finger moves it, two bring it closer, and whatever you press opens in the lower half. Turn the phone on its side to see the map wide; if your phone is kept from turning, press **Turn the map**. A world of 150,000 people is the usual size there. The game saves itself every few minutes and whenever you leave it. Playing together with AI is not in this version.
 

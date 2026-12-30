@@ -14,7 +14,7 @@ tools/dev/tour.sh look 7 9000 pl  # runs the real game unseen and saves pictures
 python3 translate/build.py        # after any change to texts: writes data/polish.txt
 python3 translate/gaps.py         # which texts have no Polish yet
 python3 tools/quality.py          # has any method become more complex? --update accepts what has (needs the .NET SDK 10)
-tools/export-mac.sh               # the Mac app; tools/export-windows.sh the one for Windows. A merge into main releases both
+tools/export-mac.sh               # the Mac app; tools/export-windows.sh and tools/export-android.sh the others. A merge into main releases all three
 tools/approve.sh                  # only a person, on a Mac or Windows: tries the branch and posts the answer to its pull request
 ```
 

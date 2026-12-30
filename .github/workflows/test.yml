@@ -93,6 +93,13 @@ jobs:
         # tour.sh leaves the verdict to its reader
         run: |
           grep -qx "no errors" /tmp/tour.txt && ! grep -q "^ended with" /tmp/tour.txt && ls /tmp/shots/*.png
+      - name: The same on a phone
+        if: needs.what.outputs.site != 'true'
+        # upright and on its side, with touches; and no page may be wider than the phone
+        run: |
+          SHOTS=/tmp/shots-phone RUN=/tmp/run-phone.txt tools/dev/tour.sh phone 7 9000 ${{ matrix.language }} | tee /tmp/tour-phone.txt
+          grep -qx "no errors" /tmp/tour-phone.txt && ! grep -q "^ended with" /tmp/tour-phone.txt && ! grep "TOO WIDE" /tmp/run-phone.txt
+          for s in "scrolled [1-9].*, opened 0" "tap: opened 1" "list open: True" "tap on the map: opened 1"; do grep "$s" /tmp/run-phone.txt || { echo "::error::A touch did not do what it should: $s"; exit 1; }; done
       - uses: actions/upload-artifact@v7
         if: always() && needs.what.outputs.site != 'true'
         with:
@@ -100,3 +107,5 @@ jobs:
           path: |
             /tmp/shots
             /tmp/run.txt
+            /tmp/shots-phone
+            /tmp/run-phone.txt

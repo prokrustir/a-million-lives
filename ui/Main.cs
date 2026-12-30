@@ -39,7 +39,7 @@ public partial class Main : Control
         SetText(textSize); Directory.CreateDirectory(Folder); music.On = settings.GetValue("music", "on", true).AsBool(); music.Loud = (float)settings.GetValue("music", "loud", 0.5f); AddChild(music);
         ReadDetails(Godot.FileAccess.GetFileAsString("res://data/details.txt")); ReadScenes(Godot.FileAccess.GetFileAsString("res://data/scenes.txt")); Sim.Renumbered += Renumber;
         Build(); Fit(); StartScreen(); if (OS.GetCmdlineUserArgs().Length == 0 && kept("door", false)) OpenDoor(true);
-        OS.LowProcessorUsageMode = OS.GetCmdlineUserArgs().Length == 0; // draw only when something has changed
+        OS.LowProcessorUsageMode = OS.GetCmdlineUserArgs().Length == 0 || OS.HasFeature("mobile"); // draw only when something has changed; a tour draws all the time, but in an emulator of a phone that would leave no time for the world
         if (OS.GetCmdlineUserArgs().Length > 0) _ = Tour(OS.GetCmdlineUserArgs()).ContinueWith(t => { if (t.Exception != null) { GD.PrintErr(t.Exception.ToString()); GetTree().CallDeferred(SceneTree.MethodName.Quit); } });
     }
     /// <summary>The parts of the window, before anything stands in them.</summary>
@@ -303,7 +303,7 @@ public partial class Main : Control
     async Task Tour(string[] a)
     {
         var folder = a[0]; Directory.CreateDirectory(folder); dice = new Random(5);
-        async Task Shot(string name) { RenderingServer.RenderLoopEnabled = false; for (int k = 0; k < 4; k++) { await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); if (map.Visible && map.Painting && map.IsVisibleInTree()) k = 0; } RenderingServer.RenderLoopEnabled = true; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw); GetViewport().GetTexture().GetImage().SavePng(Path.Combine(folder, name + ".png")); GD.Print(name); }
+        async Task Shot(string name) { RenderingServer.RenderLoopEnabled = false; for (int k = 0; k < 4; k++) { await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); if (map.Visible && map.Painting && map.IsVisibleInTree()) k = 0; } RenderingServer.RenderLoopEnabled = true; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); QueueRedraw(); await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw); GetViewport().GetTexture().GetImage().SavePng(Path.Combine(folder, name + ".png")); GD.Print(name); }
         async Task Rest() { RenderingServer.RenderLoopEnabled = false; do await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); while (busy); RenderingServer.RenderLoopEnabled = true; }
         Speak(a.ElementAtOrDefault(3) == "pl"); await Shot("00-start"); Begin(() => NewWorld(uint.Parse(a.ElementAtOrDefault(1) ?? "7"), int.Parse(a.ElementAtOrDefault(2) ?? "150000"), 3), T("Making a world.")); await Rest(); await Shot("01-choose");
         if (a.ElementAtOrDefault(4) == "map") { foreach (var m in new[] { MapMode.Realms, MapMode.Land }) { map.Mode = m; await Shot("5-" + m); } map.Mode = MapMode.Realms; await map.Tour(Shot); GetTree().Quit(); return; }

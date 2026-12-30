@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
   pull_request:
-    paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh']
+    paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh', 'tools/dev/try-android.sh', 'icons/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,9 @@ jobs:
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
+    env:
+      # The certificate of the key that signs the Android app. Phones refuse an update signed with any other.
+      CERTIFICATE: 7959a13e2733f8bc9b50a58276562dcaf38dbdbc0e4d287475244cb2023a0f12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -36,7 +39,9 @@ jobs:
           base=$(sed -n 's/^application\/short_version="\(.*\)"/\1/p' export_presets.cfg)
           last=$(git ls-remote --tags origin "v$base.*" | sed -n "s/.*refs\/tags\/v$base\.\([0-9][0-9]*\)$/\1/p" | sort -n | tail -1)
           version=$base.$(( ${last:--1} + 1 )); echo "version=$version" | tee -a "$GITHUB_OUTPUT"
-          sed -i "s/^\(application\/\(short_\)\?version=\).*/\1\"$version\"/" export_presets.cfg; grep version= export_presets.cfg
+          sed -i "s/^\(application\/\(short_\)\?version=\).*/\1\"$version\"/" export_presets.cfg
+          # Android compares a whole number, which must grow: 1.0.7 is 1000007
+          IFS=. read -r a b c <<< "$version"; sed -i -e "s/^version\/name=.*/version\/name=\"$version\"/" -e "s/^version\/code=.*/version\/code=$(( a * 1000000 + b * 1000 + c ))/" export_presets.cfg; grep -E '^(application/.*version|version/.*)=' export_presets.cfg
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -44,9 +49,33 @@ jobs:
             ~/.local/bin/godot
             ~/.local/share/godot/export_templates
           key: godot-export-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup.sh') }}
-      - run: tools/setup.sh --export
+      - run: tools/setup.sh --android
       - run: tools/export-mac.sh
       - run: tools/export-windows.sh
+      - name: The Android app, signed
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: millionlives
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+        run: |
+          key=$RUNNER_TEMP/android.keystore; export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$key; trap 'rm -f "$key"' EXIT
+          if [ -n "$KEY" ]; then base64 -d <<< "$KEY" > "$key"
+          elif [ $PUBLISH = true ]; then echo "::error::The secrets ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD are missing. See docs/DEVELOPMENT.md"; exit 1
+          else # a pull request from a fork, or before the secrets were there: any key will do to try the app
+            echo "::warning::Signed with a key made up for this run, because the secret ANDROID_KEYSTORE is not there"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$key" -storepass "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" -alias millionlives -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Only for a try"
+          fi
+          tools/export-android.sh; tools/export-android.sh --try
+          said=$("$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs "build/A Million Lives.apk"); echo "$said"
+          if [ -n "$KEY" ] && ! grep -q "$CERTIFICATE" <<< "$said"; then echo "::error::This is not the key that signed the versions before"; exit 1; fi
+          mkdir build/android; mv "build/A Million Lives.apk" build/android/A-Million-Lives-android.apk; mv "build/A Million Lives to try.apk" build/android/try.apk
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android
+          path: build/android
+          retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unsigned
@@ -105,8 +134,41 @@ jobs:
           path: ${{ env.FILE }}
           retention-days: 7
 
+  # Emulators on GitHub are PCs, and players have ARM phones. So the app is built twice from the same files, and the one for PCs is tried.
+  try-android:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android
+          path: android
+      - name: An emulator nobody sees
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          bin=$ANDROID_HOME/cmdline-tools/latest/bin; image="system-images;android-30;aosp_atd;x86_64"
+          (yes || true) | "$bin/sdkmanager" platform-tools emulator "$image" > /dev/null
+          echo no | "$bin/avdmanager" create avd -n phone -k "$image"
+          printf 'hw.ramSize=4096\nhw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\ndisk.dataPartition.size=4G\n' >> "${ANDROID_AVD_HOME:-$HOME/.android/avd}/phone.avd/config.ini"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-snapshot -no-boot-anim -no-metrics -gpu swangle_indirect > emulator.txt 2>&1 &
+          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { cat emulator.txt; exit 1; }
+      - name: Does it start and play?
+        run: tools/dev/try-android.sh android/try.apk tried
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tried-android
+          path: tried
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ready-android
+          path: android/A-Million-Lives-android.apk
+          retention-days: 7
+
   publish:
-    needs: [build, try]
+    needs: [build, try, try-android]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -126,13 +188,15 @@ jobs:
           **Mac** (macOS 13 on Apple silicon, 12 on Intel): unpack the `mac` file and drag the app to Applications. The first time macOS refuses to open it: go to System Settings > Privacy & Security and press **Open Anyway**.
 
           **Windows** (64-bit): unpack the whole `windows` file and start `A Million Lives.exe` in its folder. If Windows warns about an unknown publisher, press **More info**, then **Run anyway**.
+
+          **Android** (a 64-bit phone): open the `android` file on the phone, and allow the installation when it asks.
           X
-          gh release create "v$VERSION" A-Million-Lives-*.zip --target "$GITHUB_SHA" --title "A Million Lives $VERSION" --notes-file notes.md --generate-notes
+          gh release create "v$VERSION" A-Million-Lives-*.zip A-Million-Lives-android.apk --target "$GITHUB_SHA" --title "A Million Lives $VERSION" --notes-file notes.md --generate-notes
       - name: Do the links of the website lead to this release?
         run: |
-          for s in mac windows; do
+          for s in mac.zip windows.zip android.apk; do
             for try in 1 2 3 4 5 6; do
-              to=$(curl -sI "https://github.com/$GH_REPO/releases/latest/download/A-Million-Lives-$s.zip" | tr -d '\r' | sed -n 's/^location: //Ip'); echo "$to"
+              to=$(curl -sI "https://github.com/$GH_REPO/releases/latest/download/A-Million-Lives-$s" | tr -d '\r' | sed -n 's/^location: //Ip'); echo "$to"
               if [[ $to == */releases/download/v$VERSION/* ]] && curl -fsSIL -o /dev/null "$to"; then continue 2; fi; sleep 5
             done
             echo "::error::The link for $s does not lead to v$VERSION"; exit 1
