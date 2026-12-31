@@ -178,7 +178,7 @@ There are three: lord of a village, lord of a county, ruler. A county comes with
 - A ruler who is not played looks for a war only when at peace, not worn out, and with more than 8,000 pence in the treasury. Ambition and courage make it likelier.
 - What tempts them: a disliked and smaller neighbour, land that was once theirs, land of their own people, land of another faith if their own is zealous, and an enemy who is already at war.
 - A war has one **goal**, a province, and a cause: border land, an old claim, faith, rebellion, the union of a people, or an alliance.
-- Allies of the attacked join with 55%, if they are at peace themselves and not ruled by a player.
+- Allies of the attacked join with 55%, if they are at peace themselves, can reach the attacker and are not ruled by a player.
 - *The player* needs 3,000 pence in the treasury, no truce, and a common border.
 
 ### The armies
@@ -205,7 +205,8 @@ It is positive when the attacker is ahead. The diary of every war keeps each cha
 | A battle is won | 11 to 21, the more the clearer it is |
 | A province falls | 11, a capital 24 |
 | Own land is freed | 7 |
-| Nowhere to advance | the score shrinks by 3% a month |
+| Nowhere to advance, and nobody holds any land of the other | the score shrinks by 3% a month |
+| All land within reach is held (see below) | raised to 26, if it was less |
 | The whole realm is occupied | 100 |
 
 A battle fought by the player counts 9 to 20, or 4 for slipping away beforehand.
@@ -218,9 +219,13 @@ A battle fought by the player counts 9 to 20, or 4 for slipping away beforehand.
 | The score is decided | above 62 | above 95 |
 | Both are tired | after 14 months, if their weariness together is above 0.55: 7% a month | never |
 | It has lasted too long | after 60 months | after 120 months |
-| Nowhere to advance | after 20 months | after 20 months |
+| All land within reach is held | after 6 quiet months | after 6 quiet months |
+| Nowhere to advance | after 20 months, the last 6 of them quiet | the same |
+| Neither can reach the other | after 6 quiet months | after 6 quiet months |
 
-"Nowhere to advance" means that the side that presses has no land of the enemy beside its own or beside what it has taken. This happens across the sea, or when everything within reach is already occupied.
+"Nowhere to advance" means that the side that presses has no land of the enemy beside its own or beside what it has taken. Armies cross the sea where a sea route joins two provinces.
+
+If that side is ahead, holds some land of the enemy and has lost none of its own, it has taken **all land within reach**. After half a year in which no battle was fought and no province changed hands it gets its peace, and keeps at least one province (`Stuck`). Until then the other side can still strike back.
 
 *The player* may ask for peace. It is always accepted when either side leads by more than 20. Otherwise the chance is 35%, and more if the other side is weary.
 
