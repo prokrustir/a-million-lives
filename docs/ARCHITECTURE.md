@@ -17,6 +17,8 @@ Each layer sees only those above it. `Sim`, `Game` and `Main` are partial classe
 
 ## The engine
 
+What the rules are, with their numbers, stands in [RULES.md](RULES.md); this is where they live.
+
 `Sim.Create(seed, people, …)` makes land, realms, towns and everybody in them. `Sim.Tick()` passes one month for everybody. `game/` calls it, once a month, whether anybody is played or not.
 
 | File | Subject |

@@ -115,6 +115,6 @@ Founding, hired soldiers and the record of battles are in `game/Estate.cs`, cult
 
 ### The tests
 
-`tools/test.sh` runs them all. `docs/DEVELOPMENT.md` describes them, and everything else about building, pictures, the Polish texts and the Mac app. `docs/ARCHITECTURE.md` describes the code.
+`tools/test.sh` runs them all. `docs/DEVELOPMENT.md` describes them, and everything else about building, pictures, the Polish texts and the Mac app. `docs/ARCHITECTURE.md` describes the code, and `docs/RULES.md` the rules of the world with their numbers.
 
 The typefaces in `fonts/` are Alegreya Sans and Grenze Gotisch, under the SIL Open Font License.
