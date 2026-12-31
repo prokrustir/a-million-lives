@@ -149,7 +149,7 @@ public static partial class Sim
             case 11: cool = By(0.15f, 0.25f, 0.4f); foreach (var v in provs) v.weather = Max(v.weather - cool, 0.25f); n = live.Count; Event(E_VOLCANO, 2, (int)(cool * 100f)); break;
             case 12: foreach (int t in l) { foreach (int i in Folk(t)) if (!P(i).IsPlayer && x < 12 && r.Chance(By(0.25f, 0.6f, 1f))) { P(i).faith = (byte)x; n++; } setts[t].faith = Math.Min(x, 11); } break;
             case 13: foreach (int t in l) foreach (int i in Folk(t)) if (P(i).Body > 14f) { P(i).wealth += By(200f, 1000f, 5000f); n++; } break;
-            case 14: foreach (int t in l) foreach (int i in Folk(t)) { ref var y = ref P(i); if (y.Female && y.preg == 0 && y.spouse != NONE && y.Body > 17f && y.Body < 44f && !y.Has(PLAYER | VOW) && (y.cond & BARREN) == 0 && r.Chance(By(0.25f, 0.5f, 0.9f))) { y.preg = 1; n++; } } break;
+            case 14: foreach (int t in l) foreach (int i in Folk(t)) { ref var y = ref P(i); if (y.Female && y.preg == 0 && y.spouse != NONE && y.Body > 17f && y.Body < 44f && !y.Has(PLAYER | VOW) && (y.cond & BARREN) == 0 && r.Chance(By(0.25f, 0.5f, 0.9f))) { Conceive(i, y.spouse); n++; } } break;
             case 15:
                 if (covens.Count >= 12 || covens.Exists(c => LandOf(c) == home)) break;
                 FoundCult(s, Math.Clamp(x, 0, 3), NONE).power = By(10f, 45f, 85f); foreach (int i in Folk(s)) if (OpenTo(i) && r.Chance(By(0.02f, 0.06f, 0.15f))) { P(i).Set(CULTIST); n++; }

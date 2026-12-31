@@ -212,11 +212,11 @@ public static partial class Game
                 if (G.preg.m == 4) Say(T("You feel the child quicken."), "good");
                 if (G.preg.m > 9)
                 {
-                    var fa = G.preg.fa; G.preg = null; p.lastb = Month();
+                    var fa = G.preg.fa; bool wed = G.preg.wed; G.preg = null; p.lastb = Month();
                     if (Chance(0.03)) { Say(T("The child was stillborn."), "bad"); Mood(-25); }
                     else
                     {
-                        var c = Sim.Birth(G.id, fa != NONE && fa < Sim.peopleCount ? fa : NONE); P(c).Set(PINNED); G.newborn = c; if (fa != NONE && fa != p.spouse && Alive(p.spouse)) G.natural = c;
+                        var c = Sim.Birth(G.id, fa != NONE && fa < Sim.peopleCount ? fa : NONE, wed); P(c).Set(PINNED); G.newborn = c; if (fa != NONE && Natural(c) && Alive(p.spouse)) G.natural = c;
                         int me = G.id; if (fa != NONE) Tell(fa, () => T($"{NameOf(me)} has borne you a {(P(c).Has(FEMALE) ? "daughter" : "son")}."), "good", () => Mood(14));
                         Say(T($"After a long labour you bear a {(P(c).Has(FEMALE) ? "daughter" : "son")}, {NameOf(c)}."), "good");
                         Mood(14);
@@ -232,7 +232,7 @@ public static partial class Game
                 var wish = G.flags["nochild"] != 0 ? 0.15 : 1;
                 if (f != NONE && P(f).folk == p.folk && Chance((f == p.spouse ? 0.06 : 0.02) * wish * (b < 30 ? 1 : b < 38 ? 0.7 : 0.2)))
                 {
-                    G.preg = new Pregnancy { m = 1, fa = f };
+                    G.preg = new Pregnancy { m = 1, fa = f, wed = f == p.spouse };
                     Say(f == p.spouse ? T("You are with child.") : T($"You are with child, and {NameOf(f)} is the father."), "good");
                 }
             }

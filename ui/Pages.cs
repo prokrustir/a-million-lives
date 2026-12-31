@@ -205,8 +205,12 @@ public partial class Main
         add(L.Title(T("Your family")));
         void branch(int i, int deep)
         {
-            add(L.Margin(Row(i, i == G.id ? "you" : "")!, deep * 24, 0, 0, 0)); int s = P(i).spouse; if (s != NONE) add(L.Margin(Row(s, T($"married to {NameOf(i)}"))!, deep * 24 + 12, 0, 0, 0));
-            if (deep < 4) foreach (int c in Children(i).Take(14)) branch(c, deep + 1);
+            add(L.Margin(Row(i, i == G.id ? "you" : "")!, deep * 24, 0, 0, 0));
+            foreach (var (with, kids) in Households(i))
+            {
+                if (with != NONE && (kids.Count > 0 && deep < 4 || with == P(i).spouse)) add(L.Margin(Row(with, with == P(i).spouse ? T($"married to {NameOf(i)}") : kids.Count == 1 ? T($"a child with {NameOf(i)}") : T($"children with {NameOf(i)}"))!, deep * 24 + 12, 0, 0, 0));
+                if (deep < 4) foreach (int c in kids) branch(c, deep + 1);
+            }
         }
         branch(top, 0); if (G.dynasty.Count > 0) { add(L.Section(T("Lives you have lived"))); foreach (var d in G.dynasty.AsEnumerable().Reverse()) add(Record(d), L.Gap(4)); }
     }

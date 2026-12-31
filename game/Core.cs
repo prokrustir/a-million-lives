@@ -37,6 +37,13 @@ public static partial class Game
     public static int RealmOf(Soul p) => ProvOf(p).realm;
     public static bool Alive(int i) => i >= 0 && i < Sim.peopleCount && Sim.people[i].Alive;
     public static List<int> Children(int i) => Sim.Children(i);
+    /// <summary>The children by their other parent: first those of whom no other parent is known, then those of the husband or wife, who is there also without any, then the rest.</summary>
+    public static List<(int With, List<int> Kids)> Households(int i)
+    {
+        bool f = P(i).Has(Defs.FEMALE); int mate = P(i).spouse; var by = Children(i).Take(14).GroupBy(c => f ? P(c).father : P(c).mother).Select(g => (g.Key, g.ToList())).ToList();
+        if (mate != Defs.NONE && !by.Exists(h => h.Key == mate)) by.Add((mate, new()));
+        return by.OrderBy(h => h.Key == Defs.NONE ? 0 : h.Key == mate ? 1 : 2).ToList();
+    }
     public static List<int> Siblings(int i) => Sim.Siblings(i);
     static List<int> Roads(int q) => Sim.adj[q].Select(e => e.To).ToList();
     static bool RealmStands(int r) => r >= 0 && r < Sim.realms.Count && R(r).alive;
