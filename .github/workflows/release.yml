@@ -150,8 +150,9 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
           bin=$ANDROID_HOME/cmdline-tools/latest/bin; image="system-images;android-30;aosp_atd;x86_64"
           (yes || true) | "$bin/sdkmanager" platform-tools emulator "$image" > /dev/null
+          export ANDROID_AVD_HOME=$RUNNER_TEMP/avd; mkdir -p "$ANDROID_AVD_HOME" # else avdmanager follows XDG_CONFIG_HOME, which GitHub sets, to another folder
           echo no | "$bin/avdmanager" create avd -n phone -k "$image"
-          printf 'hw.ramSize=4096\nhw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\ndisk.dataPartition.size=4G\n' >> "${ANDROID_AVD_HOME:-$HOME/.android/avd}/phone.avd/config.ini"
+          printf 'hw.ramSize=4096\nhw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-snapshot -no-boot-anim -no-metrics -gpu swangle_indirect > emulator.txt 2>&1 &
           timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { cat emulator.txt; exit 1; }
       - name: Does it start and play?
