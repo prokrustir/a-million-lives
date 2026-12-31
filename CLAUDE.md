@@ -2,7 +2,7 @@
 
 A medieval fantasy world of about a million simulated people. The player picks any one of them and lives their life, month by month, then goes on as an heir. Godot 4.8 (.NET) and C# 12 on .NET 10. The game speaks English and Polish. No network, no packages beyond the Godot SDK.
 
-`README.md` is written for players. For the code read `docs/ARCHITECTURE.md`; for tools, the container, tests and release `docs/DEVELOPMENT.md`; for what exists, what is untested and what could come next `docs/STATUS.md`.
+`README.md` is written for players. For the code read `docs/ARCHITECTURE.md`; for how the world behaves `docs/RULES.md`; for tools, the container, tests and release `docs/DEVELOPMENT.md`; for what exists, what is untested and what could come next `docs/STATUS.md`.
 
 ## Commands
 
@@ -28,6 +28,7 @@ tools/approve.sh                  # only a person, on a Mac or Windows: tries th
 - Every text a player sees goes through `T(...)`, in English, and gets its Polish in `translate/extra.txt`. Never edit `data/polish.txt` or `web/web/polish*.txt` by hand.
 - Whatever stands on a page is also read aloud to language models by `ui/Reader.cs`. Build pages from the parts in `ui/Look.cs` and that works by itself. Use a tooltip where a picture alone would say it.
 - Long work runs off the main thread through `Main.Work(...)`. Do not touch nodes there.
+- `docs/RULES.md` tells players and makers how the world behaves, with its numbers. Whoever changes a rule or one of those numbers changes it there too, in the same pull request.
 - New rules of the world get a check in `tests/`; new pages get a look in a tour. Look at the pictures in both languages.
 
 ## Style
