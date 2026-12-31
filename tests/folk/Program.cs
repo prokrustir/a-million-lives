@@ -107,26 +107,28 @@ for (int n = 0; n < 400000 && clock.Elapsed.TotalSeconds < 45; n++)
 Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen, {scenes.Values.Sum(h => h.Count)} answers. Never: {string.Join(", ", Game.SceneTitles.Where(t => !scenes.ContainsKey(t)))}");
 // ---- a child has the father it was conceived by, also when he is dead or gone before the birth, and it stands beside him in the family
 {
-    int late = 0, left = 0;
+    int late = 0, left = 0, w = NONE, man = NONE; int now(int i) => i == NONE ? NONE : Sim.remap![i]; void renumber() { w = now(w); man = now(man); } Sim.Renumbered += renumber; // people get new numbers when the dead are cleared away
     foreach (bool wed in new[] { true, false }) foreach (bool dies in new[] { true, false }) for (int n = 0; n < 12; n++)
     {
         if (wed && !dies) break; // nobody parts from a husband
-        int w = Sim.live.Where(i => Sim.people[i] is { Female: true, preg: 0, title: 0, Body: > 18f and < 40f } x && (wed ? x.spouse != NONE && Sim.people[x.spouse].folk == x.folk && Sim.people[x.spouse].title == 0 : x.spouse == NONE && x.lover == NONE)).Skip(dice.Next(60)).FirstOrDefault(NONE); if (w == NONE) break;
-        int man = wed ? Sim.people[w].spouse : Sim.live.Where(i => Sim.people[i] is { Female: false, spouse: NONE, lover: NONE, title: 0, Body: > 18f and < 50f } x && x.folk == Sim.people[w].folk && !Sim.Kin(i, w)).Skip(dice.Next(60)).FirstOrDefault(NONE); if (man == NONE) break;
+        man = NONE; w = Sim.live.Where(i => Sim.people[i] is { Female: true, preg: 0, title: 0, Body: > 18f and < 40f } x && (wed ? x.spouse != NONE && Sim.people[x.spouse].folk == x.folk && Sim.people[x.spouse].title == 0 : x.spouse == NONE && x.lover == NONE)).Take(60).ToArray() is { Length: > 0 } some ? some[dice.Next(some.Length)] : NONE; if (w == NONE) break;
+        man = wed ? Sim.people[w].spouse : Sim.live.Where(i => Sim.people[i] is { Female: false, spouse: NONE, lover: NONE, title: 0, Body: > 18f and < 50f } x && x.folk == Sim.people[w].folk && !Sim.Kin(i, w)).Take(60).ToArray() is { Length: > 0 } men ? men[dice.Next(men.Length)] : NONE; if (man == NONE) break;
         if (!wed) { Sim.people[w].lover = man; Sim.people[man].lover = w; }
-        int kids = Sim.Children(w).Count; bool played = n % 3 == 0; Sim.Conceive(w, man); if (played) Game.NewLife(w);
+        int since = Sim.month, c = NONE; bool played = n % 3 == 0; Sim.Conceive(w, man); if (played) Game.NewLife(w);
         if (dies) Sim.Kill(man, C_AGE); else Sim.people[w].lover = Sim.people[man].lover = NONE;
         if (n % 3 == 1) { using var file = new MemoryStream(); Sim.Save(new BinaryWriter(file)); file.Position = 0; Sim.Load(new BinaryReader(file)); }
-        for (int m = 0; m < 11 && Game.Alive(w) && Sim.Children(w).Count == kids; m++) { Sim.people[w].health = 90; Sim.people[w].ill = 0; if (!played) { Sim.people[w].spouse = NONE; Sim.Tick(); } else { Game.G.pending = null; Game.Step(); } }
-        if (played) Game.Leave(); if (Sim.Children(w).Count == kids) continue; int c = Sim.Children(w)[^1]; if (dies) late++; else left++;
+        for (int m = 0; m < 11 && c == NONE && Game.Alive(w); m++) { Sim.people[w].health = 90; Sim.people[w].ill = 0; if (!played) { Sim.people[w].spouse = NONE; Sim.Tick(); } else { Game.G.pending = null; Game.Step(); } if (w != NONE) c = Sim.Children(w).FirstOrDefault(k => Sim.people[k].birth > since, NONE); }
+        if (played) Game.Leave(); if (c == NONE) continue; if (dies) late++; else left++;
         if (Sim.people[c].father != man) Fault($"father forgotten: wed {wed}, dead {dies}, played {played}"); if (Sim.people[c].Has(BASTARD) == wed) Fault($"lawful or not: wed {wed}, dead {dies}, played {played}");
         if (!Game.Households(w).Exists(h => h.With == man && h.Kids.Contains(c)) || !Game.Households(man).Exists(h => h.With == w && h.Kids.Contains(c))) Fault("a parent is missing from the family");
     }
+    Sim.Renumbered -= renumber;
+    int unknown(int i) => Game.Households(i).Where(h => h.With == NONE).Sum(h => h.Kids.Count);
     // the dead of the player's family are not cleared away with the others
     int me = Sim.live.First(i => Sim.people[i] is { spouse: not NONE, mother: not NONE, father: not NONE } x && Game.Alive(x.mother) && Sim.Children(i).Count > 1); Game.NewLife(me);
-    Sim.Kill(Sim.live.Last(i => Game.Alive(i) && !Sim.people[i].Has(PINNED)), C_AGE); Sim.Kill(Sim.people[me].mother, C_AGE); Sim.Kill(Sim.people[me].spouse, C_AGE); int before = Sim.peopleCount, had = Game.Households(me).Sum(h => h.Kids.Count);
+    Sim.Kill(Sim.live.Last(i => Game.Alive(i) && !Sim.people[i].Has(PINNED)), C_AGE); Sim.Kill(Sim.people[me].mother, C_AGE); Sim.Kill(Sim.people[me].spouse, C_AGE); int before = Sim.peopleCount, had = Game.Households(me).Sum(h => h.Kids.Count), lost = unknown(me);
     void engine(string name, params object[] with) => typeof(Sim).GetMethod(name, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)!.Invoke(null, with); engine("Reindex"); engine("Compact", 0); me = Sim.player;
-    if (Sim.peopleCount >= before) Fault("nobody was cleared away"); if (Sim.people[me].mother == NONE) Fault("the player's dead mother is gone"); if (Game.Households(me) is var hs && (hs.Sum(h => h.Kids.Count) != had || hs.Exists(h => h.With == NONE && h.Kids.Count > 0))) Fault("the player's dead husband or wife is gone");
+    if (Sim.peopleCount >= before) Fault("nobody was cleared away"); if (Sim.people[me].mother == NONE) Fault("the player's dead mother is gone"); if (Game.Households(me).Sum(h => h.Kids.Count) != had || unknown(me) != lost) Fault("the player's dead husband or wife is gone");
     Game.Leave();
     Chains("late births"); Console.WriteLine($"{late} children born after their father’s death, {left} after their parents parted"); if (late < 10 || left < 4) Fault("too few births to judge by");
 }
