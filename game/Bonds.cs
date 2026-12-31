@@ -36,7 +36,7 @@ public static partial class Game
         if (G.secret.Contains(i) && !MyBlood(i)) add("claim", T("Claim them as your own"), T("Tell the world whose child this is"), null);
         if (MyBlood(i))
         {
-            if (Natural(i) && !Owned(i)) add("own", T("Own them as your child"), T("They take your name, but may not inherit a title"), null);
+            if (Natural(i) && !Owned(i)) add("own", T("Own them as your child"), T("They take your name, but may not inherit from you"), null);
             if (Natural(i)) add("legit", LegitCost() > 0 ? T($"Have them made lawful ({Coin(LegitCost())})") : T("Declare them lawful"), T("Your name, your rank, and a place among your heirs"), LegitOdds());
             if (!Wellborn(q.cls) && (Wellborn(p.cls) || Alive(p.spouse) && Wellborn(P(p.spouse).cls)) && !Natural(i)) add("raise", T($"Have them received among the nobility ({Coin(Scale() * 20)})"), T("Your house stands surety for them, and for their children"), RaiseOdds());
             if (q.cls < FREE && p.cls >= FREE) add("buykin", T($"Buy their freedom ({Coin(Scale() * 12)})"), T("Nobody of your blood should belong to anyone"), null);
@@ -147,7 +147,7 @@ public static partial class Game
             Test(T("Say that the child came early"), "Charm", Ability(CHA) * 0.7 + BondWith(home).v * 0.3 + 12, 46, () => { Sim.SetFather(c, home); P(c).Set(BASTARD, false); P(c).cls = Math.Max(P(c).cls, P(home).cls == CLERGY ? TOWN : P(home).cls); P(c).surname = P(home).surname; G.secrets++; return T($"{NameOf(home)} takes {n} to the window, looks for a long time, and smiles."); }, () => { Bond(home, -45); Fame(-5); return T("The midwife is asked, and the midwife cannot lie."); }),
             Option(T("Tell the truth"), () => { Bond(home, -40); if (Alive(other)) Bond(other, 15); Fame(-5); Ability(HON, 2); return T("It is said, and cannot be put back. The child sleeps through it."); }));
         return Scene(T("A child of yours"), T($"{NameOf(other)} has come with {n} in a shawl, and does not ask for anything. That is the worst of it."),
-            Option(T("Own the child before witnesses"), () => BondDeed("own", c), T("They take your name, but may not inherit a title")),
+            Option(T("Own the child before witnesses"), () => BondDeed("own", c), T("They take your name, but may not inherit from you")),
             Option(T("Send money, and say nothing"), () => { Gain(-Math.Min(Money(), Scale() * 3)); if (Alive(other)) Bond(other, 6); return T("Every quarter day a boy carries a purse across the town. Everyone knows the boy."); }),
             Option(T("Say that it is not yours"), () => { if (Alive(other)) Bond(other, -55); Bond(c, -40); Ability(HON, -3); Fame(-3); return T("She looks at you, and at the child, and at you. Then she goes."); }));
     }

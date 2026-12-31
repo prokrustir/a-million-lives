@@ -174,6 +174,7 @@ public static partial class Sim
         for (int c = P(i).child; c != NONE; c = f ? P(c).sibm : P(c).sibf) v.Add(c);
         v.Reverse(); return v;
     }
+    static bool Lawful(int i) => !P(i).Has(BASTARD);
     static List<int> LivingChildren(int i) { var v = Children(i); v.RemoveAll(c => !P(c).Alive); return v; }
     public static List<int> Siblings(int i)
     {
@@ -221,10 +222,10 @@ public static partial class Sim
         if (x.title >= 2) Event(E_DEATH, x.title == 3 ? 2 : 0, i, cause, x.title, x.tid);
     }
 
-    /// <summary>A third to the widow, the rest to the children; landed families keep the estate together, others divide it.</summary>
+    /// <summary>A third to the widow, the rest to the lawful children; landed families keep the estate together, others divide it. Those born out of wedlock get nothing until they are made lawful.</summary>
     static void Bequeath(int i, int widow, List<int> hs)
     {
-        ref var x = ref P(i); float money = x.wealth, land = x.land; x.wealth = 0f; x.land = 0f;
+        ref var x = ref P(i); float money = x.wealth, land = x.land; x.wealth = 0f; x.land = 0f; hs = hs.Where(Lawful).ToList();
         if (!(money > 0f) && !(land > 0f)) return;
         if (widow != NONE)
         {
@@ -241,7 +242,7 @@ public static partial class Sim
         }
         else if (widow == NONE)
         {
-            foreach (int s in Siblings(i)) if (P(s).Alive) { P(s).wealth += money; P(s).land += land; return; }
+            foreach (int s in Siblings(i).Where(Lawful)) if (P(s).Alive) { P(s).wealth += money; P(s).land += land; return; }
             RealmOf(x.sett).treasury += money * 0.5f;
         }
     }

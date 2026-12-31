@@ -105,23 +105,24 @@ public static partial class Sim
         if (law is 0 or 2 or 3) c = c.OrderBy(k => P(k).Female); else if (law == 4) c = c.OrderBy(k => !P(k).Female);
         foreach (int k in c)
         {
-            if (P(k).Has(BASTARD)) continue;
+            if (!Lawful(k)) continue;
             if (CanInherit(k)) to.Add(k);
             Line(k, law, depth + 1, to); if (to.Count > 12) return;
         }
     }
+    /// <summary>Who inherits a title: the line of the dead, then brothers and sisters, then aunts and uncles, each with their line. Whoever was born out of wedlock is passed over everywhere, with all who come after them.</summary>
     public static int Heir(int i, int law)
     {
         var v = new List<int>(); Line(i, law, 0, v);
-        if (law == 3) foreach (int k in Siblings(i).Concat(v).Where(k => CanInherit(k) && !P(k).Female).OrderBy(k => P(k).birth)) return k;
+        if (law == 3) foreach (int k in Siblings(i).Where(Lawful).Concat(v).Where(k => CanInherit(k) && !P(k).Female).OrderBy(k => P(k).birth)) return k;
         foreach (int k in v) if (k != i) return k;
-        var s = Siblings(i).OrderBy(k => P(k).Female).ThenBy(k => P(k).birth).ToList();
+        var s = Siblings(i).Where(Lawful).OrderBy(k => P(k).Female).ThenBy(k => P(k).birth).ToList();
         foreach (int k in s) if (CanInherit(k)) return k;
         foreach (int k in s) { v.Clear(); Line(k, law, 1, v); if (v.Count > 0) return v[0]; }
         for (int t = 0; t < 2; t++)
         {
             int m = t == 0 ? P(i).father : P(i).mother; if (m == NONE) continue;
-            foreach (int k in Siblings(m)) { if (CanInherit(k) && P(k).Body < 60f) return k; v.Clear(); Line(k, law, 2, v); if (v.Count > 0) return v[0]; }
+            foreach (int k in Siblings(m).Where(Lawful)) { if (CanInherit(k) && P(k).Body < 60f) return k; v.Clear(); Line(k, law, 2, v); if (v.Count > 0) return v[0]; }
         }
         return NONE;
     }

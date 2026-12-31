@@ -193,6 +193,7 @@ Without asking anybody. Rank and family cannot stop you => Bez pytania kogokolwi
 Claim them as your own => Przyznaj się do dziecka
 Tell the world whose child this is => Powiedz światu, czyje to dziecko
 Own them as your child => Uznaj za swoje dziecko
+They take your name, but may not inherit from you => Dostanie twoje nazwisko, ale nic po tobie nie odziedziczy
 They take your name, but may not inherit a title => Dostanie twoje nazwisko, ale nie odziedziczy tytułu
 Have them made lawful ({0}) => Legitymizuj ({0})
 Declare them lawful => Ogłoś, że to prawowite dziecko

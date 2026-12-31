@@ -43,10 +43,10 @@ Each section names where its rules live, so that they can be checked. Most numbe
 
 - A child is **lawful** if its parents were married when it was conceived, or are at its birth. Any other is a **bastard**.
 - A lawful child takes the father's surname and standing. A bastard takes the mother's, but if she is of rank it is only born free. Children of the clergy count as townsfolk.
-- A bastard and its descendants are passed over when titles are inherited in the direct line. **Money and land make no such difference**, see below.
+- **A bastard inherits nothing**, neither a title nor money nor land, until it is made lawful. Its descendants are passed over for titles with it. This holds for children, brothers, sisters, aunts and uncles alike (`Lawful`).
 - A lord or ruler over 40 whose living children are all natural may make the eldest lawful: 20% each August (`SonsOutOfWedlock`).
 
-*The player* may own a natural child (it gets the name, but no title), have it made lawful (name, rank and a place among the heirs), or marry the other parent, which makes their children lawful at once. A meeting with a lover leads to a child in 14% of cases where it can. If either is married, 11% of meetings are found out.
+*The player* may own a natural child (it gets the name, but inherits nothing), have it made lawful (name, rank and a place among the heirs), or marry the other parent, which makes their children lawful at once. A meeting with a lover leads to a child in 14% of cases where it can. If either is married, 11% of meetings are found out.
 
 ### What the dead leave
 
@@ -57,18 +57,18 @@ Each section names where its rules live, so that they can be checked. Most numbe
 | Husband or wife, no children | all to them | all to them |
 | Husband or wife, and children | 34% to them, the rest to the children | to the children |
 | Children only | to the children | to the children |
-| Neither | the eldest living brother or sister on the father's side, or else on the mother's | the same |
+| Neither | the eldest living lawful brother or sister on the father's side, or else on the mother's | the same |
 | Nobody | half to the crown, half is lost | lost |
 
 - **Of rank:** the first heir, the eldest son or without sons the eldest child, gets all the land and 60% of the children's money. The other 40% is shared equally by all children, the first heir among them.
 - **Everybody else:** the money is shared equally by all children, the land by the sons. Daughters share the land if there are no sons. Sons under vows do not count as sons here.
-- Natural children take part like the lawful ones.
+- Only lawful children count here, also when no others are left.
 
 An orphan under 14 goes to the home of a grown brother, sister, aunt or uncle.
 
 ### Going on as an heir
 
-*The player* chooses among the living children, natural ones too. Without any it is the grandchildren, and without those brothers, sisters, nephews and nieces (`HeirsOf`). Choosing somebody does not give them the title: that follows the law of succession.
+*The player* chooses among the living children, natural ones too. Without any it is the grandchildren, and without those brothers, sisters, nephews and nieces (`HeirsOf`). Choosing somebody does not give them the title: that follows the law of succession. A natural child who was not made lawful goes on without the title and without the money and land.
 
 The family page keeps the player's parents, grandparents, spouse and children, and whoever the children were had with, however long they are dead. Others are forgotten in time, to save memory (`Compact`).
 
@@ -152,7 +152,7 @@ There are three: lord of a village, lord of a county, ruler. A county comes with
 
 - A child who died is represented by its own children, before the next brother or sister.
 - After the direct line come brothers, sisters, and their lines, then aunts, uncles and cousins.
-- Bastards of the direct line, those under vows and the disowned are passed over. A brother or sister born out of wedlock is **not** passed over.
+- Bastards, those under vows and the disowned are passed over, wherever in the family they stand.
 - **Villages** always go to the eldest son first. **Counties** follow the law of the realm, or the eldest son where the crown is elective. An heir who already holds as much is passed over, unless played, and then somebody of standing from the place is chosen.
 - **Crowns.** If the heir already wears one, the two realms become one. If the heir is a child of the dead and over 16, the realm loses 0.05 of its stability and the new ruler starts with a legitimacy of 0.85. Otherwise it is 0.25 and 0.5.
 
