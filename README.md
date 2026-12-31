@@ -37,6 +37,13 @@ Saved worlds are in `~/Library/Application Support/Godot/app_userdata/A Million 
 
 Saved worlds are in `%APPDATA%\Godot\app_userdata\A Million Lives\saves`.
 
+## Playing on Android
+
+1. On the phone, take the newest `android` file from [Releases](https://github.com/prokrustir/a-million-lives/releases) and open it. The phone must be a 64-bit one, with Android 7 or newer.
+2. The game is not in the Play Store, so Android asks whether your browser may install apps. Allow it. If Play Protect warns you, press **More details**, then **Install anyway**.
+
+The page fills the screen, with the buttons for time and the tabs below it. **Map** is the first tab: one finger moves it, two bring it closer, and whatever you press opens in the lower half. Turn the phone on its side to see the map wide; if your phone is kept from turning, press **Turn the map**. A world of 150,000 people is the usual size there. The game saves itself every few minutes and whenever you leave it. Playing together with AI is not in this version.
+
 ## Playing together with AI
 
 Language models can live other people's lives in your world while you live yours. Open **Menu → Play together with AI**, or press *Let an AI play this person* on anybody's page. Up to six others can play at once.

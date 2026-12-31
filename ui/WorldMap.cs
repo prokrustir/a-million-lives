@@ -55,7 +55,7 @@ public partial class WorldMap : Control
     ImageTexture? cells, hues; string tintKey = "", ownInks = ""; float[] elev = []; ColorRect? floor; ShaderMaterial? paint;
     List<(int Broad, Vector2[] Line)> rivers = new();
     Vector2 centre; float zoom = 1.5f;
-    bool dragging; float moved;
+    bool dragging; float moved; readonly Dictionary<int, Vector2> fingers = new();
 
     public MapMode Mode { get => mode; set { mode = value; Tint(); QueueRedraw(); } }
     public void Show(Snapshot s) { if (now != null && now.setts.Length != s.setts.Length) { roads = null; wild.Clear(); } now = s; Tint(); QueueRedraw(); }
@@ -175,7 +175,13 @@ public partial class WorldMap : Control
         if (cells == null) return;
         switch (e)
         {
-            case InputEventMouseButton { ButtonIndex: MouseButton.Left } b: if (b.Pressed) { dragging = true; moved = 0; } else { dragging = false; if (moved < 6) Click(b.Position); } break;
+            // two fingers move the map and bring it closer; one finger comes as a mouse
+            case InputEventScreenTouch t: if (t.Pressed) fingers[t.Index] = t.Position; else fingers.Remove(t.Index); if (fingers.Count > 1) dragging = false; break;
+            case InputEventScreenDrag d when fingers.ContainsKey(d.Index):
+                if (fingers.Count != 2) { fingers[d.Index] = d.Position; break; }
+                var (a0, b0) = (fingers.Values.First(), fingers.Values.Last()); fingers[d.Index] = d.Position; var (a1, b1) = (fingers.Values.First(), fingers.Values.Last());
+                centre -= ((a1 + b1) - (a0 + b0)) / 2 / zoom; ZoomAt((a1 + b1) / 2, Math.Clamp(a1.DistanceTo(b1) / Math.Max(1, a0.DistanceTo(b0)), 0.5f, 2)); break;
+            case InputEventMouseButton { ButtonIndex: MouseButton.Left } b: if (b.Pressed) { dragging = fingers.Count < 2; moved = dragging ? 0 : 999; } else { dragging = false; if (moved < (Look.Phone ? 12 : 6)) Click(b.Position); } break;
             case InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.WheelUp } b: ZoomAt(b.Position, 1 + 0.15f * Math.Max(0.2f, b.Factor)); break;
             case InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.WheelDown } b: ZoomAt(b.Position, 1 / (1 + 0.15f * Math.Max(0.2f, b.Factor))); break;
             case InputEventMouseMotion m when dragging: centre -= m.Relative / zoom; moved += m.Relative.Length(); QueueRedraw(); break;
@@ -185,7 +191,7 @@ public partial class WorldMap : Control
     }
     void Click(Vector2 at)
     {
-        int best = -1; float near = 16;
+        int best = -1; float near = Look.Phone ? 26 : 16;
         if (now != null) for (int i = 0; i < now.setts.Length; i++) { if (!Shown(i)) continue; var (x, y) = Spot(i); float d = (ToScreen(x, y) - new Vector2(0, 4)).DistanceTo(at); if (d < near) { near = d; best = i; } }
         if (best >= 0) { SettlementPicked?.Invoke(best); return; }
         var w = ToWorld(at); int v = ProvinceAt(w.X, w.Y); if (v >= 0) ProvincePicked?.Invoke(v);

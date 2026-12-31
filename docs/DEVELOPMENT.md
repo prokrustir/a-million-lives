@@ -40,7 +40,7 @@ A program in the container cannot reach the game on the Mac: the game listens on
 
 They only find what breaks: exceptions, broken numbers, holes in texts. Whether the world is sensible, judge from `world`; whether a page looks right, from pictures.
 
-GitHub runs them after every push, on Linux, Windows and macOS, and a `look` tour in both languages on Linux (`.github/workflows/test.yml`). The pictures are kept with the run, under Artifacts. The tour paints the land as the Mac does (`LIVES_SLATE=1`), but a Mac's own graphics are not tried there.
+GitHub runs them after every push, on Linux, Windows and macOS, and a `look` and a `phone` tour in both languages on Linux (`.github/workflows/test.yml`). The pictures are kept with the run, under Artifacts. The tour paints the land as the Mac does (`LIVES_SLATE=1`), but a Mac's own graphics are not tried there.
 
 **Before a merge into `main`** the branch is also tried by hand on a real Mac and a real Windows machine, because the repository is public and GitHub must not run strangers' code on ours:
 
@@ -94,9 +94,32 @@ Godot's own signer, on Linux, writes a signature that new versions of macOS refu
 
 `tools/export-windows.sh` makes `build/A Million Lives for Windows.zip`, also on Linux, after the same `tools/setup.sh --export`. It is not signed.
 
+## The Android app
+
+```bash
+tools/setup.sh --android      # needs a JDK 17 or newer
+export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/path/to/million-lives.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=millionlives GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=...
+tools/export-android.sh       # build/A Million Lives.apk
+```
+
+If Godot was used here before, the paths of the JDK and of the Android SDK must stand in its Editor Settings, under Export > Android. Otherwise it takes `JAVA_HOME` and `ANDROID_HOME`.
+
+**The key** must never change or get lost: phones take an update only when it is signed with the same one. It is not in the repository. GitHub has it in two secrets, `ANDROID_KEYSTORE` (the file in base64) and `ANDROID_KEYSTORE_PASSWORD`; `release.yml` knows its certificate and refuses another. Without the secrets a pull request is tried with a key made up for that run, and a release stops.
+
+```bash
+base64 < million-lives.keystore | gh secret set ANDROID_KEYSTORE
+gh secret set ANDROID_KEYSTORE_PASSWORD      # asks for it
+```
+
+Everything that differs on a phone hangs on `Look.Phone` and is mostly in `ui/Phone.cs`. To see it on a computer, set `LIVES_PHONE=2`, or run `tools/dev/tour.sh phone 7 9000 pl`, which also tries touches and says which page is too wide; GitHub does that after every push. The processor paints the land there, as on the Mac. The app asks for no permissions, not even the internet, so playing together with AI is left out.
+
+`tools/export-android.sh --try` makes the same app for the emulator on a PC, and `tools/dev/try-android.sh` lets it play a tour there. The app for ARM phones itself is never started on GitHub, which has no emulator for it.
+
+From 2027 Google wants to know the maker of every app that is installed on phones with its services, also of those from outside the Play Store. Until the game is registered in the Android Developer Console, installing it may become harder there.
+
 ## Releases
 
-A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds both apps on Linux, signs the one for the Mac, starts each on its own system for a `look` tour, and only then makes the release and its tag. What only changes docs, tests, the website or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
+A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds the three apps on Linux, signs those for the Mac and for Android, starts each on its own system (Android in an emulator) for a `look` tour, and only then makes the release and its tag. What only changes docs, tests, the website or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
 
 A pull request that touches the build runs everything but the publishing; its apps and pictures are kept with the run, under Artifacts.
 
@@ -104,7 +127,7 @@ A pull request that touches the build runs everything but the publishing; its ap
 
 `site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. A branch that changes nothing else does not try the game on GitHub (`tools/only-site.sh`). It is hosted outside GitHub: copy the folder to the web server when it changes.
 
-The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip` and `-windows.zip`, which GitHub sends on to the newest release. So a release needs no new page, but its files must keep these names; `release.yml` checks both links after publishing.
+The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip`, `-windows.zip` and `-android.apk`, which GitHub sends on to the newest release. So a release needs no new page, but its files must keep these names; `release.yml` checks the links after publishing.
 
 `faces/` was drawn once by `web/web/portrait.js`, and what is said of the people is from `data/details.txt` and its Polish. The pictures are from the tours `all` and `lands`, with seed 7 and 150,000 people; take them again when the game looks different. The typefaces are those of the game, cut to Latin letters with `pyftsubset`.
 

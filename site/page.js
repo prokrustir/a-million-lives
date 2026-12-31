@@ -1,6 +1,6 @@
 // The visitor's own system: its button stands out (style.css).
 const agent = navigator.userAgent, tablet = /Macintosh/.test(agent) && navigator.maxTouchPoints > 1;
-document.body.dataset.on = tablet || /iPhone|iPad|Android|Mobile/.test(agent) ? 'phone' : /Mac/.test(agent) ? 'mac' : /Windows/.test(agent) ? 'windows' : '';
+document.body.dataset.on = /Android/.test(agent) ? 'android' : tablet || /iPhone|iPad|Mobile/.test(agent) ? 'phone' : /Mac/.test(agent) ? 'mac' : /Windows/.test(agent) ? 'windows' : '';
 
 // Click a face to read about the person.
 const faces = document.querySelectorAll('.faces button');

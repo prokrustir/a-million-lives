@@ -6,6 +6,13 @@ using Lives.Play;
 /// <summary>Colours, type and the small pieces every page is made of.</summary>
 public static class Look
 {
+    /// <summary>Is this a phone or a tablet? LIVES_PHONE=2 on a computer shows the game as a phone would, at that scale, to try it out.</summary>
+    public static readonly bool Phone = OS.HasFeature("mobile") || OS.GetEnvironment("LIVES_PHONE") != "";
+    /// <summary>What stands in pairs beside each other on a computer stands one below the other on a phone.</summary>
+    public static readonly int Two = Phone ? 1 : 2;
+    /// <summary>On a phone a choice opens a list over the whole screen instead of a small menu.</summary>
+    public static System.Action<OptionButton>? Pick;
+
     public static readonly Color Paper = new("ffffff"), Soft = new("e9eef9"), SoftHover = new("d8e2f7"), Ink = new("17142b"), Mute = new("575370"), LineC = new("cbd3e8");
     public static readonly Color Lapis = new("2347a6"), Deep = new("1c3a8c"), DeepHover = new("2c50b0"), Red = new("c22d19"), RedHover = new("a32412"), Good = new("1f7a4a"), Gold = new("f0bf3a");
     public static readonly Font Body = Load("AlegreyaSans-Regular"), Medium = Load("AlegreyaSans-Medium"), Bold = Load("AlegreyaSans-Bold"), Heavy = Load("AlegreyaSans-ExtraBold");
@@ -141,6 +148,11 @@ public static class Look
         var o = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, FitToLongestItem = false, ClipText = true, CustomMinimumSize = new Vector2(0, 40) }; var values = new List<T>();
         foreach (var (v, n) in list) { o.AddItem(Speech.T(n)); if (EqualityComparer<T>.Default.Equals(v, now)) o.Selected = values.Count; values.Add(v); }
         o.ItemSelected += k => picked(values[(int)k]);
+        if (Phone)
+        {
+            var cover = new Button { Flat = true, FocusMode = Control.FocusModeEnum.None }; foreach (var s in new[] { "normal", "hover", "pressed" }) cover.AddThemeStyleboxOverride(s, new StyleBoxEmpty());
+            o.MouseFilter = Control.MouseFilterEnum.Ignore; cover.Pressed += () => Pick?.Invoke(o); o.AddChild(cover); cover.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        }
         return o;
     }
     public static Control Labelled(string name, Control c) => Column(2, Faint(name, 15), c);

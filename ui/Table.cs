@@ -61,7 +61,7 @@ public partial class Main
         await Settled(); promised = false; return null;
     }
     public override void _Process(double delta)
-    {
+    { if (L.Phone) WatchKeyboard();
         if (hand == null && !busy) music.Feel(MoodNow);
         if (hand != null || !made || start.Visible) return; if (busy) return;
         if (G is { dead: null }) { Fate(); if (G.dead != null) { Turn("life"); return; } }

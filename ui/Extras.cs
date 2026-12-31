@@ -36,7 +36,7 @@ public partial class Main
         var d = draft ??= DrawDraft(); void again() => Paint(true); int folk = CULT[d.culture].Folk; bool grown = d.age >= 14;
         LineEdit field(string text, Action<string> set, string hint) { var e = new LineEdit { Text = text, MaxLength = 24, PlaceholderText = T(hint), CustomMinimumSize = new Vector2(0, 40), SizeFlagsHorizontal = SizeFlags.ExpandFill }; e.TextChanged += t => set(t); return e; }
         Control pick<V>(string name, IEnumerable<(V, string)> l, V now, Action<V> set) => L.Labelled(name, L.Choice(l, now, v => { set(v); again(); }));
-        var sitter = new Portrait.Sitter(Sim.peopleCount, d.Looks, d.age, d.female, true, folk, d.culture, d.cls, grown ? d.occ : CHILD, grown ? d.title : 0, 0, false, d.style); var face = Portrait.Of(sitter, 150);
+        var sitter = new Portrait.Sitter(Sim.peopleCount, d.Looks, d.age, d.female, true, folk, d.culture, d.cls, grown ? d.occ : CHILD, grown ? d.title : 0, 0, false, d.style); var face = Portrait.Of(sitter, L.Phone ? 116 : 150);
         Control swatches(string name, string[] colours, string[] words, int at)
         {
             var f = L.Flow(); f.AddThemeConstantOverride("h_separation", 3);
@@ -52,7 +52,7 @@ public partial class Main
             L.Flow(L.Button(T("Draw everything by lot"), () => { draft = DrawDraft(); again(); })))));
 
         var here = Sim.setts.Where(s => s.pop > 0).Select(s => s.culture).Distinct().Order().ToList(); var rank = Enumerable.Range(0, CLASS.Length).Select(k => (k, CLASS[k]));
-        add(L.Section(T("Who they are")), L.Grid(2,
+        add(L.Section(T("Who they are")), L.Grid(L.Two,
             pick(T("Sex"), [(true, T("Woman or girl")), (false, T("Man or boy"))], d.female, v => d.female = v),
             L.Labelled(folk == 0 ? T("Age") : T("Age, as a human would look"), Stepper(d.age, 0, 70, d.age < 20 ? 1 : 2, v => { d.age = v; again(); })),
             pick("People|folk", here.Select(c => (c, $"{CULTURES[c].Name}, {T(FOLK[CULT[c].Folk]).ToLowerInvariant()}")), d.culture, v => { d.culture = v; d.look[2] = SkinOf(v); }),
@@ -64,15 +64,15 @@ public partial class Main
             pick(T("Realm"), Sim.realms.Where(r => r.alive).Select(r => (r.id, RealmName(r.id))).OrderBy(r => r.Item2).Prepend((NONE, T("Any"))), d.realm, v => d.realm = v),
             pick(T("Home"), KIND.Select((k, n) => (n, Cap(k))).Prepend((-1, T("Any"))), d.kind, v => d.kind = v)));
 
-        add(L.Section(T("Looks")), L.Grid(2, swatches(T("Hair"), Portrait.HAIR, HAIR, 0), swatches(T("Eyes"), Portrait.EYES, EYES, 1), folk == 3 ? null : swatches(T("Skin"), Portrait.SKIN, SKINS, 2),
+        add(L.Section(T("Looks")), L.Grid(L.Two, swatches(T("Hair"), Portrait.HAIR, HAIR, 0), swatches(T("Eyes"), Portrait.EYES, EYES, 1), folk == 3 ? null : swatches(T("Skin"), Portrait.SKIN, SKINS, 2),
             pick(T("Build"), BUILDS.Select((b, k) => (k, Cap(b))), d.look[3], v => d.look[3] = v), pick(T("Height"), HEIGHT.Select((h, k) => (k, Cap(h))).Where(h => h.k != 4), d.look[4] == 4 ? 3 : d.look[4], v => d.look[4] = v)));
 
         Wardrobe(sitter, v => { d.style = v; again(); }, add);
-        add(L.Section(T("Abilities")), L.Text(T($"{d.Left} points left to give."), d.Left == 0 ? L.Mute : L.Deep, 17, L.Bold)); var g = L.Grid(2);
+        add(L.Section(T("Abilities")), L.Text(T($"{d.Left} points left to give."), d.Left == 0 ? L.Mute : L.Deep, 17, L.Bold)); var g = L.Grid(L.Two);
         for (int k = 0; k < 12; k++)
         {
             int n = k; var name = L.Text(ATTR[k], null, 16, wrap: false); name.SizeFlagsHorizontal = SizeFlags.Fill; name.CustomMinimumSize = new Vector2(92, 0); name.ClipText = true;
-            var less = L.Button("−", () => { d.attr[n] -= 5; again(); }, d.attr[k] - 5 >= Draft.Least); var more = L.Button("+", () => { d.attr[n] += 5; again(); }, d.attr[k] + 5 <= Draft.Most && d.Left >= 5); foreach (var b in new[] { less, more }) { b.CustomMinimumSize = new Vector2(34, 32); b.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; }
+            var less = L.Button("−", () => { d.attr[n] -= 5; again(); }, d.attr[k] - 5 >= Draft.Least); var more = L.Button("+", () => { d.attr[n] += 5; again(); }, d.attr[k] + 5 <= Draft.Most && d.Left >= 5); foreach (var b in new[] { less, more }) { b.CustomMinimumSize = L.Phone ? new Vector2(46, 40) : new Vector2(34, 32); b.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; }
             var v = L.Text(d.attr[k].ToString(), null, 16, L.Bold, false); v.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; v.CustomMinimumSize = new Vector2(26, 0); v.HorizontalAlignment = HorizontalAlignment.Center;
             g.AddChild(L.Row(4, name, new Meter { Share = d.attr[k] / 100f, Fill = L.Lapis, SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(24, 22) }, less, v, more)); g.GetChild<Control>(k).SizeFlagsHorizontal = SizeFlags.ExpandFill;
         }

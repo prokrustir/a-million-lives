@@ -21,7 +21,7 @@ public partial class Main
         int put(int k, int v) => b.Style & ~(15 << k * 4) | v << k * 4; int now(int k) => b.Style >> k * 4 & 15; const int BARE = 1 << 12;
         void part(int k, string name, string[] l, string auto)
         {
-            var g = L.Grid(5);
+            var g = L.Grid(L.Phone ? 3 : 5);
             for (int v = 0; v <= l.Length; v++)
             {
                 int to = put(k, v); var face = Portrait.Of(b with { Style = k < 2 ? to & ~(15 << 12) | BARE : to }, 76); face.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
@@ -44,7 +44,7 @@ public partial class Main
     void MirrorPage(Adder add)
     {
         if (!Living) return; void wear(int style) { Dress(style); Paint(true); }
-        add(L.Title(T("In front of the mirror")), L.Row(18, Portrait.Of(G!.id, 150), L.Column(8, L.Text(T("Change what you like, whenever you like. It takes no time and costs nothing."), null, 18), L.Flow(L.Button(T("Everything as it was"), () => wear(0))))));
+        add(L.Title(T("In front of the mirror")), L.Row(18, Portrait.Of(G!.id, L.Phone ? 116 : 150), L.Column(8, L.Text(T("Change what you like, whenever you like. It takes no time and costs nothing."), null, 18), L.Flow(L.Button(T("Everything as it was"), () => wear(0))))));
         Wardrobe(Portrait.Sitter.Of(G.id), wear, add);
     }
 }
