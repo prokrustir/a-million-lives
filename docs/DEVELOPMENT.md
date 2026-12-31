@@ -121,6 +121,8 @@ From 2027 Google wants to know the maker of every app that is installed on phone
 
 A merge into `main` that changes the game publishes the next version by itself (`.github/workflows/release.yml`): it builds the three apps on Linux, signs those for the Mac and for Android, starts each on its own system (Android in an emulator) for a `look` tour, and only then makes the release and its tag. What only changes docs, tests, the website or the browser version releases nothing. The last number grows by itself; for a new 1.1, change `short_version` and `version` in `export_presets.cfg`. When merges follow each other quickly, one release may hold several of them.
 
+**A small change without a release:** begin the title of the squashed commit with `[no release]`, for example `[no release] Straighten a comma (#40)`. Only the very beginning of the title counts. The change goes out with the next release; to release it without waiting, open Actions, *release*, *Run workflow* on `main`. GitHub suggests the title of the pull request if it has several commits, but that of the commit if it has only one, so look at the title before you press *Confirm squash and merge*.
+
 A pull request that touches the build runs everything but the publishing; its apps and pictures are kept with the run, under Artifacts.
 
 ## The website

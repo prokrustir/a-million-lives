@@ -1,5 +1,6 @@
 # After every merge that changes the game: builds the apps, starts each on its own system, and publishes them as the next version.
 # The files have the same names in every release: the website links to releases/latest/download/NAME.
+# A merge whose title begins with [no release] is left out, and goes out with the next one. To release it after all: Actions, release, Run workflow.
 # A pull request that touches the build runs all of it but the publishing. The first two numbers of the version stand in export_presets.cfg.
 name: release
 on:
@@ -12,8 +13,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  # one release after another, never two at once
-  group: release-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  # one release after another, never two at once. GitHub lets only one run wait and cancels the one before it,
+  # so a merge without a release must not stand in the same line: it would push out a release that waits
+  group: release-${{ github.event_name == 'pull_request' && github.ref || startsWith(github.event.head_commit.message, '[no release]') && github.run_id || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
@@ -21,6 +23,8 @@ defaults:
 
 jobs:
   build:
+    # the others need this one, so without it nothing runs
+    if: ${{ !startsWith(github.event.head_commit.message, '[no release]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
