@@ -135,9 +135,25 @@ public static partial class Sim
         }
     }
 
-    public static int Birth(int mo, int fa)
+    /// <summary>Who fathered the children that are still to be born, by their mother, and whether he was her husband: he may die or leave before the birth.</summary>
+    static readonly Dictionary<int, (int Father, bool Wed)> unborn = new();
+    public static void Conceive(int mo, int fa) { P(mo).preg = 1; unborn[mo] = (fa, fa != NONE && P(mo).spouse == fa); }
+    static void RenumberUnborn(Func<int, int> to)
     {
-        var r = rng; ref var m = ref P(mo); bool wedlock = m.spouse != NONE && m.spouse == fa;
+        var all = unborn.Select(u => (Mother: to(u.Key), Father: to(u.Value.Father), u.Value.Wed)).Where(u => u.Mother != NONE).ToList();
+        unborn.Clear(); foreach (var u in all) unborn[u.Mother] = (u.Father, u.Wed);
+    }
+    /// <summary>The father of the child a woman carries, and whether it is lawful. Whoever marries a woman with child takes it for his own, unless it is her late husband's.</summary>
+    public static (int Father, bool Wed) FatherOfUnborn(int mo)
+    {
+        int now = P(mo).spouse; if (!unborn.Remove(mo, out var u)) return now != NONE ? (now, true) : (P(mo).lover, false);
+        return u.Wed || now == NONE ? u : (now, true);
+    }
+
+    /// <summary>A child is born. `wed` says that its parents were married when it was conceived, even if he is dead by now.</summary>
+    public static int Birth(int mo, int fa, bool wed = false)
+    {
+        var r = rng; ref var m = ref P(mo); bool wedlock = fa != NONE && (wed || m.spouse == fa);
         var x = Blank(); if (r.Chance(0.488f)) x.Set(FEMALE);
         ref var src = ref (fa != NONE && wedlock ? ref P(fa) : ref m);
         x.culture = r.Chance(0.5f) ? src.culture : m.culture; if (CULT[x.culture].Folk != m.folk) x.culture = m.culture;
@@ -174,7 +190,7 @@ public static partial class Sim
     public static void Kill(int i, int cause)
     {
         ref var x = ref P(i); if (!x.Alive) return;
-        x.Clear(ALIVE); x.death = (short)month; x.cause = (byte)cause; cur.deaths++; cur.cause[cause]++;
+        unborn.Remove(i); x.Clear(ALIVE); x.death = (short)month; x.cause = (byte)cause; cur.deaths++; cur.cause[cause]++;
         int age = x.Age; if (age < 14) cur.kids++;
         int sp = x.spouse; bool widow = sp != NONE && P(sp).Alive; var hs = LivingChildren(i);
         if (widow) { ref var y = ref P(sp); y.spouse = NONE; y.Set(WIDOWED); y.AddMood(-30); Note(sp, M_WIDOW, cause); }
@@ -366,14 +382,14 @@ public static partial class Sim
         if (x.preg > 0)
         {
             if (++x.preg <= 9) return true;
-            int fa = x.lover != NONE && x.spouse == NONE ? x.lover : x.spouse;
+            var (fa, wed) = FatherOfUnborn(i);
             if (fa != NONE && (P(fa).folk != x.folk || P(fa).Female)) fa = NONE;
             float danger = 0.012f * (x.health < 40 ? 2f : 1f);
             if (r.Chance(0.035f)) { x.preg = 0; x.lastb = (short)month; Note(i, M_STILL, 0); }
             else
             {
-                int c = Birth(i, fa); bool mine = fa != NONE && P(fa).IsPlayer;
-                if (r.Chance(0.012f) && !mine) Birth(i, fa); // twins
+                int c = Birth(i, fa, wed); bool mine = fa != NONE && P(fa).IsPlayer;
+                if (r.Chance(0.012f) && !mine) Birth(i, fa, wed); // twins
                 if (mine) P(c).Set(PINNED);
             }
             if (r.Chance(danger)) { Kill(i, C_BIRTH); return false; }
@@ -387,7 +403,7 @@ public static partial class Sim
         if (!ok || gap <= 11) return true;
         float y = body < 19f ? 0.55f : body < 30f ? 1f : body < 36f ? 0.85f : body < 41f ? 0.55f : 0.18f;
         float room = Clamp(MathF.Pow(pv.land * 0.8f / Math.Max(pv.pop, 1), 0.62f), 0.82f, 1.75f);
-        if (r.Chance(KidChance * room * y * FOLKFERT[x.folk] * rare[x.folk] * (0.35f + x.health / 100f) * (hungry ? 0.4f : 1f) * (gap < 22 ? 0.5f : 1f))) x.preg = 1;
+        if (r.Chance(KidChance * room * y * FOLKFERT[x.folk] * rare[x.folk] * (0.35f + x.health / 100f) * (hungry ? 0.4f : 1f) * (gap < 22 ? 0.5f : 1f))) Conceive(i, sp != NONE ? sp : x.lover);
         return true;
     }
 

@@ -17,7 +17,7 @@ public static partial class Sim
     public static void Create(uint newSeed, int people_, Plan? asked = null)
     {
         plan = asked ?? new(); if ((plan.Folks & 31) == 0) plan = plan with { Folks = 31 }; Geo.Measure(plan.Width);
-        Array.Fill(heads, NONE); foreach (var c in council) Array.Fill(c, NONE); Lead(NONE, NONE, 1); bands = NoBands(); retinues.Clear(); covens.Clear(); battles.Clear(); pastWars.Clear(); goneBattles = goneWars = 0; FirstCreeds.CopyTo(CREED, 0);
+        Array.Fill(heads, NONE); foreach (var c in council) Array.Fill(c, NONE); Lead(NONE, NONE, 1); unborn.Clear(); bands = NoBands(); retinues.Clear(); covens.Clear(); battles.Clear(); pastWars.Clear(); goneBattles = goneWars = 0; FirstCreeds.CopyTo(CREED, 0);
         seed = newSeed; target = people_; month = 0; hands.RemoveRange(1, hands.Count - 1); player = NONE; cool = 0; rains = 0; plagueUntil = 0; plagueForce = 1f;
         live.Clear(); setts.Clear(); provs.Clear(); realms.Clear(); events.Clear(); eventCount = 0; years.Clear(); cur = new Year();
         nobleMen.Clear(); beasts.Clear(); inherit.Clear(); EndCampaign(); remap = null; Array.Clear(faithParent);

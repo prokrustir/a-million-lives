@@ -301,11 +301,12 @@ public static partial class Sim
         if (setts[best].kind != st.kind || setts[best].spec != st.spec) ChooseWork(i);
     }
 
+    static bool Remembered(int i, int keepMonths, HashSet<int> fathers) { ref var x = ref P(i); return x.Alive || x.Has(PINNED) || month - x.death < keepMonths || fathers.Contains(i); }
     /// <summary>Drop the long dead so that memory stays bounded. remap[old] = new lets the game follow its ids.</summary>
     static void Compact(int keepMonths)
     {
-        int n = peopleCount; var to = new int[n]; int k = 0;
-        for (int i = 0; i < n; i++) { ref var x = ref P(i); to[i] = x.Alive || x.Has(PINNED) || month - x.death < keepMonths ? k++ : NONE; }
+        int n = peopleCount; var to = new int[n]; int k = 0; var fathers = unborn.Values.Select(u => u.Father).ToHashSet();
+        for (int i = 0; i < n; i++) to[i] = Remembered(i, keepMonths, fathers) ? k++ : NONE;
         // unlink dropped children from the sibling chains before anything moves
         for (int i = 0; i < n; i++)
         {
@@ -330,6 +331,7 @@ public static partial class Sim
         }
         peopleCount = k;
         for (int i = 0; i < live.Count; i++) live[i] = to[live[i]];
+        RenumberUnborn(M);
         foreach (var a in armies) { for (int i = 0; i < a.Count; i++) a[i] = to[a[i]]; a.RemoveAll(v => v == NONE); }
         foreach (var z in setts) z.lord = M(z.lord);
         foreach (var z in provs) z.lord = M(z.lord);

@@ -104,14 +104,14 @@ public static partial class Game
         Bond(i, Between(8, 16)); Mood(9); Strain(-7); if (affair) G.crime += 0.3;
         if (f != q.Has(FEMALE) && p.folk == q.folk && !Sim.Kin(i, G.id) && Chance(0.14))
         {
-            if (f && G.preg == null && CanConceive(p)) { G.preg = new Pregnancy { m = 1, fa = i }; Say(T($"You are with child, and {n} is the father."), "good"); }
+            if (f && G.preg == null && CanConceive(p)) { G.preg = new Pregnancy { m = 1, fa = i, wed = i == p.spouse }; Say(T($"You are with child, and {n} is the father."), "good"); }
             else if (!f && Other(i) is { } her)
             {
-                int me = G.id; if (Sim.For(her, () => { if (G.preg != null || !CanConceive(Me())) return false; G.preg = new Pregnancy { m = 1, fa = me }; Say(T($"You are with child, and {NameOf(me)} is the father."), "good"); return true; })) Say(T($"{n} is with child, and it is yours."), "good");
+                int me = G.id; if (Sim.For(her, () => { if (G.preg != null || !CanConceive(Me())) return false; G.preg = new Pregnancy { m = 1, fa = me, wed = me == Me().spouse }; Say(T($"You are with child, and {NameOf(me)} is the father."), "good"); return true; })) Say(T($"{n} is with child, and it is yours."), "good");
             }
             else if (!f && q.preg == 0 && CanConceive(q))
             {
-                q.preg = 1; if (q.spouse != NONE) G.hidden[i] = Month();
+                Sim.Conceive(i, q.spouse != NONE ? q.spouse : G.id); if (q.spouse != NONE) G.hidden[i] = Month();
                 Say(q.spouse != NONE ? T($"{n} is with child, and is nearly sure that it is yours.") : T($"{n} is with child, and it is yours."), "good");
             }
         }

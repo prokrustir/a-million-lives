@@ -43,7 +43,7 @@ public static partial class Game
             G.assets = from.assets; G.favour = from.favour / 2; G.works = from.works; G.host = from.host; G.hostHome = from.hostHome;
         }
         if (given != "") G.names[i] = given;
-        if (p.preg > 0) { G.preg = new Pregnancy { m = p.preg, fa = p.spouse }; p.preg = 0; }
+        if (p.preg > 0) { var (fa, wed) = Sim.FatherOfUnborn(i); G.preg = new Pregnancy { m = p.preg, fa = fa, wed = wed }; p.preg = 0; }
         SnapshotKin();
         int age = AgeOf(p);
         Say(from != null
@@ -78,6 +78,8 @@ public static partial class Game
     static void SnapshotKin()
     {
         var p = Me(); var l = new HashSet<int> { p.mother, p.father, p.spouse, p.friend, p.lover };
+        // the family stays on its page after death: parents, theirs, the spouse, the children and whoever they were had with
+        foreach (int i in new[] { p.mother, p.father }.Where(i => i != NONE).SelectMany(i => new[] { i, P(i).mother, P(i).father }).Append(p.spouse).Concat(Children(G.id).SelectMany(c => new[] { c, P(c).mother, P(c).father }))) if (i != NONE) P(i).Set(PINNED);
         l.UnionWith(Children(G.id)); l.UnionWith(Siblings(G.id));
         foreach (var (i, r) in G.rel) if (Math.Abs(r.v) > 45 || r.tag != "") l.Add(i);
         G.kinAlive = l.Where(i => Alive(i) && i != G.id).ToList();

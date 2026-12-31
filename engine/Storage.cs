@@ -23,6 +23,8 @@ public static partial class Sim
         public int[][]? council; public int[]? lead, empty; /** <summary>The other players: who they are, and what they lead.</summary> */ public int[][]? others;
         /// <summary>Hired soldiers, secret cults and the record of battles and wars, which older worlds lack too.</summary>
         public Band[]? bands; public List<Retinue>? retinues; public List<Coven>? covens; public List<Battle>? battles; public List<Past>? past; public int[]? gone;
+        /// <summary>Mother, father and 1 for a husband, of every child on its way. Older worlds lack it: there the father is looked for at the birth.</summary>
+        public int[][]? unborn;
     }
 
     public static void Save(BinaryWriter w)
@@ -36,6 +38,7 @@ public static partial class Sim
             beasts = beasts.Select(b => new[] { b.Sett, b.Kind, b.Age }).ToList(), heads = heads, creeds = CREED,
             council = council, lead = Leading(hands[0]), others = hands.Skip(1).Select(h => new[] { h.who }.Concat(Leading(h)).ToArray()).ToArray(), empty = [vacant, vacatedBy],
             bands = bands, retinues = retinues, covens = covens, battles = battles, past = pastWars, gone = [goneBattles, goneWars],
+            unborn = unborn.Select(u => new[] { u.Key, u.Value.Father, u.Value.Wed ? 1 : 0 }).ToArray(),
         });
         w.Write(people.Length); Raw<Person>(w, people.AsSpan(0, peopleCount));
         Raw<float>(w, geo.elev); Raw<float>(w, geo.fert); Raw<float>(w, geo.temp); Raw<float>(w, geo.wet);
@@ -56,6 +59,7 @@ public static partial class Sim
         Give(hands[0], o.lead ?? [NONE, NONE, 1, NONE, 0]);
         EndCampaign(); if (o.empty is { } z) (vacant, vacatedBy) = (z[0], z[1]);
         Kept = o.others ?? []; bands = o.bands ?? NoBands(); Fill(retinues, o.retinues ?? []); Fill(covens, o.covens ?? []); Fill(battles, o.battles ?? []); Fill(pastWars, o.past ?? []); (goneBattles, goneWars) = o.gone is { } old ? (old[0], old[1]) : (0, 0);
+        unborn.Clear(); foreach (var u in o.unborn ?? []) unborn[u[0]] = (u[1], u[2] == 1);
         o.faithParent.CopyTo(faithParent, 0); Fill(live, o.live); Fill(nobleMen, o.nobleMen); Fill(inherit, o.inherit);
         Fill(beasts, o.beasts.Select(b => (b[0], b[1], b[2])));
         int room = r.ReadInt32(); var p = Raw<Person>(r); peopleCount = p.Length; people = new Person[room]; p.CopyTo(people, 0);
