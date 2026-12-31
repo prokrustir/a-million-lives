@@ -132,6 +132,26 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
     Game.Leave();
     Chains("late births"); Console.WriteLine($"{late} children born after their father’s death, {left} after their parents parted"); if (late < 10 || left < 4) Fault("too few births to judge by");
 }
+// ---- whoever was born out of wedlock inherits neither money, land nor title until made lawful
+{
+    ref Person who(int i) => ref Sim.people[i]; int son(int mo, int fa, bool wed, int born) { int i = Sim.Birth(mo, fa, wed); who(i).Clear(FEMALE); who(i).birth = (short)(Sim.month - born); who(i).wealth = who(i).land = 0; return i; }
+    int estates = 0;
+    foreach (int w in Sim.live.Where(i => Sim.people[i] is { Female: true, child: NONE, title: 0, spouse: not NONE } x && Sim.people[x.spouse] is { child: NONE, title: 0, IsPlayer: false }).Take(4).ToArray())
+    {
+        int h = who(w).spouse, other = Sim.live.First(i => i != w && Sim.people[i] is { Female: true, title: 0 } x && x.folk == Sim.people[w].folk && x.spouse != h);
+        int natural = son(other, h, false, 300), eldest = son(w, h, true, 290), second = son(w, h, true, 280), grandchild = son(other, eldest, true, 1);
+        for (int law = 0; law < 5; law++)
+        {
+            if (Sim.Heir(h, law) == natural) Fault($"a natural child stands to inherit a title, law {law}"); if (Sim.Heir(second, law) == natural) Fault($"a natural brother stands to inherit a title, law {law}");
+            if (Sim.Heir(grandchild, law) == natural) Fault($"a natural uncle stands to inherit a title, law {law}");
+        }
+        // the estate of a gentleman, and the purse of somebody who leaves only a natural child
+        who(h).cls = GENTRY; who(h).wealth = 1000; who(h).land = 600; Sim.Kill(h, C_AGE); if (who(natural).wealth + who(natural).land > 0 || who(eldest).land != 600 || who(second).wealth <= 0) Fault("a natural son took from an estate");
+        int late = son(other, second, false, 1); who(second).wealth = 100; who(grandchild).Set(BASTARD); Sim.Kill(eldest, C_AGE); who(second).wealth = 100; who(second).land = 0; Sim.Kill(second, C_AGE); if (who(late).wealth > 0) Fault("an only natural child inherited");
+        int made = son(other, natural, false, 1); who(made).Clear(BASTARD); who(natural).spouse = NONE; who(natural).wealth = 100; Sim.Kill(natural, C_AGE); if (who(made).wealth != 100) Fault("a child made lawful did not inherit"); estates++;
+    }
+    Sim.Reindex(); Console.WriteLine($"{estates} estates left with a natural child in the family"); if (estates < 2) Fault("too few estates to judge by");
+}
 // ---- a crown must pass to the heir whom the player goes on as
 int kings = 0, crowned = 0;
 for (int t = 0; t < 40; t++)
