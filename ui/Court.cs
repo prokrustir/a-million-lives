@@ -74,7 +74,7 @@ public partial class Main
     {
         async Task at(string name, float y) { scroll.ScrollVertical = (int)y; await shot(name); }
         Open("make", 0); draft!.female = false; draft.age = 30; draft.cls = TOWN; draft.occ = CARPENTER; Paint(); await at("l1-hair", 1000); await at("l1-clothes", 1900); await LiveMade(draft); await rest(); for (int k = 0; k < 5 && G?.pending != null; k++) Answer(G.pending.opts.Count - 1);
-        Dress(3 | 8 << 4 | 9 << 8 | 7 << 12 | 2 << 16); Turn("life"); await shot("l2-life"); Open("mirror", 0); await shot("l2-mirror"); Leave();
+        Dress(3 | 8 << 4 | 9 << 8 | 7 << 12 | 2 << 16); Turn("life"); await shot("l2-life"); Open("mirror", 0); await shot("l2-mirror"); Open("journal", G!.id); await shot("l2-journal"); Leave();
         int r = Sim.realms.FindIndex(o => o.alive && o.ruler != NONE && Sim.provs.Any(v => v.realm == o.id && Sim.adj[v.id].Any(e => V(e.To).realm != o.id))); await LiveNow(R(r).ruler, null); await rest(); while (G!.pending != null) Answer(0);
         int foe = Sim.provs.Where(v => v.realm == r).SelectMany(v => Sim.adj[v.id]).Select(e => V(e.To).realm).First(o => o != r); RealmAct("war", 0, foe); OrderManner(2); Turn("life"); await shot("l3-crown"); Turn("realm"); await at("l3-army", 620); await at("l3-council", 1000); Open("office", 0); await shot("l3-office"); stack.Clear();
         for (int k = 0; k < 40 && Living && G!.fight == null; k++) { while (G?.pending != null && G.fight == null) Answer(G.pending.opts.Count - 1); await Work(() => { Step(); return null; }); }

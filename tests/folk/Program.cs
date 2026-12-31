@@ -152,6 +152,16 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
     }
     Sim.Reindex(); Console.WriteLine($"{estates} estates left with a natural child in the family"); if (estates < 2) Fault("too few estates to judge by");
 }
+// ---- the journal of every life that was played is kept whole: past nine hundred lines, for an heir, after leaving and coming back, for a player who gets up, and in a save
+{
+    Game.lived.Clear(); int one = Sim.live.First(i => Sim.people[i] is { title: 0, Body: > 20f and < 40f } && Sim.HandOf(i) == null), two = Sim.live.First(i => i != one && Sim.people[i].Body is > 20f and < 40f && Sim.HandOf(i) == null), three = Sim.live.First(i => i != one && i != two && Sim.people[i].Body is > 20f and < 40f && Sim.HandOf(i) == null);
+    int lines(int i) => Game.ChronicleOf(i)?.log.Count(l => l.t.StartsWith("line ")) ?? 0; void write(int n) { for (int k = 0; k < n; k++) Game.Say("line " + k); }
+    Game.NewLife(one); write(2500); if (lines(one) != 2500) Fault("a journal was cut"); Game.Leave(); if (lines(one) != 2500) Fault("a journal was lost when its life was left");
+    Game.NewLife(one); write(10); if (lines(one) != 2510 || Game.lived.Count != 0) Fault("a journal does not go on when its life is taken up again");
+    Sim.Kill(one, C_AGE); Game.Fate(); var from = Game.G; Game.NewLife(two, from); write(5); if (lines(one) != 2510 || lines(two) != 5) Fault("the journal of the dead was lost to the heir");
+    var guest = Game.SitDown(three, "", "", 0); Sim.For(guest, () => write(7)); if (lines(three) != 0) Fault("a player reads the journal of another"); Game.StandUp(guest); if (lines(three) != 7) Fault("the journal of a player who got up was lost");
+    var file = Path.GetTempFileName(); Saves.Save(file); Game.lived.Clear(); Saves.Load(file); File.Delete(file); if (lines(one) != 2510 || lines(two) != 5 || lines(three) != 7) Fault("a journal was lost in the save"); Game.Leave(); Game.lived.Clear();
+}
 // ---- a crown must pass to the heir whom the player goes on as
 int kings = 0, crowned = 0;
 for (int t = 0; t < 40; t++)

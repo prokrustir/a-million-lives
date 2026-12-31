@@ -12,6 +12,8 @@ public sealed class Bag : Dictionary<string, double>
 /// <summary>What the player and somebody else are to each other: from -100, hatred, to 100, devotion.</summary>
 public sealed class Tie { public double v; public int since; public string tag = ""; }
 public sealed class Line { public int m; public string t = "", tone = ""; /** <summary>The battle or the war this line tells of, by its number.</summary> */ public int b = Defs.NONE, w = Defs.NONE; }
+/// <summary>Everything written down in a life that the player no longer lives, from its first line to its last.</summary>
+public sealed class Chronicle { public int id; public string name = ""; public List<Line> log = new(); public List<string> deeds = new(); }
 public sealed class Death { public int cause, age, when; }
 /// <summary>Months gone, the father, and whether he was the husband then.</summary>
 public sealed class Pregnancy { public int m, fa; public bool wed; }

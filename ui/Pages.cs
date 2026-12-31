@@ -38,7 +38,7 @@ public partial class Main
             if (stack.Count > 0)
             {
                 var (kind, id) = stack[^1]; var back = L.Button(T("Back"), Back); back.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; add(L.Phone ? PhoneBack(back, kind, id) : back);
-                if (kind == "model") ModelPage(add); else if (kind == "music") MusicCredits(add); else if (kind == "person") PersonPage(id, add); else if (kind == "sett") SettlementPage(id, add); else if (kind == "prov") ProvincePage(id, add); else if (kind == "faith") FaithPage(id, add); else if (kind == "make") MakePage(add); else if (kind == "office") OfficePage(id, add); else if (kind == "mirror") MirrorPage(add); else if (kind == "capital") CapitalPage(add); else if (kind == "crest") CrestPage(add); else if (kind == "works") WorksPage(id, add); else if (kind == "troops") TroopsPage(add); else if (kind == "battle") BattlePage(id, add); else if (kind == "war") WarPage(id, add); else RealmPage(id, add);
+                if (kind == "model") ModelPage(add); else if (kind == "music") MusicCredits(add); else if (kind == "person") PersonPage(id, add); else if (kind == "sett") SettlementPage(id, add); else if (kind == "prov") ProvincePage(id, add); else if (kind == "faith") FaithPage(id, add); else if (kind == "make") MakePage(add); else if (kind == "office") OfficePage(id, add); else if (kind == "mirror") MirrorPage(add); else if (kind == "journal") JournalPage(id, add); else if (kind == "capital") CapitalPage(add); else if (kind == "crest") CrestPage(add); else if (kind == "works") WorksPage(id, add); else if (kind == "troops") TroopsPage(add); else if (kind == "battle") BattlePage(id, add); else if (kind == "war") WarPage(id, add); else RealmPage(id, add);
             }
             else if (G?.dead != null && tab is "life" or "deeds" && G?.dead != null) EndingPage(add);
             else switch (tab)
@@ -130,8 +130,22 @@ public partial class Main
         var i = G.last ?? IncomeOf(); double cost = G.last != null ? i.cost : CostOf(), net = G.last != null ? i.net : i.work + i.land + i.rent + i.biz - cost;
         var from = new[] { (i.work, T("from work")), (i.rent, T("in dues")), (i.land, T("from land")), (i.biz, T("from business")) }.Where((x, k) => k == 0 || x.Item1 >= 0.5).Select(x => T($"{Coin(x.Item1)} {T(x.Item2)}"));
         add(L.Faint(T($"Each month: {string.Join(", ", from)}, less {(i.tax >= 0.5 ? T($"{Coin(i.tax)} tax and ") : "")}{Coin(cost)} to live.")), L.Text($"{(net < 0 ? T("You lose") : T("You keep"))} {Coin(Math.Abs(net))}.", net < 0 ? L.Red : L.Good, 17, L.Bold));
-        add(L.Section(T("Your journal")), Journal(G.log.TakeLast(170)));
+        add(L.Section(T("Your journal")), Journal(G.log.TakeLast(170)), WholeJournal(G.id));
     }
+    /// <summary>The way to all that was written down in a life, for those the player lives or has lived.</summary>
+    Control? WholeJournal(int i) { if (ChronicleOf(i) == null) return null; var b = L.Button(T("The whole journal"), () => Open("journal", i)); b.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; return b; }
+    void LivesLived(Adder add) { if (lived.Count == 0) return; add(L.Section(T("Lives you have lived"))); foreach (var c in lived.AsEnumerable().Reverse()) add(Row(c.id), WholeJournal(c.id)); add(L.Section(T("Followed"))); }
+    int reading = NONE, leaf; const int LeafLines = 200;
+    /// <summary>A whole life from its beginning, some years at a time.</summary>
+    void JournalPage(int i, Adder add)
+    {
+        if (ChronicleOf(i) is not { } c || c.log.Count == 0) { add(L.Text(T("Nothing worth writing down has happened yet."))); return; }
+        if (reading != i) (reading, leaf) = (i, 0); var leaves = c.log.Chunk(LeafLines).ToList(); leaf = Math.Clamp(leaf, 0, leaves.Count - 1); var now = leaves[leaf]; void to(int k) { leaf = k; Paint(); }
+        Control? turn() => leaves.Count < 2 ? null : L.Flow(L.Button(T("The beginning"), () => to(0), leaf > 0), L.Button(T("Earlier"), () => to(leaf - 1), leaf > 0), L.Button(T("Later"), () => to(leaf + 1), leaf < leaves.Count - 1), L.Button(T("The end"), () => to(leaves.Count - 1), leaf < leaves.Count - 1));
+        add(L.Title(T("The whole journal"), 31), Row(i) ?? L.Text(c.name, null, 18, L.Bold), L.Faint(leaves.Count < 2 ? DatesOf(now) : T($"{DatesOf(now)}. Part {leaf + 1} of {leaves.Count}."), 17), turn(), Journal(now, false), turn());
+        if (c.deeds.Count > 0) add(L.Section(T("For the family book")), L.Column(1, c.deeds.Select(x => (Control)L.Text(x)).ToArray()));
+    }
+    static string DatesOf(Line[] l) => T($"From {DateOf(l[0].m)} to {DateOf(l[^1].m)}");
     static Label Fit(Label l) { l.AutowrapMode = TextServer.AutowrapMode.Off; l.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; l.CustomMinimumSize = Vector2.Zero; return l; }
     static T With<T>(T c, string tip) where T : Control { c.TooltipText = Speech.T(tip); return c; }
 
@@ -147,7 +161,7 @@ public partial class Main
         }
         if (heirs.Count == 0) add(L.Text(T("No child, brother, sister, niece or nephew is left alive.")));
         add(L.Gap(4), L.Flow(L.Button(T("Choose anyone in the world"), () => { Leave(); ChooseLife(); }), L.Button(T("A random life"), () => { int i = Search(new Query { max = 1 }).Ids.FirstOrDefault(NONE); if (i != NONE) { Leave(); Turn("find"); Open("person", i); } })), L.Section(T("The story of this life")));
-        add(Journal(StoryOf(G.id).Select(m => new Line { m = m.Month, t = m.Text }), false), L.Section(T("The journal")), Journal(G.log));
+        add(Journal(StoryOf(G.id).Select(m => new Line { m = m.Month, t = m.Text }), false), L.Section(T("The journal")), Journal(G.log.TakeLast(170)), WholeJournal(G.id));
     }
 
     void DeedsPage(Adder add)
@@ -212,7 +226,7 @@ public partial class Main
                 if (deep < 4) foreach (int c in kids) branch(c, deep + 1);
             }
         }
-        branch(top, 0); if (G.dynasty.Count > 0) { add(L.Section(T("Lives you have lived"))); foreach (var d in G.dynasty.AsEnumerable().Reverse()) add(Record(d), L.Gap(4)); }
+        branch(top, 0); if (G.dynasty.Count > 0) { add(L.Section(T("Lives you have lived"))); foreach (var d in G.dynasty.AsEnumerable().Reverse()) add(Record(d), WholeJournal(d.id), L.Gap(4)); }
     }
     void MarketPage(Adder add)
     {
@@ -255,7 +269,7 @@ public partial class Main
         foreach (var (flag, t) in new[] { (GIFTED, T("Has the gift")), (LITERATE, T("Can read")), (BASTARD, T("Born out of wedlock")), (LEVY, T("Under arms")), (VOW, T("Under vows")), (JAILED, T("In gaol")), (WANTED, T("Wanted")), (HERO, T("Hero")), (EXILE, T("Disowned")), (WIDOWED, T("Widowed")), (ORPHAN, T("Orphan")) }) if (p.Has(flag)) tags.AddChild(L.Tag(t));
         for (int k = 0; k < 8; k++) if ((p.cond >> k & 1) != 0) tags.AddChild(L.Tag(Cap(COND[k]), true)); if (p.ill != 0 && alive) tags.AddChild(L.Tag(T("Sick with ") + ILL[p.ill], true)); if (tags.GetChildCount() > 0) add(tags);
         var about = PortraitOf(i); if (about.Count > 0) add(L.Section(T($"Who {NameOf(i)} is")), Paragraphs(about));
-        add(L.Section(alive ? T("The story so far") : T("The story")), Journal(StoryOf(i).Select(m => new Line { m = m.Month, t = m.Text }), false));
+        add(L.Section(alive ? T("The story so far") : T("The story")), Journal(StoryOf(i).Select(m => new Line { m = m.Month, t = m.Text }), false), WholeJournal(i));
         add(L.Section(T("Circumstances")), Facts((T("Lives in"), Place(p.sett)), (T("Realm"), Crown(RealmOf(p))), (T("Faith"), Creed(p.faith)), (T("Born"), $"{DateOf(p.birth)}, {SNAME[p.home]}"), (T("Coin"), Coin(p.wealth)), (T("Soldiers in their pay"), (me ? HostMen() : Sim.Followers(i)?.men ?? 0) is > 0 and var pay ? Number(pay) : null), ("Land|fields", p.land >= 1 ? Coin(p.land) : null)));
         add(L.Section(T("Character and abilities")), L.Grid(L.Two, [.. Enumerable.Range(0, 12).Select(k => L.Bar(ATTR[k], p.Attr(k), nameWidth: 106)), L.Bar(T("Skill"), p.skill, L.Good, nameWidth: 106), L.Bar(T("Arms"), p.arms, L.Good, nameWidth: 106), L.Bar(T("Learning"), p.learn, L.Good, nameWidth: 106), L.Bar(T("Renown"), (p.rep + 100) / 2, L.Good, nameWidth: 106), L.Bar(T("Health"), p.health, L.Good, nameWidth: 106), L.Bar(T("Spirits"), p.mood, L.Good, nameWidth: 106)]));
         add(L.Section(T("Family and ties")), Row(p.mother, "mother"), Row(p.father, "father"), Row(p.spouse, p.Has(FEMALE) ? "husband" : "wife"));
@@ -321,6 +335,7 @@ public partial class Main
                 foreach (var w in wars) add(L.Section(T($"{RealmName(w.att)} against {RealmName(w.def)}")), L.Text(T($"Over {WARCAUSE[w.cause]}, since {DateOf(w.start)}. {w.battles} {(w.battles == 1 ? "battle" : "battles")}, {Number(w.lossa + w.lossd)} dead. {(Math.Abs(w.score) < 8 ? T("Neither side has the upper hand.") : T($"The {RealmName(w.score > 0 ? w.att : w.def)} has the upper hand."))}")), L.Column(6, BattlesOf(w.att, w.def, w.start, Sim.month).Select(FightRow).ToArray()));
                 PastWars(add); break;
             case "followed":
+                LivesLived(add);
                 if (followed.Count == 0) { add(L.Text(T("Open any person and choose Follow. You will read here when they marry, move, rise, fall or die."))); break; }
                 foreach (var f in followed) add(Row(f.id)); if (news.Count > 0) add(L.Section(T("Their news")), Journal(news.TakeLast(120))); break;
             case "faiths": FaithsList(add); break;
