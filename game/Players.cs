@@ -9,6 +9,8 @@ public sealed class Seat
 {
     public Life? life;
     public List<Game.Followed> followed = new(); public List<Line> news = new();
+    /// <summary>The journals of the lives this player has lived before.</summary>
+    public List<Chronicle> lived = new();
     /// <summary>For a seat that a language model has: the service and model that play it, or nothing when another program does; how many moves it may make, 0 for no limit.</summary>
     public string address = "", model = ""; public int moves;
     /// <summary>A number that stays the same as long as the seat is there. It is part of the address for other programs.</summary>
@@ -33,6 +35,17 @@ public static partial class Game
     public static Life G { get => Here.life!; set => Here.life = value; }
     public static List<Followed> followed { get => Here.followed; set => Here.followed = value; }
     public static List<Line> news { get => Here.news; set => Here.news = value; }
+    public static List<Chronicle> lived { get => Here.lived; set => Here.lived = value; }
+    /// <summary>The journal and the deeds of a life that the player lives or has lived, or null.</summary>
+    public static Chronicle? ChronicleOf(int i) => G != null && G.id == i ? new Chronicle { id = i, name = FullName(i), log = G.log, deeds = G.deeds } : lived.Find(c => c.id == i);
+    /// <summary>Put the journal of the present life away, to be read later.</summary>
+    static void PutAway() { if (G != null) Store(ChronicleOf(G.id)!); }
+    /// <summary>One person has one journal, also when several players lived their life.</summary>
+    static void Store(Chronicle c)
+    {
+        if (lived.Find(x => x.id == c.id) is not { } had) { lived.Add(c); return; }
+        had.log = had.log.Concat(c.log).OrderBy(l => l.m).ToList(); had.deeds = had.deeds.Concat(c.deeds).ToList();
+    }
     /// <summary>Whether anybody else plays in this world.</summary>
     public static bool Shared => Sim.hands.Count > 1;
     static bool Lives(Hand h) => At(h).life is { dead: null };
@@ -47,8 +60,8 @@ public static partial class Game
         var h = new Hand { seat = new Seat { number = Sim.hands.Max(x => At(x).number) + 1, address = address, model = model, moves = moves } };
         Sim.hands.Add(h); Sim.For(h, () => NewLife(i)); return h;
     }
-    /// <summary>A player leaves the table. The person they were lives on like everybody else.</summary>
-    public static void StandUp(Hand h) { if (h == Sim.hands[0]) return; Sim.For(h, Leave); Sim.hands.Remove(h); }
+    /// <summary>A player leaves the table. The person they were lives on like everybody else, and whoever sits at the screen keeps the journals.</summary>
+    public static void StandUp(Hand h) { if (h == Sim.hands[0]) return; Sim.For(h, Leave); Sim.hands.Remove(h); Sim.For(Sim.hands[0], () => At(h).lived.ForEach(Store)); }
 
     // ---- the month
     /// <summary>How things stood for a player before the month began.</summary>

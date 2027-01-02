@@ -48,7 +48,7 @@ A `Person` is a small struct in one big array, so a million fit in about 2 GB wi
 ## Several players, some of them language models
 
 - `Sim.hands` lists the players. The first is the human at the screen. `Sim.For(hand, act)` does something in another's name; it is carried by an `AsyncLocal`, so it follows awaits.
-- `Players.cs` keeps a `Seat` for each hand: life, journal, followed people, how many months they agreed to let pass (`left`), whether anybody is playing (`idle`). It also has what players do to each other: messages, news of deeds, marriage as a question.
+- `Players.cs` keeps a `Seat` for each hand: life, journal, the journals of earlier lives (`lived`, never cut), followed people, how many months they agreed to let pass (`left`), whether anybody is playing (`idle`). It also has what players do to each other: messages, news of deeds, marriage as a question.
 - `Table.cs` gives every AI a **booth**: a second `Main` in a hidden viewport, with the seat of its own. It uses the same pages and buttons as the human, so an AI can do exactly what a human can.
 - Time is shared. The clock in `Main._Process` (`Table.cs`) passes a month when the human has asked for it and every other seat is ready. *Do not wait* skips the slow. A program silent for five minutes, a paused model, and a model that has made more than sixty moves in one month are not waited for. An idle person's happenings are answered by dice (`ByHabit`).
 - If players lead both sides of a battle, the earlier in `Sim.hands` gives the orders, so the human first.

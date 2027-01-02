@@ -12,7 +12,7 @@ public static partial class Game
     /// <summary>Make a new world and let its history run for some years before anyone looks. `progress` is told each year.</summary>
     public static void NewWorld(uint seed, int size, int years, Action<int>? progress = null, Sim.Plan? plan = null)
     {
-        G = null!; followed.Clear(); news.Clear(); newFaiths.Clear(); clans.Clear(); styles.Clear(); inks.Clear();
+        G = null!; followed.Clear(); news.Clear(); lived.Clear(); newFaiths.Clear(); clans.Clear(); styles.Clear(); inks.Clear();
         Sim.Create(seed, size, plan); NameWorld();
         for (int k = 0; k < years * 12; k++) { if (k % 12 == 0) progress?.Invoke(k / 12); Sim.Tick(); }
         progress?.Invoke(years);
@@ -33,9 +33,10 @@ public static partial class Game
     /// <summary>Take up the life of person i; `from` is the life that ended, when i is an heir; `given` a name of the player's choice.</summary>
     public static void NewLife(int i, Life? from = null, string given = "")
     {
-        if (Played(i)) return; SetPlayer(i); var p = P(i);
+        if (Played(i)) return; PutAway(); SetPlayer(i); var p = P(i);
         G = new Life { id = i, start = Month(), lastEv = Sim.eventCount, occ = p.occ, house = from?.house ?? Surname(p.surname) };
         G.visited.Add(p.sett);
+        if (lived.Find(c => c.id == i) is { } before) { G.log = before.log; G.deeds = before.deeds; lived.Remove(before); } // back in a life left earlier: its journal goes on
         if (from != null)
         {
             G.names = from.names; G.thralls = from.thralls; G.dynasty = from.dynasty; G.generation = from.generation + 1; G.done = from.done;
@@ -57,7 +58,7 @@ public static partial class Game
         TakeSeat(); PushHost();
     }
     /// <summary>Stop living a life and only watch the world.</summary>
-    public static void Leave() { SetPlayer(NONE); Sim.Lead(NONE, NONE, 1); Sim.Campaign(NONE); G = null!; }
+    public static void Leave() { PutAway(); SetPlayer(NONE); Sim.Lead(NONE, NONE, 1); Sim.Campaign(NONE); G = null!; }
 
     static bool Die(int cause)
     {
@@ -134,7 +135,7 @@ public static partial class Game
         if (moved) styles = Moved(styles);
         foreach (var h in Sim.hands) Sim.For(h, () =>
         {
-            if (moved) foreach (var f in followed) f.id = Moved(f.id);
+            if (moved) { foreach (var f in followed) f.id = Moved(f.id); foreach (var c in lived) c.id = Moved(c.id); }
             followed.RemoveAll(f => f.id == NONE);
             foreach (var f in followed) if (!f.over) FollowOne(f, moved);
             if (news.Count > 300) news.RemoveRange(0, 100);

@@ -121,7 +121,8 @@ public partial class Main : Control
     void Renumber()
     {
         int To(int i) => i >= 0 && i < Sim.remap!.Length ? Sim.remap[i] : -1;
-        for (int k = stack.Count - 1; k >= 0; k--) if (stack[k].Kind == "person") { int j = To(stack[k].Id); if (j < 0) stack.RemoveAt(k); else stack[k] = ("person", j); }
+        for (int k = stack.Count - 1; k >= 0; k--) if (stack[k].Kind is "person" or "journal") { int j = To(stack[k].Id); if (j < 0) stack.RemoveAt(k); else stack[k] = (stack[k].Kind, j); }
+        reading = To(reading);
         godWho = To(godWho); found = (found.Total, found.Ids.Select(To).Where(i => i >= 0).ToList());
     }
 

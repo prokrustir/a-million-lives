@@ -8,7 +8,7 @@ using Lives.Engine;
 public static class Saves
 {
     public sealed record Heading(string Date, string Who, int People, DateTime When);
-    sealed class Player { public Life? life; public List<Game.Followed> followed = new(); public List<Line> news = new(); public Dictionary<int, string> faiths = new(), clans = new(); public Dictionary<int, int> styles = new(); public Dictionary<int, uint> inks = new(); public string[] setts = [], provs = []; public List<Seat> others = new(); }
+    sealed class Player { public Life? life; public List<Game.Followed> followed = new(); public List<Line> news = new(); public List<Chronicle> lived = new(); public Dictionary<int, string> faiths = new(), clans = new(); public Dictionary<int, int> styles = new(); public Dictionary<int, uint> inks = new(); public string[] setts = [], provs = []; public List<Seat> others = new(); }
     static readonly JsonSerializerOptions json = new() { IncludeFields = true };
 
     public static void Save(string path) => Write(path, Copy());
@@ -18,7 +18,7 @@ public static class Saves
         // room for the people, the lists of the living, the map and the rest: a buffer that is too small doubles, and a big world then needs far more memory
         var all = new MemoryStream(Sim.peopleCount * System.Runtime.CompilerServices.Unsafe.SizeOf<Person>() + Sim.live.Count * 20 + Geo.N * 20 + 8000000); using var w = new BinaryWriter(all, System.Text.Encoding.UTF8, true);
         w.Write(JsonSerializer.Serialize(new Heading(Game.DateOf(Sim.month), Game.G != null ? Game.FullName(Game.G.id) : T("the world, unattended"), Sim.live.Count, DateTime.Now), json));
-        w.Write(JsonSerializer.Serialize(new Player { life = Game.G, followed = Game.followed, news = Game.news, faiths = Game.newFaiths, clans = Game.clans, styles = Game.styles, inks = Game.inks, setts = Game.SNAME, provs = Game.VNAME, others = Sim.hands.Skip(1).Select(Game.At).ToList() }, json));
+        w.Write(JsonSerializer.Serialize(new Player { life = Game.G, followed = Game.followed, news = Game.news, lived = Game.lived, faiths = Game.newFaiths, clans = Game.clans, styles = Game.styles, inks = Game.inks, setts = Game.SNAME, provs = Game.VNAME, others = Sim.hands.Skip(1).Select(Game.At).ToList() }, json));
         Sim.Save(w); w.Flush(); return all;
     }
     public static void Write(string path, MemoryStream all)
@@ -40,7 +40,7 @@ public static class Saves
         using var r = Open(path); r.ReadString();
         var p = JsonSerializer.Deserialize<Player>(r.ReadString(), json)!;
         Sim.Load(r);
-        Game.clans = p.clans; Game.styles = p.styles; Game.inks = p.inks; Game.Restore(p.life, p.followed, p.news, p.faiths, p.setts, p.provs);
+        Game.clans = p.clans; Game.styles = p.styles; Game.inks = p.inks; Game.lived = p.lived; Game.Restore(p.life, p.followed, p.news, p.faiths, p.setts, p.provs);
         foreach (var (s, kept) in p.others.Zip(Sim.Kept)) { var h = new Hand { seat = s }; Sim.Take(h, kept); s.idle = true; Sim.For(h, Game.TakeAgain); }
     }
     static BinaryReader Open(string path) => new(new BrotliStream(File.OpenRead(path), CompressionMode.Decompress));

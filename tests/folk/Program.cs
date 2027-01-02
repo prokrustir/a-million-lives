@@ -135,10 +135,10 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
 // ---- whoever was born out of wedlock inherits neither money, land nor title until made lawful
 {
     ref Person who(int i) => ref Sim.people[i]; int son(int mo, int fa, bool wed, int born) { int i = Sim.Birth(mo, fa, wed); who(i).Clear(FEMALE); who(i).birth = (short)(Sim.month - born); who(i).wealth = who(i).land = 0; return i; }
-    int estates = 0;
-    foreach (int w in Sim.live.Where(i => Sim.people[i] is { Female: true, child: NONE, title: 0, spouse: not NONE } x && Sim.people[x.spouse] is { child: NONE, title: 0, IsPlayer: false }).Take(4).ToArray())
+    int estates = 0; int another(int w) => Sim.live.FindIndex(i => i != w && Sim.people[i] is { Female: true, title: 0 } x && x.folk == Sim.people[w].folk && x.spouse != Sim.people[w].spouse); // a rare folk may have no other woman
+    foreach (int w in Sim.live.Where(i => Sim.people[i] is { Female: true, child: NONE, title: 0, spouse: not NONE } x && Sim.people[x.spouse] is { child: NONE, title: 0, IsPlayer: false } && another(i) >= 0).Take(4).ToArray())
     {
-        int h = who(w).spouse, other = Sim.live.First(i => i != w && Sim.people[i] is { Female: true, title: 0 } x && x.folk == Sim.people[w].folk && x.spouse != h);
+        int h = who(w).spouse, other = Sim.live[another(w)];
         int natural = son(other, h, false, 300), eldest = son(w, h, true, 290), second = son(w, h, true, 280), grandchild = son(other, eldest, true, 1);
         for (int law = 0; law < 5; law++)
         {
@@ -151,6 +151,16 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
         int made = son(other, natural, false, 1); who(made).Clear(BASTARD); who(natural).spouse = NONE; who(natural).wealth = 100; Sim.Kill(natural, C_AGE); if (who(made).wealth != 100) Fault("a child made lawful did not inherit"); estates++;
     }
     Sim.Reindex(); Console.WriteLine($"{estates} estates left with a natural child in the family"); if (estates < 2) Fault("too few estates to judge by");
+}
+// ---- the journal of every life that was played is kept whole: past nine hundred lines, for an heir, after leaving and coming back, for a player who gets up, and in a save
+{
+    Game.lived.Clear(); int one = Sim.live.First(i => Sim.people[i] is { title: 0, Body: > 20f and < 40f } && Sim.HandOf(i) == null), two = Sim.live.First(i => i != one && Sim.people[i].Body is > 20f and < 40f && Sim.HandOf(i) == null), three = Sim.live.First(i => i != one && i != two && Sim.people[i].Body is > 20f and < 40f && Sim.HandOf(i) == null);
+    int lines(int i) => Game.ChronicleOf(i)?.log.Count(l => l.t.StartsWith("line ")) ?? 0; void write(int n) { for (int k = 0; k < n; k++) Game.Say("line " + k); }
+    Game.NewLife(one); write(2500); if (lines(one) != 2500) Fault("a journal was cut"); Game.Leave(); if (lines(one) != 2500) Fault("a journal was lost when its life was left");
+    Game.NewLife(one); write(10); if (lines(one) != 2510 || Game.lived.Count != 0) Fault("a journal does not go on when its life is taken up again");
+    Sim.Kill(one, C_AGE); Game.Fate(); var from = Game.G; Game.NewLife(two, from); write(5); if (lines(one) != 2510 || lines(two) != 5) Fault("the journal of the dead was lost to the heir");
+    var guest = Game.SitDown(three, "", "", 0); Sim.For(guest, () => write(7)); if (lines(three) != 0) Fault("a player reads the journal of another"); Game.StandUp(guest); if (lines(three) != 7) Fault("the journal of a player who got up was lost");
+    var file = Path.GetTempFileName(); Saves.Save(file); Game.lived.Clear(); Saves.Load(file); File.Delete(file); if (lines(one) != 2510 || lines(two) != 5 || lines(three) != 7) Fault("a journal was lost in the save"); Game.Leave(); Game.lived.Clear();
 }
 // ---- a great fair brings trade and no damage, and a sacked town pays its council less
 {

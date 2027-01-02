@@ -163,11 +163,10 @@ public static partial class Game
     static bool HasTrait(string name) => TraitsOf(Me()).Contains(name);
 
     // ---- what happens to the player
-    /// <summary>Write a line in the player's journal. tone: big, good, bad, act or nothing.</summary>
+    /// <summary>Write a line in the player's journal, which is never cut. tone: big, good, bad, act or nothing.</summary>
     public static string Say(string t, string tone = "")
     {
         G.log.Add(new Line { m = Month(), t = t, tone = tone });
-        if (G.log.Count > 900) G.log.RemoveRange(0, 200);
         return t;
     }
     /// <summary>Something for the family book.</summary>
