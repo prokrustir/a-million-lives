@@ -102,6 +102,7 @@ The family page keeps the player's parents, grandparents, spouse and children, a
 - **Hunger** begins when a province has less food than it needs. The great feel it last. Below 80% it is called a famine.
 - **Pay** follows what the work fetches. A serf keeps 72% of it and a thrall 25%, a played one 30%.
 - **Tax** is the rate of the realm and 5% more, taken from everything earned. A ruler who is not played keeps the rate between 4% and 22%, the player may set 0 to 30%.
+- **The town council.** Every month a town pays its council's chest one wage for every 1,500 people, up to 60% less after a sack, and 15% more under a mayor. A great fair raises the trade of the province by half, and what merchants, pedlars and innkeepers earn by up to a quarter; half of that is gone after three to five months, nearly all after a year (`Fair`, `TownDues`).
 - **Trades** are chosen at 14, by what the place needs, what pays, and what the parent of the same sex did (three and a half times as likely). Poverty makes people look again.
 - **Moving.** Hunger, war, unrest and crowding drive people off, room and wages draw them. A serf who gets away is free.
 

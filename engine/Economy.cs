@@ -205,6 +205,13 @@ public static partial class Sim
         }
     }
 
+    /// <summary>A great fair in a town: more goods change hands in its province, and those who live by trade earn up to a quarter more. Incomes() brings both back to the ordinary over some months. Fair upon fair adds little: the pay never passes these limits.</summary>
+    public static void Fair(int s)
+    {
+        var v = ProvOf(s); v.trade *= 1.5f;
+        void lift(int o, float most) => v.inc[o] = Max(v.inc[o], Min(v.inc[o] * 1.25f, v.wage * most));
+        lift(MERCHANT, 14f); lift(PEDLAR, Service(PEDLAR) * 1.5f); lift(INNKEEPER, Service(INNKEEPER) * 1.5f);
+    }
     /// <summary>Pay follows what the work fetches compared with ordinary times.</summary>
     static void Incomes(Prov v, float[] l)
     {
