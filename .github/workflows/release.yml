@@ -6,7 +6,7 @@ name: release
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
+    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', 'tools/upload-site.sh', '.github/dependabot.yml', '.github/workflows/website.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
   pull_request:
     paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh', 'tools/dev/try-android.sh', 'icons/**']
   workflow_dispatch:
@@ -206,3 +206,12 @@ jobs:
             done
             echo "::error::The link for $s does not lead to v$VERSION"; exit 1
           done
+
+  website:
+    needs: publish
+    uses: ./.github/workflows/website.yml
+    secrets:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_FOLDER: ${{ secrets.FTP_FOLDER }}
