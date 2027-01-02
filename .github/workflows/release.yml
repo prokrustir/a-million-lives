@@ -215,3 +215,4 @@ jobs:
       FTP_USER: ${{ secrets.FTP_USER }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       FTP_FOLDER: ${{ secrets.FTP_FOLDER }}
+      FTP_HOSTKEY: ${{ secrets.FTP_HOSTKEY }}
