@@ -7,6 +7,7 @@ on:
       FTP_USER: { required: false }
       FTP_PASSWORD: { required: false }
       FTP_FOLDER: { required: false }
+      FTP_HOSTKEY: { required: false }
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,3 +28,4 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_FOLDER: ${{ secrets.FTP_FOLDER }}
+          FTP_HOSTKEY: ${{ secrets.FTP_HOSTKEY }}
