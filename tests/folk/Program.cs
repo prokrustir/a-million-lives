@@ -160,7 +160,8 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
     Game.NewLife(one); write(10); if (lines(one) != 2510 || Game.lived.Count != 0) Fault("a journal does not go on when its life is taken up again");
     Sim.Kill(one, C_AGE); Game.Fate(); var from = Game.G; Game.NewLife(two, from); write(5); if (lines(one) != 2510 || lines(two) != 5) Fault("the journal of the dead was lost to the heir");
     var guest = Game.SitDown(three, "", "", 0); Sim.For(guest, () => write(7)); if (lines(three) != 0) Fault("a player reads the journal of another"); Game.StandUp(guest); if (lines(three) != 7) Fault("the journal of a player who got up was lost");
-    var file = Path.GetTempFileName(); Saves.Save(file); Game.lived.Clear(); Saves.Load(file); File.Delete(file); if (lines(one) != 2510 || lines(two) != 5 || lines(three) != 7) Fault("a journal was lost in the save"); Game.Leave(); Game.lived.Clear();
+    var played = Game.LivesPlayed(); if (played.Count != 3 || played[0].id != two || played.Single(c => c.id == one).book?.death != Sim.month || !played.Single(c => c.id == three).ai || played.Count(c => c.ai) != 1) Fault("the list of the lives that were played is wrong");
+    var file = Path.GetTempFileName(); Saves.Save(file); Game.lived.Clear(); Saves.Load(file); File.Delete(file); if (lines(one) != 2510 || lines(two) != 5 || lines(three) != 7) Fault("a journal was lost in the save"); if (Game.LivesPlayed().Count != 3) Fault("a life that was played was lost in the save"); Game.Leave(); Game.lived.Clear();
 }
 // ---- a great fair brings trade and no damage, and a sacked town pays its council less
 {
