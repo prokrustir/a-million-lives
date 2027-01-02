@@ -1,12 +1,12 @@
-# After every merge that changes the game: builds the apps, starts each on its own system, and publishes them as the next version.
+# After every merge that changes the game: builds the apps, starts each on its own system, and publishes them as the next build: build-4, build-5 and so on.
 # The files have the same names in every release: the website links to releases/latest/download/NAME.
 # A merge whose title begins with [no release] or [no-release] is left out, and goes out with the next one. To release it after all: Actions, release, Run workflow.
-# A pull request that touches the build runs all of it but the publishing. The first two numbers of the version stand in export_presets.cfg.
+# A pull request that touches the build runs all of it but the publishing. The website reads the number and the date of the newest build from GitHub (site/page.js).
 name: release
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', '.github/dependabot.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
+    paths-ignore: ['**.md', 'docs/**', 'tests/**', 'box/**', 'web/**', 'site/**', 'tools/dev/**', 'tools/quality/**', 'tools/quality.py', 'tools/approve.sh', 'tools/test.sh', 'tools/upload-site.sh', '.github/dependabot.yml', '.github/workflows/website.yml', '.github/workflows/test.yml', '.github/workflows/quality.yml']
   pull_request:
     paths: ['.github/workflows/release.yml', 'export_presets.cfg', 'project.godot', 'MillionLives.csproj', 'tools/setup.sh', 'tools/export-*.sh', 'tools/dev/try-android.sh', 'icons/**']
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
-      version: ${{ steps.version.outputs.version }}
+      build: ${{ steps.build.outputs.build }}
     env:
       # The certificate of the key that signs the Android app. Phones refuse an update signed with any other.
       CERTIFICATE: 7959a13e2733f8bc9b50a58276562dcaf38dbdbc0e4d287475244cb2023a0f12
@@ -37,15 +37,15 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
-      - name: The next version
-        id: version
+      - name: The next build number
+        id: build
         run: |
-          base=$(sed -n 's/^application\/short_version="\(.*\)"/\1/p' export_presets.cfg)
-          last=$(git ls-remote --tags origin "v$base.*" | sed -n "s/.*refs\/tags\/v$base\.\([0-9][0-9]*\)$/\1/p" | sort -n | tail -1)
-          version=$base.$(( ${last:--1} + 1 )); echo "version=$version" | tee -a "$GITHUB_OUTPUT"
-          sed -i "s/^\(application\/\(short_\)\?version=\).*/\1\"$version\"/" export_presets.cfg
-          # Android compares a whole number, which must grow: 1.0.7 is 1000007
-          IFS=. read -r a b c <<< "$version"; sed -i -e "s/^version\/name=.*/version\/name=\"$version\"/" -e "s/^version\/code=.*/version\/code=$(( a * 1000000 + b * 1000 + c ))/" export_presets.cfg; grep -E '^(application/.*version|version/.*)=' export_presets.cfg
+          # v1.0.0, v1.0.1 and v1.0.2 were the builds 1, 2 and 3, from before builds had numbers
+          last=$(git ls-remote --tags origin "build-*" | sed -n 's/.*refs\/tags\/build-\([0-9][0-9]*\)$/\1/p' | sort -n | tail -1)
+          build=$(( ${last:-3} + 1 )); echo "build=$build" | tee -a "$GITHUB_OUTPUT"
+          sed -i "s/^\(application\/\(short_\)\?version=\).*/\1\"$build\"/" export_presets.cfg
+          # Android takes only an update with a larger code than before, and v1.0.2 had 1000002
+          sed -i -e "s/^version\/name=.*/version\/name=\"$build\"/" -e "s/^version\/code=.*/version\/code=$(( 1000000 + build ))/" export_presets.cfg; grep -E '^(application/.*version|version/.*)=' export_presets.cfg
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -180,7 +180,7 @@ jobs:
     permissions:
       contents: write # to make the release and its tag; no other job may write
     env:
-      VERSION: ${{ needs.build.outputs.version }}
+      BUILD: ${{ needs.build.outputs.build }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
@@ -196,13 +196,23 @@ jobs:
 
           **Android** (a 64-bit phone): open the `android` file on the phone, and allow the installation when it asks.
           X
-          gh release create "v$VERSION" A-Million-Lives-*.zip A-Million-Lives-android.apk --target "$GITHUB_SHA" --title "A Million Lives $VERSION" --notes-file notes.md --generate-notes
+          gh release create "build-$BUILD" --latest A-Million-Lives-*.zip A-Million-Lives-android.apk --target "$GITHUB_SHA" --title "A Million Lives, build $BUILD" --notes-file notes.md --generate-notes
       - name: Do the links of the website lead to this release?
         run: |
           for s in mac.zip windows.zip android.apk; do
             for try in 1 2 3 4 5 6; do
               to=$(curl -sI "https://github.com/$GH_REPO/releases/latest/download/A-Million-Lives-$s" | tr -d '\r' | sed -n 's/^location: //Ip'); echo "$to"
-              if [[ $to == */releases/download/v$VERSION/* ]] && curl -fsSIL -o /dev/null "$to"; then continue 2; fi; sleep 5
+              if [[ $to == */releases/download/build-$BUILD/* ]] && curl -fsSIL -o /dev/null "$to"; then continue 2; fi; sleep 5
             done
-            echo "::error::The link for $s does not lead to v$VERSION"; exit 1
+            echo "::error::The link for $s does not lead to build-$BUILD"; exit 1
           done
+
+  website:
+    needs: publish
+    uses: ./.github/workflows/website.yml
+    secrets:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_FOLDER: ${{ secrets.FTP_FOLDER }}
+      FTP_HOSTKEY: ${{ secrets.FTP_HOSTKEY }}

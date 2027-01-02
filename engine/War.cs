@@ -74,7 +74,7 @@ public static partial class Sim
         for (int o = 0; o < realms.Count; o++)
         {
             var z = realms[o]; if (o == a || o == d || !z.alive || (y.ally >> o & 1) == 0 || z.player || (x.war >> o & 1) == 1) continue;
-            if (rng.Chance(0.55f) && z.war == 0 && OpenWar(o, a, 5, NONE)) { Muster(o, 0.7f); Event(E_WAR, 1, o, a, 5, NONE); }
+            if (z.war == 0 && Meet(o, a) && rng.Chance(0.55f) && OpenWar(o, a, 5, NONE)) { Muster(o, 0.7f); Event(E_WAR, 1, o, a, 5, NONE); }
         }
     }
     static bool OpenWar(int a, int d, int cause, int goal)
@@ -115,7 +115,7 @@ public static partial class Sim
         float forAtt = atk == a ? 1f : -1f;
         var front = ProvincesOf(vic).Where(z => provs[z].occup != atk && adj[z].Exists(t => provs[t.To].realm == atk || provs[t.To].occup == atk)).ToList();
         realms[a].exhaust += 0.011f; realms[d].exhaust += 0.009f;
-        if (front.Count == 0) { Weigh(g, g.score * 0.97f, Turn.Fading); if (month - g.start > 20) Peace(k, Ending.NoFront); return; }
+        if (front.Count == 0) { Relieve(g, atk, vic, forAtt, pr); Stuck(k, atk, vic, forAtt); return; }
         Hand? hk = atk == a ? ha : hd, hv = atk == a ? hd : ha; int q = hk != null && front.Contains(hk.aim) ? hk.aim : atk == a && front.Contains(g.goal) ? g.goal : Best(front, z => provs[z].siege - provs[z].fort);
         realms[atk].armyprov = realms[vic].armyprov = q; var v = provs[q];
 
@@ -151,10 +151,35 @@ public static partial class Sim
             }
         }
         // relief of occupied land
-        foreach (var z in provs) if (z.realm == atk && z.occup == vic && r.Chance(0.12f * Min(pr, 2f))) { z.occup = 255; Weigh(g, g.score + forAtt * 7f, Turn.Relief, z.id); }
+        Relieve(g, atk, vic, forAtt, pr);
         if (winter && r.Chance(0.25f)) { Lose(a, 0.012f, FLUX); Lose(d, 0.010f, FLUX); }
-
-        float s = g.score, tired = realms[a].exhaust + realms[d].exhaust; int age = month - g.start; bool mine = realms[a].player || realms[d].player;
+        Judge(k, q);
+    }
+    static void Relieve(War g, int atk, int vic, float forAtt, float pr)
+    {
+        foreach (var z in provs) if (z.realm == atk && z.occup == vic && rng.Chance(0.12f * Min(pr, 2f))) { z.occup = 255; Weigh(g, g.score + forAtt * 7f, Turn.Relief, z.id); }
+    }
+    static bool Holds(int who, int whose) => provs.Exists(z => z.realm == whose && z.occup == who);
+    /// <summary>Can either of two realms march into the other, by land or by sea?</summary>
+    static bool Meet(int a, int d) => ProvincesOf(a).Any(q => adj[q].Exists(t => provs[t.To].realm == d));
+    /// <summary>The side that presses has nowhere to go. If it holds all it can reach and nobody has moved for half a year, it has won, and keeps at least one province. Only a war in which nobody holds anything fades.</summary>
+    static void Stuck(int k, int atk, int vic, float forAtt)
+    {
+        var g = wars[k]; bool has = Holds(atk, vic), lost = Holds(vic, atk); int age = month - g.start, still = month - (g.diary.FindLast(m => m.why != Turn.Fading)?.month ?? g.start);
+        if (has && !lost && g.score * forAtt > 0f)
+        {
+            if (!provs.Exists(z => z.realm == vic && z.occup == 255)) { Judge(k, realms[vic].capital); return; } // its whole land is taken, as when others took the rest
+            if (still < 6) return;
+            if (MathF.Abs(g.score) < 26f) Weigh(g, forAtt * 26f, Turn.Reached);
+            Peace(k, Ending.Reached); return;
+        }
+        if (!has && !lost) Weigh(g, g.score * 0.97f, Turn.Fading);
+        if (still >= 6 && (age > 20 || !has && !lost && !Meet(atk, vic))) Peace(k, Ending.NoFront); else Judge(k, realms[vic].capital);
+    }
+    /// <summary>Is it time for peace? If not, new men are called up twice a year.</summary>
+    static void Judge(int k, int q)
+    {
+        var g = wars[k]; int a = g.att, d = g.def; var r = rng; float s = g.score, tired = realms[a].exhaust + realms[d].exhaust; int age = month - g.start; bool mine = realms[a].player || realms[d].player;
         int lost = s > 0f ? d : a; bool all = !provs.Exists(z => z.realm == lost && z.occup == 255);
         if (all) { Weigh(g, s < 0f ? -100f : 100f, Turn.AllTaken, q); Peace(k, Ending.AllTaken); }
         else if (!mine && (MathF.Abs(s) > 62f || age > 14 && tired > 0.55f && r.Chance(0.07f) || age > 60) || mine && (MathF.Abs(s) > 95f || age > 120)) Peace(k, WhyNow(MathF.Abs(s), age, mine));

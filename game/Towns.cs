@@ -18,7 +18,7 @@ public static partial class Game
         ["watch"] = new("Pay a proper night watch", 24, "Order, and fewer thieves", () => { var z = S(Me().sett); z.unrest = (float)(Math.Max(0, z.unrest - 0.1)); G.council!.liked += 3; return T("They have lanterns, cudgels and new hats."); }),
         ["fair"] = new("Hold a great fair", 36, "Trade grows", () =>
         {
-            var z = S(Me().sett); z.dev = (float)(Math.Min(1, z.dev + 0.03)); G.council!.liked += 6; Fame(4);
+            Sim.Fair(Me().sett); G.council!.liked += 6; Fame(4);
             return T("Merchants come from four counties. One brings a camel.");
         }),
         ["school"] = new("Found a town school", 130, "Children learn to read", () =>
@@ -43,6 +43,9 @@ public static partial class Game
             return T($"{Coin(g)} becomes \"sundry repairs\".");
         }),
     };
+
+    /// <summary>What a town pays into the chest of its council in a month, in monthly wages. War damage (`dev`) takes up to six parts in ten away, as it does from workshops and harvests.</summary>
+    public static double TownDues(Sett z) => z.pop / 900.0 * 0.6 * (1 - z.dev * 0.6);
 
     static void RegisterTowns()
     {
@@ -320,7 +323,7 @@ public static partial class Game
             G.council = null; Say(T("Your seat on the council has gone to somebody else."), "news");
             return;
         }
-        c.chest += z.pop / 900.0 * Scale() * (0.6 + z.dev) * (c.rank > 1 ? 1.15 : 1);
+        c.chest += TownDues(z) * Scale() * (c.rank > 1 ? 1.15 : 1);
         c.liked = Limit(c.liked + (z.unrest > 0.5 ? -0.8 : 0) + (50 - c.liked) * 0.01, 0); Gain(Scale() * (c.rank > 1 ? 0.8 : 0.3));
         if (Chance(0.3)) Strain(1);
         if (Month() - c.since > 0 && (Month() - c.since) % 36 == 0)

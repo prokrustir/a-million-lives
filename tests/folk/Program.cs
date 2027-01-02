@@ -162,6 +162,14 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
     var guest = Game.SitDown(three, "", "", 0); Sim.For(guest, () => write(7)); if (lines(three) != 0) Fault("a player reads the journal of another"); Game.StandUp(guest); if (lines(three) != 7) Fault("the journal of a player who got up was lost");
     var file = Path.GetTempFileName(); Saves.Save(file); Game.lived.Clear(); Saves.Load(file); File.Delete(file); if (lines(one) != 2510 || lines(two) != 5 || lines(three) != 7) Fault("a journal was lost in the save"); Game.Leave(); Game.lived.Clear();
 }
+// ---- a great fair brings trade and no damage, and a sacked town pays its council less
+{
+    var town = Sim.setts.MaxBy(z => z.pop)!; var v = Sim.ProvOf(town.id); Game.NewLife(Sim.live.First(i => Sim.people[i] is { title: 0, Body: > 20f } x && x.sett == town.id));
+    Game.G.council = new Council { s = town.id, rank = 2, since = Sim.month, chest = 9999, liked = 50 }; float dev = town.dev, trade = v.trade, pay = v.inc[PEDLAR] = v.wage * 0.8f;
+    Game.POLICY["fair"].Run(); if (town.dev != dev) Fault("a fair damaged the town"); if (v.trade <= trade || v.inc[PEDLAR] <= pay) Fault("a fair brought no trade");
+    for (int k = 0; k < 50; k++) Game.POLICY["fair"].Run(); if (v.inc[PEDLAR] > v.wage * 1.21f || v.inc[MERCHANT] > Math.Max(v.wage * 14.01f, 1)) Fault("many fairs make trade pay without end");
+    town.dev = 0; double whole = Game.TownDues(town); town.dev = 1; if (Game.TownDues(town) >= whole) Fault("a sacked town pays as much as a whole one"); town.dev = dev; Game.Leave();
+}
 // ---- a crown must pass to the heir whom the player goes on as
 int kings = 0, crowned = 0;
 for (int t = 0; t < 40; t++)

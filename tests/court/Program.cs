@@ -25,6 +25,22 @@ void Slots()
     var h = Sim.hands[0]; int a = Sim.wars[k].att, d = Sim.wars[k].def; Sim.Lead(a, NONE, 1); h.war = k; if (!Sim.FightWaits) Fault("a battle in one's own war does not wait"); Sim.Peace(k, Ending.Asked); if (h.war != NONE) Fault("a battle still waits after the peace");
     var o = Sim.realms.Where(r => r.alive && r.id != a && r.id != d).Take(2).ToList(); Sim.wars[k] = new War { att = o[0].id, def = o[1].id, active = true }; h.war = k; if (Sim.FightWaits) Fault("a battle in the war of others waits"); Sim.wars[k].active = false; Sim.Lead(NONE, NONE, 1); Count("slots tried");
 }
+// whoever holds all the land in reach gets some of it at the peace, and a war in which nobody can reach the other does not drag on
+void Reach()
+{
+    bool meet(int a, int d) => Sim.provs.Any(v => v.realm == a && Sim.adj[v.id].Any(e => Sim.provs[e.To].realm == d)); int landed = 0, tried = 0; List<Realm> calm() => Sim.realms.Where(x => x.alive && x.war == 0 && x.provs > 0).OrderByDescending(x => x.pop).ToList();
+    War? open(Realm a, Realm d, int cause) { a.ally = d.ally = 0; Sim.Declare(a.id, d.id, cause, d.capital); return Sim.wars.FirstOrDefault(w => w.active && w.att == a.id && w.def == d.id); }
+    for (int n = 0; n < 6; n++)
+    {
+        var l = calm(); var (a, d) = l.SelectMany((x, k) => l.Skip(k + 1).Where(y => meet(x.id, y.id)).Select(y => (x, y))).ElementAtOrDefault(n); if (a == null) break;
+        var far = Sim.provs.FirstOrDefault(v => v.realm != a.id && v.realm != d.id && Sim.realms[v.realm] is { provs: > 2 } o && o.capital != v.id && v.occup == 255 && !Sim.adj[v.id].Any(e => Sim.provs[e.To].realm == a.id || Sim.provs[e.To].realm == d.id)); if (far == null) continue;
+        if (open(a, d, 0) is not { } w) continue; foreach (var v in Sim.provs) if (v.realm == d.id) v.occup = a.id; far.realm = d.id; w.score = 11; tried++; int had = Sim.WarCount;
+        for (int m = 0; m < 30 && w.active; m++) Game.WatchMonth(); for (int k = had; k < Sim.WarCount; k++) if (Sim.WarOf(k) is { } p && p.start == w.start && p.att == w.att && p.def == w.def) { Count("all in reach held: " + p.why); if (p.why == Ending.Reached) { landed++; if (p.taken.Count == 0) Fault("all the land in reach was held, and none was kept"); } }
+    }
+    if (tried > 2 && landed == 0) Fault("nobody who held all the land in reach got a peace for it");
+    var c = calm(); var (e, f) = c.SelectMany(x => c.Where(y => y != x && !meet(x.id, y.id)).Select(y => (x, y))).FirstOrDefault(); if (e == null || open(e, f, 3) is not { } far2) return;
+    for (int m = 0; m < 9 && far2.active; m++) Game.WatchMonth(); if (far2.active && !meet(e.id, f.id) && !Sim.provs.Any(v => v.realm == e.id && v.occup == f.id || v.realm == f.id && v.occup == e.id)) Fault("a war drags on in which nobody can reach the other"); Count("wars out of reach");
+}
 // every war that is over says why, and its diary adds up to its score, also after saving and loading
 void Diaries()
 {
@@ -48,7 +64,7 @@ for (int k = 0; k < 10; k++)
     for (int m = 0; m < 60 && Game.Living && Sim.realms[r].war != 0; m++) { Game.Me().health = 90; months++; Run("month", () => { Game.Step(); if (Game.G!.fight is { } b && !Game.AtWarWith(r, b.foe)) Fault("a battle in the war of others"); return null; }); if (Game.Fronts(r) is { Count: > 0 } f && m % 9 == 0 && Game.Leads() == r) Run("aim", () => Game.OrderAim(f[0])); } won += (int)Game.G!.flags["won"]; if (!Game.Living) { Count("died at war"); continue; }
     if (Game.Me().title == 3) { Sim.council[r].ToList(); foreach (var c in Game.chances.Where(c => c.Id.StartsWith("ct-"))) if (c.Weight() > 0) Run(c.Id, () => { Game.G.pending = c.Make(); return null; }); else Count("not now " + c.Id); if (Game.Living) { Rich(); Run("callcouncil", () => Game.DoAction("callcouncil")); } }
 }
-if (Game.G != null) Game.Leave(); Slots(); Diaries(); Console.WriteLine($"wars {wars}, months {months}, battles won {won}");
+if (Game.G != null) Game.Leave(); Slots(); Reach(); Diaries(); Console.WriteLine($"wars {wars}, months {months}, battles won {won}");
 for (int k = 0; k < 24; k++)
 {
     var l = Game.Search(new Query { cls = [GENTRY, NOBLE], ageMin = 25, ageMax = 50, max = 24 }).Ids; if (l.Count == 0) break; Live(Pick(l)); if (Game.Me().title == 3) continue; Game.G!.favour = 40; Game.Me().rep = 60;
