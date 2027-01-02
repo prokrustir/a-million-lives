@@ -127,7 +127,9 @@ A pull request that touches the build runs everything but the publishing; its ap
 
 ## The website
 
-`site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. A branch that changes nothing else does not try the game on GitHub (`tools/only-site.sh`). It is hosted outside GitHub: copy the folder to the web server when it changes.
+`site/` is million-lives.eu: plain HTML with Bootstrap, English in `index.html` and Polish in `pl/index.html`. A change of one belongs in the other too. There is nothing to build. A branch that changes nothing else does not try the game on GitHub (`tools/only-site.sh`). It is hosted outside GitHub, and every release copies the folder there (`.github/workflows/website.yml`, `tools/upload-site.sh`). For a change of the website alone: Actions, *website*, *Run workflow* on `main`. Files that were removed here stay on the server until somebody deletes them there.
+
+The copying needs four secrets in the settings of the repository, under *Secrets and variables*, *Actions*: `FTP_HOST` (the server's name as in its certificate), `FTP_USER`, `FTP_PASSWORD` and `FTP_FOLDER` (the folder that holds `index.html`, such as `www`). It refuses a server without encryption (FTPS), because plain FTP sends the password for all to read. Afterwards it compares the website with what was copied. If it fails, the release stands, and *Re-run failed jobs* tries the copying again.
 
 The download buttons lead to `releases/latest/download/A-Million-Lives-mac.zip`, `-windows.zip` and `-android.apk`, which GitHub sends on to the newest release. So a release needs no new page, but its files must keep these names; `release.yml` checks the links after publishing. The number and the date of the newest build below the buttons come from GitHub's API each time the page is opened (`page.js`), so they follow a release by themselves. GitHub answers 60 times an hour for each address; without an answer the line is not shown.
 

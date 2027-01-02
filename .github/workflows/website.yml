@@ -1,0 +1,29 @@
+# Copies site/ to the web server of million-lives.eu. Runs after every release (release.yml), and by hand for a change of the website alone: Actions, website, Run workflow.
+name: website
+on:
+  workflow_call:
+    secrets:
+      FTP_HOST: { required: false }
+      FTP_USER: { required: false }
+      FTP_PASSWORD: { required: false }
+      FTP_FOLDER: { required: false }
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: tools/upload-site.sh
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_FOLDER: ${{ secrets.FTP_FOLDER }}
