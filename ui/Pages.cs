@@ -134,7 +134,22 @@ public partial class Main
     }
     /// <summary>The way to all that was written down in a life, for those the player lives or has lived.</summary>
     Control? WholeJournal(int i) { if (ChronicleOf(i) == null) return null; var b = L.Button(T("The whole journal"), () => Open("journal", i)); b.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; return b; }
-    void LivesLived(Adder add) { if (lived.Count == 0) return; add(L.Section(T("Lives you have lived"))); foreach (var c in lived.AsEnumerable().Reverse()) add(Row(c.id), WholeJournal(c.id)); add(L.Section(T("Followed"))); }
+    void FollowedPage(Adder add)
+    {
+        if (followed.Count == 0) { add(L.Text(T("Open any person and choose Follow. You will read here when they marry, move, rise, fall or die."))); return; }
+        foreach (var f in followed) add(Row(f.id)); if (news.Count > 0) add(L.Section(T("Their news")), Journal(news.TakeLast(120)));
+    }
+    /// <summary>Everybody the player has been in this world, with the way to their pages and journals.</summary>
+    void LivesPage(Adder add)
+    {
+        var all = LivesPlayed(); if (all.Count == 0) { add(L.Text(T("You have not lived anybody's life in this world yet."))); return; }
+        add(L.Faint(T($"Lives: {all.Count}"), 17));
+        foreach (var c in all)
+        {
+            var when = G?.id == c.id && G.dead == null ? T($"You live this life, since {DateOf(c.log[0].m)}") : c.log.Count == 0 ? "" : $"{(c.ai ? T("An AI lived this life") : T("You lived this life"))}: {DateOf(c.log[0].m)} – {DateOf(c.log[^1].m)}";
+            add(L.Column(4, Row(c.id) ?? L.Text(c.name, null, 18, L.Bold), when != "" ? L.Text(when, null, 17) : null, c.book != null ? Record(c.book) : null, WholeJournal(c.id), L.Gap(8)));
+        }
+    }
     int reading = NONE, leaf; const int LeafLines = 200;
     /// <summary>A whole life from its beginning, some years at a time.</summary>
     void JournalPage(int i, Adder add)
@@ -324,7 +339,7 @@ public partial class Main
     // ---- the world
     void WorldPage(Adder add)
     {
-        add(L.Flow(new[] { ("chronicle", T("Chronicle")), ("realms", T("Realms")), ("wars", T("Wars")), ("faiths", T("Faiths")), ("figures", T("Figures")), ("followed", T("Followed")) }.Select(x => (Control)(x.Item1 == sub ? L.Chosen(x.Item2) : L.Button(x.Item2, () => { sub = x.Item1; Paint(); }))).ToArray()), L.Gap(2));
+        add(L.Flow(new[] { ("chronicle", T("Chronicle")), ("realms", T("Realms")), ("wars", T("Wars")), ("faiths", T("Faiths")), ("figures", T("Figures")), ("followed", T("Followed")), ("lives", T("Your lives")) }.Select(x => (Control)(x.Item1 == sub ? L.Chosen(x.Item2) : L.Button(x.Item2, () => { sub = x.Item1; Paint(); }))).ToArray()), L.Gap(2));
         switch (sub)
         {
             case "realms":
@@ -334,11 +349,9 @@ public partial class Main
                 var wars = Sim.wars.Where(w => w != null && w.active).ToList(); if (wars.Count == 0) add(L.Text(T("The world is at peace, for the moment.")));
                 foreach (var w in wars) add(L.Section(T($"{RealmName(w.att)} against {RealmName(w.def)}")), L.Text(T($"Over {WARCAUSE[w.cause]}, since {DateOf(w.start)}. {w.battles} {(w.battles == 1 ? "battle" : "battles")}, {Number(w.lossa + w.lossd)} dead. {(Math.Abs(w.score) < 8 ? T("Neither side has the upper hand.") : T($"The {RealmName(w.score > 0 ? w.att : w.def)} has the upper hand."))}")), L.Column(6, BattlesOf(w.att, w.def, w.start, Sim.month).Select(FightRow).ToArray()));
                 PastWars(add); break;
-            case "followed":
-                LivesLived(add);
-                if (followed.Count == 0) { add(L.Text(T("Open any person and choose Follow. You will read here when they marry, move, rise, fall or die."))); break; }
-                foreach (var f in followed) add(Row(f.id)); if (news.Count > 0) add(L.Section(T("Their news")), Journal(news.TakeLast(120))); break;
+            case "followed": FollowedPage(add); break;
             case "faiths": FaithsList(add); break;
+            case "lives": LivesPage(add); break;
             case "figures": FiguresPage(add); break;
             default:
                 var tick = new CheckBox { Text = T("Show lesser events too"), ButtonPressed = lesser }; tick.Toggled += on => { lesser = on; Paint(); }; add(tick); var lines = new List<Line>();

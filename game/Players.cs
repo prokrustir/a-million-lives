@@ -37,14 +37,20 @@ public static partial class Game
     public static List<Line> news { get => Here.news; set => Here.news = value; }
     public static List<Chronicle> lived { get => Here.lived; set => Here.lived = value; }
     /// <summary>The journal and the deeds of a life that the player lives or has lived, or null.</summary>
-    public static Chronicle? ChronicleOf(int i) => G != null && G.id == i ? new Chronicle { id = i, name = FullName(i), log = G.log, deeds = G.deeds } : lived.Find(c => c.id == i);
+    public static Chronicle? ChronicleOf(int i) => G != null && G.id == i ? new Chronicle { id = i, name = FullName(i), log = G.log, deeds = G.deeds, book = G.dead != null ? G.dynasty.LastOrDefault() : null } : lived.Find(c => c.id == i);
+    /// <summary>Every life played in this world, the present one first and then from the latest to the earliest. Forebears from saves that kept no journals have only the word of the family book.</summary>
+    public static List<Chronicle> LivesPlayed()
+    {
+        var all = lived.Concat((G?.dynasty ?? []).Where(d => d.id != G!.id && lived.All(c => c.id != d.id)).Select(d => new Chronicle { id = d.id, name = d.name, book = d })).OrderByDescending(c => c.log.Count > 0 ? c.log[^1].m : c.book?.death ?? 0);
+        return G == null ? all.ToList() : all.Prepend(ChronicleOf(G.id)!).ToList();
+    }
     /// <summary>Put the journal of the present life away, to be read later.</summary>
     static void PutAway() { if (G != null) Store(ChronicleOf(G.id)!); }
     /// <summary>One person has one journal, also when several players lived their life.</summary>
     static void Store(Chronicle c)
     {
         if (lived.Find(x => x.id == c.id) is not { } had) { lived.Add(c); return; }
-        had.log = had.log.Concat(c.log).OrderBy(l => l.m).ToList(); had.deeds = had.deeds.Concat(c.deeds).ToList();
+        had.log = had.log.Concat(c.log).OrderBy(l => l.m).ToList(); had.deeds = had.deeds.Concat(c.deeds).ToList(); had.book = c.book ?? had.book; had.ai &= c.ai;
     }
     /// <summary>Whether anybody else plays in this world.</summary>
     public static bool Shared => Sim.hands.Count > 1;
@@ -61,7 +67,7 @@ public static partial class Game
         Sim.hands.Add(h); Sim.For(h, () => NewLife(i)); return h;
     }
     /// <summary>A player leaves the table. The person they were lives on like everybody else, and whoever sits at the screen keeps the journals.</summary>
-    public static void StandUp(Hand h) { if (h == Sim.hands[0]) return; Sim.For(h, Leave); Sim.hands.Remove(h); Sim.For(Sim.hands[0], () => At(h).lived.ForEach(Store)); }
+    public static void StandUp(Hand h) { if (h == Sim.hands[0]) return; Sim.For(h, Leave); Sim.hands.Remove(h); Sim.For(Sim.hands[0], () => At(h).lived.ForEach(c => { c.ai = true; Store(c); })); }
 
     // ---- the month
     /// <summary>How things stood for a player before the month began.</summary>
