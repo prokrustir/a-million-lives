@@ -135,10 +135,10 @@ Console.WriteLine($"{scenes.Count} of {Game.SceneCount} scenes of one's own seen
 // ---- whoever was born out of wedlock inherits neither money, land nor title until made lawful
 {
     ref Person who(int i) => ref Sim.people[i]; int son(int mo, int fa, bool wed, int born) { int i = Sim.Birth(mo, fa, wed); who(i).Clear(FEMALE); who(i).birth = (short)(Sim.month - born); who(i).wealth = who(i).land = 0; return i; }
-    int estates = 0;
-    foreach (int w in Sim.live.Where(i => Sim.people[i] is { Female: true, child: NONE, title: 0, spouse: not NONE } x && Sim.people[x.spouse] is { child: NONE, title: 0, IsPlayer: false }).Take(4).ToArray())
+    int estates = 0; int another(int w) => Sim.live.FindIndex(i => i != w && Sim.people[i] is { Female: true, title: 0 } x && x.folk == Sim.people[w].folk && x.spouse != Sim.people[w].spouse); // a rare folk may have no other woman
+    foreach (int w in Sim.live.Where(i => Sim.people[i] is { Female: true, child: NONE, title: 0, spouse: not NONE } x && Sim.people[x.spouse] is { child: NONE, title: 0, IsPlayer: false } && another(i) >= 0).Take(4).ToArray())
     {
-        int h = who(w).spouse, other = Sim.live.First(i => i != w && Sim.people[i] is { Female: true, title: 0 } x && x.folk == Sim.people[w].folk && x.spouse != h);
+        int h = who(w).spouse, other = Sim.live[another(w)];
         int natural = son(other, h, false, 300), eldest = son(w, h, true, 290), second = son(w, h, true, 280), grandchild = son(other, eldest, true, 1);
         for (int law = 0; law < 5; law++)
         {
