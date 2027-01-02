@@ -7,9 +7,9 @@ public sealed class Side { public int realm, name, men, dead, lead = Defs.NONE; 
 /// <summary>A battle that is over.</summary>
 public sealed class Battle { public int month, place; public Side won = new(), lost = new(); }
 /// <summary>What moves the balance of a war.</summary>
-public enum Turn { Battle, Siege, Relief, Fading, AllTaken, God }
+public enum Turn { Battle, Siege, Relief, Fading, AllTaken, God, Reached }
 /// <summary>Why a war ended. Wars from before this was kept say Unknown.</summary>
-public enum Ending { Unknown, AllTaken, Decided, Tired, TooLong, NoFront, Asked, God, Fell }
+public enum Ending { Unknown, AllTaken, Decided, Tired, TooLong, NoFront, Asked, God, Fell, Reached }
 /// <summary>One line in the diary of a war: from which month to which, what happened, where, and the score before and after it. Above 0 the attacker is ahead.</summary>
 public sealed class Mark { public int month, until, place = Defs.NONE; public Turn why; public float from, to; }
 /// <summary>A war that is over. `win` is 0 if the attacker came out on top, 1 if the defender did, 2 if nothing was decided. `taken` are the provinces that changed hands.</summary>
